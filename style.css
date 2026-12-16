@@ -43,7 +43,7 @@ h3 .ar{font-size:15px;margin-inline-start:6px}
 
 /* flash cards */
 .card{text-align:center}
-.photo{display:block;width:100%;max-height:230px;object-fit:contain;border-radius:14px;margin:10px auto}
+.photo{display:block;width:auto;max-width:100%;max-height:190px;object-fit:contain;border-radius:14px;margin:10px auto}
 .photo.sm{max-height:120px}
 .word{font-size:36px;font-weight:800}
 .arword{font-size:24px}
@@ -163,3 +163,30 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 #installmsg{font-size:17px;line-height:1.6}
 details summary{cursor:pointer;font-weight:700;min-height:32px}
 details p{font-size:16px;line-height:1.6;margin:8px 0 0}
+
+/* wide screens (tablet, Windows app): picture on the left, words on the right, so the card fits without scrolling */
+@media (min-width:700px){
+  .card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:28px;align-items:center}
+  .card>.muted{grid-column:1/-1}
+  .card>.photo,.card>.emoji,.card>.duo{grid-column:1;grid-row:2/span 5;margin:0 auto}
+  .card>.word,.card>.arword,.card>p,.card>button,.card>.row{grid-column:2}
+  .card>button{justify-self:center}
+  .card .duo{flex-direction:column;align-items:center;gap:8px}
+  .card .duo img,.card .duo .photo,.card .duo .help{flex:0 0 auto;width:auto;max-width:100%;max-height:150px}
+  .scene img{max-height:200px}
+  .spot{width:min(100%,340px)}
+}
+/* short windows: keep everything on one screen */
+@media (min-width:700px) and (max-height:760px){
+  header{padding-top:8px;padding-bottom:8px}
+  .panel{padding:14px 18px;margin:8px 0}
+  .photo{max-height:170px}
+  .word{font-size:30px}
+  .emoji{font-size:64px}
+}
+
+/* helper drawings keep their own shape (no empty bars at the sides) */
+.duo .help{width:auto;max-width:100%;align-self:center}
+.scene .duo img{flex:0 1 auto;width:auto;max-width:48%;height:auto;max-height:150px}
+.scene .duo .help{height:150px}
+@media (max-width:480px){.scene .duo .help{height:110px}}
