@@ -1,7 +1,7 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'cit-g1-v2';
+const VERSION = 'grad1-v3';
 const ASSETS = [
-  './', 'index.html', 'style.css', 'data.js', 'app.js', 'manifest.json',
+  './', 'index.html', 'science.html', 'science-data.js', 'science-app.js', 'style.css', 'data.js', 'app.js', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'img/mountain.webp', 'img/desert.webp', 'img/plain.webp', 'img/penguin.webp', 'img/oasis.webp',
   'img/neighbor.webp', 'img/camel.webp', 'img/valley.webp', 'img/island.webp'
@@ -14,7 +14,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && /^(cit-g1-|grad1-)/.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
       const fresh = fetch(req).then(res => {
         if (res && res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(() => cached || (req.mode === 'navigate' ? cache.match('index.html') : Response.error()));
+      }).catch(() => cached || (req.mode === 'navigate' ? cache.match(new URL(req.url).pathname.endsWith('/science.html') ? 'science.html' : 'index.html') : Response.error()));
       return cached || fresh;
     })
   );
