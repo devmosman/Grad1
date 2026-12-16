@@ -1,11 +1,14 @@
-# Citizenship Adventure – Grade 1 🌍
+# Grade 1 Revision – Citizenship 🌍 + Science 🔬
 
 Revision PWA for **Grade 1 Citizenship – 1st Term Quiz 2** (Weeks 9–12: Earth's Landforms, Deserts, My Neighbors, Caring by Sharing).
 All 46 questions come from the school revision sheet, in the same four parts (A choose, B fill in, C pictures, D true/false).
 
 **Live:** https://devmosman.github.io/Grad1/
 
-## What is inside
+**Science:** `science.html` – 71 questions from the Science Quiz 2 revision sheet, Visual Lab (picture activities), Life Cycle Puzzle, Find My Baby and two sorting games.
+Files: `science-data.js` (content) · `science-app.js` (logic) · `science-visual.js` (drawings + Visual Lab). Top-level names are shared between these scripts, so never declare the same `const` in two of them.
+
+## What is inside (Citizenship)
 - **Learn** – 26 word cards with picture, Arabic meaning and English voice.
 - **Practice** – by lesson or by sheet part, instant feedback, "Practice my mistakes".
 - **Games** – Quick 10, Memory Match, Word → Picture, Hot/Cold desert, Kind/Not kind.

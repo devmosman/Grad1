@@ -19,7 +19,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const shuffle = a => { a = [...a]; for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [a[j], a[k]] = [a[k], a[j]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
 const img = n => `img/${n.toLowerCase()}.webp`;
-const arOf = w => AR[String(w).toLowerCase()] || '';
+const arOf = w => AR[String(w).replace(/^[^A-Za-z]+/, '').toLowerCase()] || '';   // ignores a leading emoji
+const art = id => typeof showArt === 'function' ? showArt(id) : '';        // pictures come from science-visual.js
 const fill = q => q.e;
 const blank = s => s.replace('___', '<span class="blank">_____</span>');
 
@@ -190,22 +191,26 @@ function optionsFor(q, exam) {
   if (q.sec === 'C') return shuffle([q.a, ...pick(PICS.filter(p => p !== q.a), 3)]);
   if (q.sec === 'B') return q.opts;
   if (q.sec === 'D') return TF;
-  return exam ? q.opts : shuffle(q.opts);
+  // Same place every time for Alike/Different, Yes/No, Living/Nonliving; part I keeps sheet order in the exam.
+  const fixedPair = q.opts.length === 2 && ['Alike', 'Yes', 'Living'].includes(q.opts[0]);
+  if (fixedPair || (exam && q.sec === 'A')) return q.opts;
+  return shuffle(q.opts);   // everything else is mixed, so the position never gives the answer away
 }
 VIEWS.quiz = () => {
   const c = ctx, q = c.list[c.i];
   if (!c.opts) c.opts = optionsFor(q, c.exam);
-  const isPic = q.sec === 'C';
+  const isPic = q.sec === 'C', hasArt = !!q.art && typeof showArt === 'function';
   app.innerHTML = `
   <section class="panel quiz">
     <div class="muted">${c.exam ? '📝 Exam' : c.title} · ${SECTIONS[q.sec].icon} ${SECTIONS[q.sec].en} · ${c.i + 1} / ${c.list.length}${c.exam ? '' : ` · ⭐ ${c.score}`}</div>
     <div class="bar"><i style="width:${c.i / c.list.length * 100}%"></i></div>
     <h2 class="q">${blank(q.s)}</h2>
+    ${q.scene ? `<div class="row scene">${q.scene.map(x => `<div style="flex:1;text-align:center">${art(x)}</div>`).join('')}</div>` : ''}
     ${S.showAr && q.ar ? `<p class="ar">${q.ar}</p>` : ''}
     <button class="small" data-act="readq">🔊 Read</button>
-    <div class="opts ${isPic ? 'pics' : q.sec === 'D' ? 'tf' : c.opts.length > 4 ? 'bank' : ''}">
-      ${c.opts.map((o, j) => `<button class="opt" data-act="answer" data-j="${j}" ${isPic ? `aria-label="Picture ${j + 1}"` : ''}>${
-        isPic ? `<img src="${img(o)}" alt="">` : `${q.sec === 'D' ? (o === 'True' ? '✅ ' : '❌ ') : ''}${o}${S.showAr && arOf(o) ? `<small class="ar">${arOf(o)}</small>` : ''}`}</button>`).join('')}
+    <div class="opts ${isPic || hasArt ? 'pics' : q.sec === 'D' ? 'tf' : c.opts.length > 4 ? 'bank' : ''}">
+      ${c.opts.map((o, j) => `<button class="opt" data-act="answer" data-j="${j}" ${isPic || hasArt ? `aria-label="Picture ${j + 1}"` : ''}>${
+        hasArt ? art(q.art[o]) : isPic ? `<img src="${img(o)}" alt="">` : `${q.sec === 'D' ? (o === 'True' ? '✅ ' : '❌ ') : ''}${o}${S.showAr && arOf(o) ? `<small class="ar">${arOf(o)}</small>` : ''}`}</button>`).join('')}
     </div>
     <p id="feedback" aria-live="polite"></p>
     <div class="row">
@@ -278,6 +283,7 @@ VIEWS.result = () => {
   ${wrong.map(({ q, a }) => `<section class="panel review">
       <b>${q.sec === 'C' ? q.s : q.s.replace('___', `<u>${q.a}</u>`)}</b>
       ${q.sec === 'C' ? `<img class="photo sm" src="${img(q.a)}" alt="${q.a}">` : ''}
+      ${q.scene ? `<div style="max-width:260px" class="row">${q.scene.map(x => `<div style="flex:1">${art(x)}</div>`).join('')}</div>` : q.art ? `<div style="max-width:130px">${art(q.art[q.a])}</div>` : ''}
       <p>✅ ${q.a}${a && q.sec !== 'C' ? ` &nbsp; <span class="x">✗ ${a}</span>` : ''}</p>
       <p class="muted">${q.e}</p>
       <p class="ar">${q.sec === 'C' ? arOf(q.a) : q.ar.replace('___', arOf(q.a) || '___')}</p>
@@ -295,7 +301,7 @@ VIEWS.games = () => {
   <h3>Games <span class="ar">الألعاب</span></h3>
   <div class="grid">
     <button class="tile" data-act="quick"><span class="big">⚡</span><b>Quick 10</b><small class="ar">١٠ أسئلة سريعة</small><small class="muted">Best: ${S.best.quick || 0}/10</small></button>
-    <button class="tile" data-act="cycle"><span class="big">🔄</span><b>Life Cycle Puzzle</b><small class="ar">رتب مراحل النمو</small></button><button class="tile" data-act="families"><span class="big">🐾</span><b>Find My Baby</b><small class="ar">اعثر على الصغير</small></button>
+    <button class="tile" data-act="cycle"><span class="big">🔄</span><b>Life Cycle Puzzle</b><small class="ar">رتب مراحل النمو</small><small class="muted">Best: ${S.best.cycle || 0}/9</small></button><button class="tile" data-act="families"><span class="big">🐾</span><b>Find My Baby</b><small class="ar">اعثر على الصغير</small></button>
     ${SORTS.map((g, j) => `<button class="tile" data-act="sort" data-g="${j}"><span class="big">${g.icon}</span><b>${g.en}</b><small class="ar">${g.ar}</small><small class="muted">Best: ${S.best['sort-' + g.id] || 0}/${g.items.length}</small></button>`).join('')}
   </div>`;
 };
@@ -451,6 +457,39 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 render();
 
 ACTIONS.families=()=>startQuiz({title:'Find My Baby',list:shuffle(QUESTIONS.filter(q=>q.sec==='M'))});
-ACTIONS.cycle=()=>{go('cycle',{view:'cycle',r:0,chosen:[],pool:shuffle(CYCLES[0][2]),score:0});};
-VIEWS.cycle=()=>{const c=ctx, steps=CYCLES[c.r][2]; app.innerHTML='<section class="panel center"><h2>'+CYCLES[c.r][0]+' life cycle</h2><p>Tap the stages in order.</p><p class="ar">اختر المراحل بالترتيب</p><p>'+c.chosen.join(' → ')+'</p><div class="grid">'+c.pool.map((s,i)=>'<button class="tile" data-act="stage" data-j="'+i+'" '+(c.chosen.includes(s)?'disabled':'')+'>'+s+'</button>').join('')+'</div><p id="feedback" aria-live="polite"></p></section>';};
-ACTIONS.stage=b=>{const c=ctx, s=c.pool[+b.dataset.j], steps=CYCLES[c.r][2]; if(s!==steps[c.chosen.length]){sfx.no();$('#feedback').textContent='Try again!';return;} c.chosen.push(s);sfx.ok();addStars(1);if(c.chosen.length===steps.length){c.r++;if(c.r===CYCLES.length){finishGame('Life Cycle Puzzle','All cycles complete!','cycle');return;}c.chosen=[];c.pool=shuffle(CYCLES[c.r][2]);}render();};
+/* ---------- LIFE CYCLE PUZZLE ---------- */
+const CYCLE_TOTAL = CYCLES.reduce((n, c) => n + c[2].length, 0);
+ACTIONS.cycle = () => go('cycle', { view: 'cycle', r: 0, chosen: [], pool: shuffle(CYCLES[0][2]), score: 0, missed: false, done: false });
+VIEWS.cycle = () => {
+  const c = ctx;
+  if (c.done) return finishGame('🔄 Life Cycle Puzzle', `${c.score} / ${CYCLE_TOTAL} on the first try`, 'cycle', c.score / CYCLE_TOTAL);
+  const [name, , steps] = CYCLES[c.r], pic = s => name === 'Tapir' ? art(TAPIR_ART[s]) : '';
+  app.innerHTML = `
+  <section class="panel center">
+    <div class="muted">🔄 Life Cycle Puzzle · ${c.r + 1} / ${CYCLES.length} · ⭐ ${c.score}</div>
+    <h2>${name} life cycle</h2>
+    <p>Tap the stages in order. <span class="ar">اختر المراحل بالترتيب</span></p>
+    <p class="word" style="font-size:22px;min-height:32px">${c.chosen.join(' → ')}</p>
+    <div class="grid">${c.pool.map((s, i) => `<button class="tile ${c.chosen.includes(s) ? 'good' : ''}" data-act="stage" data-j="${i}" ${c.chosen.includes(s) ? 'disabled' : ''}>${pic(s)}${s}</button>`).join('')}</div>
+    <p id="feedback" aria-live="polite"></p>
+  </section>
+  <button class="ghost wide" data-go="games">✖ Stop</button>`;
+};
+ACTIONS.stage = b => {
+  const c = ctx, s = c.pool[+b.dataset.j], steps = CYCLES[c.r][2];
+  if (s !== steps[c.chosen.length]) {
+    c.missed = true; sfx.no(); b.classList.add('shake', 'bad'); setTimeout(() => b.classList.remove('shake', 'bad'), 500);
+    $('#feedback').textContent = '💪 Try again! What comes ' + (c.chosen.length ? 'next?' : 'first?'); return;
+  }
+  c.chosen.push(s); sfx.ok(); speak(s);
+  if (!c.missed) { c.score++; addStars(1); }
+  c.missed = false;
+  if (c.chosen.length < steps.length) return render();
+  render();                                   // show the finished cycle for a moment
+  setTimeout(() => {
+    if (ctx !== c) return;
+    if (++c.r === CYCLES.length) { c.done = true; S.best.cycle = Math.max(S.best.cycle || 0, c.score); save(); }
+    else { c.chosen = []; c.pool = shuffle(CYCLES[c.r][2]); }
+    if (view === 'cycle') render();
+  }, 900);
+};

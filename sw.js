@@ -1,5 +1,5 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v4';
+const VERSION = 'grad1-v5';
 const ASSETS = [
   './', 'index.html', 'science.html', 'science-data.js', 'science-app.js', 'science-visual.js', 'style.css', 'data.js', 'app.js', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
