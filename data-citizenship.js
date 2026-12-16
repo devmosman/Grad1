@@ -1,6 +1,8 @@
 /* Citizenship Adventure – Grade 1 · 1st Term · Quiz 2
    Content taken from the school revision sheet (Weeks 9–12). */
 
+const SUBJECT = { id: 'citizenship', key: 'citizenship-g1-q2', title: 'Citizenship Adventure', icon: '🌍', imgDir: 'img/', examQuota: null };
+
 const LESSONS = [
   { icon: '🌍', en: "Earth’s Landforms", ar: 'تضاريس الأرض', week: 9 },
   { icon: '🐪', en: 'Deserts (Hot – Cold)', ar: 'الصحاري (الحارة والباردة)', week: 10 },
@@ -119,9 +121,10 @@ const QUESTIONS = [
   { sec: 'D', lesson: 1, s: 'Penguins have thick feathers to help keep them warm.', a: 'True', e: 'Thick feathers keep penguins warm.', ar: 'للبطاريق ريش سميك يساعدها على البقاء دافئة.' }
 ].map((q, id) => {
   q.id = id;
-  if (q.sec === 'C') { q.s = 'Find the picture: ' + q.a; q.ar = 'اختر صورة: ' + AR[q.a.toLowerCase()]; q.opts = PICS; }
-  if (q.sec === 'D') q.opts = TF;
-  if (q.sec === 'B') q.e = q.s.replace('___', q.a);
+  if (q.sec === 'A') q.sheetOrder = true;                       // exam keeps the a-b-c order of the sheet
+  if (q.sec === 'B') { q.e = q.s.replace('___', q.a); q.bank = true; }   // practice shows 4 words, exam the whole box
+  if (q.sec === 'C') { q.s = 'Find the picture: ' + q.a; q.ar = 'اختر صورة: ' + AR[q.a.toLowerCase()]; q.opts = PICS; q.pics = true; q.few = 4; }
+  if (q.sec === 'D') { q.opts = TF; q.fixed = true; }
   return q;
 });
 
@@ -142,3 +145,10 @@ const SORTS = [
             ['Be unkind to neighbors', 'no'], ['Ignore a friend who needs help', 'no']]
   }
 ];
+
+/* Pictures for word cards and games */
+const PIC_LABEL = {};
+const WORD_PICS = Object.fromEntries(PICS.map(p => [p, p]));
+const MEMORY = PICS.map(p => [{ img: p }, { text: p }]);
+const MATCH_SETS = [{ id: 'match', icon: '🔗', en: 'Word → Picture', ar: 'وصّل الكلمة بالصورة', pairs: PICS.map(p => [{ text: p }, { img: p }]) }];
+const CYCLES = null;

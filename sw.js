@@ -1,10 +1,22 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v5';
+const VERSION = 'grad1-v6';
 const ASSETS = [
-  './', 'index.html', 'science.html', 'science-data.js', 'science-app.js', 'science-visual.js', 'style.css', 'data.js', 'app.js', 'manifest.json',
-  'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
-  'img/mountain.webp', 'img/desert.webp', 'img/plain.webp', 'img/penguin.webp', 'img/oasis.webp',
-  'img/neighbor.webp', 'img/camel.webp', 'img/valley.webp', 'img/island.webp'
+  './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
+  'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',
+  'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
+  'img/camel.webp', 'img/desert.webp', 'img/island.webp', 'img/mountain.webp', 'img/neighbor.webp',
+  'img/oasis.webp', 'img/penguin.webp', 'img/plain.webp', 'img/valley.webp', 'img/sci/adult-plant.webp',
+  'img/sci/air.webp', 'img/sci/bag.webp', 'img/sci/ball.webp', 'img/sci/bird.webp', 'img/sci/book.webp',
+  'img/sci/books.webp', 'img/sci/boy-desk.webp', 'img/sci/boy.webp', 'img/sci/calf.webp', 'img/sci/chair.webp',
+  'img/sci/chick.webp', 'img/sci/cow.webp', 'img/sci/desert.webp', 'img/sci/dog.webp', 'img/sci/duck.webp',
+  'img/sci/duckling.webp', 'img/sci/egg.webp', 'img/sci/fish.webp', 'img/sci/flower.webp', 'img/sci/food.webp',
+  'img/sci/forest.webp', 'img/sci/frog-tadpole.webp', 'img/sci/giraffes.webp', 'img/sci/green-fish.webp', 'img/sci/hen.webp',
+  'img/sci/kangaroos.webp', 'img/sci/kit.webp', 'img/sci/lamb.webp', 'img/sci/meadow.webp', 'img/sci/ocean.webp',
+  'img/sci/parent-flower.webp', 'img/sci/pencil.webp', 'img/sci/poult.webp', 'img/sci/prairie-dogs.webp', 'img/sci/rabbit.webp',
+  'img/sci/scissors.webp', 'img/sci/seed.webp', 'img/sci/sheep.webp', 'img/sci/shelter.webp', 'img/sci/snake.webp',
+  'img/sci/tapir-1.webp', 'img/sci/tapir-2.webp', 'img/sci/tapir-3.webp', 'img/sci/tapirs.webp', 'img/sci/tomato-plants.webp',
+  'img/sci/turkey.webp', 'img/sci/tv.webp', 'img/sci/water.webp', 'img/sci/wetland.webp', 'img/sci/young-leaves.webp',
+  'img/sci/young-plant.webp'
 ];
 
 self.addEventListener('install', e => {
@@ -29,7 +41,7 @@ self.addEventListener('fetch', e => {
       const fresh = fetch(req).then(res => {
         if (res && res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(() => cached || (req.mode === 'navigate' ? cache.match(new URL(req.url).pathname.endsWith('/science.html') ? 'science.html' : 'index.html') : Response.error()));
+      }).catch(() => cached || (req.mode === 'navigate' ? cache.match('index.html') : Response.error()));
       return cached || fresh;
     })
   );

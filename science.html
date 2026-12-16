@@ -7,22 +7,22 @@
 <meta name="description" content="Grade 1 Science revision games – 1st Term Quiz 2 (living things, environments, life cycles).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Science">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<title>Science Adventure – Grade 1</title>
+<title>Grade 1 Revision</title>
 </head>
 <body>
 <header>
-  <div>
-    <h1>🔬 Science Adventure</h1>
+  <button class="hubbtn" data-act="hub" aria-label="All subjects">⬅ <span class="ar">المواد</span></button>
+  <div class="grow">
+    <h1 id="title"></h1>
     <div class="sub">Grade 1 · Term 1 · Quiz 2</div>
   </div>
   <div class="starbox" aria-label="Stars">⭐ <span id="stars">0</span></div>
 </header>
-<main><p><a href="./index.html">🌍 Citizenship</a></p>
+<main>
   <section id="app"></section>
   <noscript><p class="panel">Please turn on JavaScript to play.</p></noscript>
 </main>
@@ -32,8 +32,8 @@
   <button data-go="games"><span>🎮</span>Games</button>
   <button data-go="exam"><span>📝</span>Exam</button>
 </nav>
-<script src="science-data.js"></script>
-<script src="science-app.js"></script>
-<script src="science-visual.js"></script>
+<!-- one engine (app.js) for every subject; only the data file changes -->
+<script src="data-science.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

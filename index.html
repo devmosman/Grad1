@@ -4,35 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
-<meta name="description" content="Grade 1 Citizenship revision games – 1st Term Quiz 2 (landforms, deserts, neighbors, sharing).">
+<meta name="description" content="Grade 1 revision games for Quiz 2 – Citizenship and Science.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Citizenship">
+<meta name="apple-mobile-web-app-title" content="Grade 1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<title>Citizenship Adventure – Grade 1</title>
+<title>Grade 1 Revision</title>
 </head>
-<body>
+<body class="hub">
 <header>
-  <div>
-    <h1>🌍 Citizenship Adventure</h1>
-    <div class="sub">Grade 1 · Term 1 · Quiz 2</div>
+  <div class="grow">
+    <h1>🎒 Grade 1 Revision</h1>
+    <div class="sub">Term 1 · Quiz 2 · <span class="ar">مراجعة الصف الأول</span></div>
   </div>
-  <div class="starbox" aria-label="Stars">⭐ <span id="stars">0</span></div>
 </header>
-<main><p><a href="./science.html" class="primary" style="display:block;text-align:center;padding:14px;border-radius:14px;background:#176b53;color:white;font-weight:bold">🔬 Science Adventure — العلوم →</a></p>
-  <section id="app"></section>
-  <noscript><p class="panel">Please turn on JavaScript to play.</p></noscript>
+<main>
+  <section class="panel hero">
+    <h2>Choose a subject 👇</h2>
+    <p class="ar">اختر المادة</p>
+  </section>
+  <!-- To add a subject: copy science.html, write data-<subject>.js, add a card here and the files to sw.js -->
+  <div class="subjects">
+    <a class="subject" href="citizenship.html" data-key="citizenship-g1-q2" data-total="46">
+      <span class="big">🌍</span><b>Citizenship</b><small class="ar">المواطنة</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
+    <a class="subject" href="science.html" data-key="science-g1-q2-v2" data-total="55">
+      <span class="big">🔬</span><b>Science</b><small class="ar">العلوم</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
+  </div>
+  <button id="install" class="primary wide" hidden>📲 Install app <span class="ar">تثبيت التطبيق</span></button>
 </main>
-<nav aria-label="Main">
-  <button data-go="home"><span>🏠</span>Home</button>
-  <button data-go="learn"><span>📚</span>Learn</button>
-  <button data-go="games"><span>🎮</span>Games</button>
-  <button data-go="exam"><span>📝</span>Exam</button>
-</nav>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+// progress of each subject, read from what its page saved on this device
+function paint() {
+  document.querySelectorAll('.subject').forEach(function (a) {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(a.dataset.key) || '{}'); } catch (e) {}
+    var total = s.total || +a.dataset.total, done = (s.mastered || []).length;
+    a.querySelector('.bar i').style.width = Math.min(100, done / total * 100) + '%';
+    a.querySelector('.muted').textContent = done + ' / ' + total + ' mastered · ⭐ ' + (s.stars || 0);
+  });
+}
+paint(); window.addEventListener('pageshow', paint);
+var deferred = null, btn = document.getElementById('install');
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
+btn.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }); });
+if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+</script>
 </body>
 </html>

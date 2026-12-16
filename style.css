@@ -3,7 +3,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 header{background:var(--blue);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:clamp(20px,5vw,30px);margin:0}
+h1{font-size:clamp(18px,4.8vw,30px);margin:0;line-height:1.15}
 .sub{font-size:14px;opacity:.9}
 .starbox{background:#ffffff26;border-radius:99px;padding:6px 14px;font-weight:800;white-space:nowrap}
 main{max-width:820px;margin:auto;padding:14px}
@@ -54,11 +54,11 @@ h3 .ar{font-size:15px;margin-inline-start:6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
 .opts.pics,.opts.tf{grid-template-columns:1fr 1fr}
 .opts.bank{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.opt{font-size:21px;overflow-wrap:anywhere}
+.opt{font-size:21px;overflow-wrap:anywhere;position:relative}
 .opts.bank .opt{font-size:17px;padding:10px 6px}
 .opts.tf .opt{font-size:24px;min-height:80px}
 .opts.pics .opt{padding:8px}
-.opt img,.mpic img,.mcard img{display:block;width:100%;height:110px;object-fit:contain;border-radius:10px;pointer-events:none}
+.opt img,.mpic img,.mword img,.mcard img{display:block;width:100%;height:110px;object-fit:contain;border-radius:10px;pointer-events:none}
 #feedback{min-height:30px;margin:14px 0 0}
 .review .x{color:var(--red)}
 
@@ -91,3 +91,55 @@ nav button.on{background:#e2edff;color:var(--blue)}
 .confetti span{position:absolute;top:-50px;animation:fall 2.6s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}button,.bar i{transition:none}.shake{animation:none}}
+
+/* header */
+header .grow{flex:1;min-width:0}
+.hubbtn{background:#ffffff26;color:#fff;border:0;min-height:44px;border-radius:14px;padding:6px 12px;font-size:16px;white-space:nowrap}
+.hubbtn .ar{color:#fff}
+
+/* subjects page */
+body.hub{padding-bottom:24px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.subject{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 14px;box-shadow:0 5px 18px #254b8814}
+.subject:active{transform:scale(.98)}
+.subject .big{font-size:64px}
+.subject b{font-size:24px}
+.subject .bar{width:100%}
+
+/* pictures in questions */
+.scene{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.scene img{flex:0 1 auto;min-width:0;width:auto;height:auto;max-width:100%;max-height:170px;border-radius:12px}
+.scene.sm{justify-content:flex-start;margin:8px 0}
+.scene.sm img{max-height:84px}
+.opts.pics.many{grid-template-columns:repeat(3,1fr);gap:8px}
+.opts.pics.many .opt{padding:6px;min-height:0}
+.opts.pics.many .opt img{height:84px}
+.badge{position:absolute;top:6px;left:6px;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;text-align:center}
+.good .badge{background:var(--green)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.thumbs span{position:relative}
+.thumbs img{height:72px;width:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.thumbs .badge{width:22px;height:22px;line-height:22px;font-size:13px;top:2px;left:2px}
+
+/* tap the offspring on the picture */
+.spot{position:relative;width:min(100%,300px);margin:14px auto;cursor:pointer;line-height:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.spot img{display:block;width:100%;height:auto}
+.spot.sm{width:150px;margin:8px 0;cursor:default}
+.ring{position:absolute;border:5px solid var(--green);border-radius:50%;pointer-events:none;box-sizing:border-box}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#2f6fedcc;border:3px solid #fff;pointer-events:none}
+.dot.bad{background:#d2553acc}
+
+/* life cycle puzzle */
+.chain{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0}
+.chain span{width:86px;height:96px;border:2px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#9db3d6}
+.chain span.filled{border:2px solid var(--green);background:#f2fcf5}
+.chain img{height:58px;max-width:78px;object-fit:contain}
+.chain small{font-size:11px;color:var(--ink);font-weight:700;line-height:1.1}
+.sortitem img{display:block;height:120px;max-width:100%;object-fit:contain;margin:0 auto 8px}
+
+/* parents page */
+.prow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:16px}
+.prow>span:first-child{flex:0 0 46%}
+.prow .bar{flex:1;margin:0}
+.pill.x{background:#ffe3d9;color:var(--red)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
