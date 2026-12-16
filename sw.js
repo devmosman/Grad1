@@ -1,5 +1,5 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v8';
+const VERSION = 'grad1-v9';
 const ASSETS = [
   './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
   'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',

@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Grade 1 Revision",
   "short_name": "Grade 1",
   "description": "Grade 1 revision games for Quiz 2 – Citizenship and Science.",
@@ -32,28 +33,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Citizenship",
-      "url": "citizenship.html",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Science",
-      "url": "science.html",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ]
 }
