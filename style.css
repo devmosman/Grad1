@@ -143,3 +143,18 @@ body.hub{padding-bottom:24px}
 .prow .bar{flex:1;margin:0}
 .pill.x{background:#ffe3d9;color:var(--red)}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+
+/* sheet picture + clear helper drawing, shown together */
+.duo{display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%;pointer-events:none}
+.duo .help{border:2px solid #ffd27a;border-radius:10px;background:#fffaf0}
+.opt .duo img,.mpic .duo img,.mword .duo img{height:84px}
+.opts.pics.many .opt .duo img{height:76px}
+.mcard .duo{flex-direction:row;gap:3px}
+.mcard .duo img{height:70px;min-width:0;flex:1 1 0}
+.scene .duo{flex-direction:row;justify-content:center;gap:10px}
+.scene .duo img{flex:1 1 0;min-width:0;max-height:150px;object-fit:contain}
+.scene.sm .duo{justify-content:flex-start;width:auto}
+.scene.sm .duo img{flex:0 0 auto;max-height:84px;width:auto}
+.card .duo{flex-direction:row;gap:10px;margin:10px 0}
+.card .duo .photo{flex:1 1 0;min-width:0;margin:0;max-height:170px}
+.card .duo .help{flex:1 1 0;min-width:0;max-height:170px;object-fit:contain}

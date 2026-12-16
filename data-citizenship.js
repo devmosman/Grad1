@@ -148,6 +148,7 @@ const SORTS = [
 
 /* Pictures for word cards and games */
 const PIC_LABEL = {};
+const PIC_HELP = {};   // no helper pictures needed here
 const WORD_PICS = Object.fromEntries(PICS.map(p => [p, p]));
 const MEMORY = PICS.map(p => [{ img: p }, { text: p }]);
 const MATCH_SETS = [{ id: 'match', icon: '🔗', en: 'Word → Picture', ar: 'وصّل الكلمة بالصورة', pairs: PICS.map(p => [{ text: p }, { img: p }]) }];

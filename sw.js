@@ -1,5 +1,5 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v6';
+const VERSION = 'grad1-v7';
 const ASSETS = [
   './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
   'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',
@@ -16,7 +16,8 @@ const ASSETS = [
   'img/sci/scissors.webp', 'img/sci/seed.webp', 'img/sci/sheep.webp', 'img/sci/shelter.webp', 'img/sci/snake.webp',
   'img/sci/tapir-1.webp', 'img/sci/tapir-2.webp', 'img/sci/tapir-3.webp', 'img/sci/tapirs.webp', 'img/sci/tomato-plants.webp',
   'img/sci/turkey.webp', 'img/sci/tv.webp', 'img/sci/water.webp', 'img/sci/wetland.webp', 'img/sci/young-leaves.webp',
-  'img/sci/young-plant.webp'
+  'img/sci/young-plant.webp',
+  'img/sci/help/desert.svg', 'img/sci/help/forest.svg', 'img/sci/help/meadow.svg', 'img/sci/help/ocean.svg', 'img/sci/help/tapir-1.svg', 'img/sci/help/tapir-2.svg', 'img/sci/help/tapir-3.svg', 'img/sci/help/wetland.svg'
 ];
 
 self.addEventListener('install', e => {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect width="200" height="150" fill="#dff1ff"/><rect y="128" width="200" height="22" fill="#9fd17a"/><g transform="translate(55.0 75.7) scale(0.45)"><path d="M40 74 q-10 4 -8 16" fill="none" stroke="#43302a" stroke-width="5" stroke-linecap="round"/>
+<rect x="52" y="96" width="15" height="38" rx="6" fill="#43302a"/><rect x="112" y="96" width="15" height="38" rx="6" fill="#43302a"/>
+<ellipse cx="95" cy="80" rx="60" ry="37" fill="#5b4234"/>
+<rect x="72" y="98" width="15" height="36" rx="6" fill="#5b4234"/><rect x="132" y="98" width="15" height="36" rx="6" fill="#5b4234"/>
+<ellipse cx="150" cy="64" rx="27" ry="23" fill="#5b4234"/>
+<path d="M166 52 Q194 54 192 82 Q190 94 180 88 Q180 76 162 82 Z" fill="#5b4234"/>
+<ellipse cx="138" cy="42" rx="8" ry="12" fill="#43302a" transform="rotate(-18 138 42)"/><ellipse cx="139" cy="43" rx="4" ry="7" fill="#f1c9b8" transform="rotate(-18 139 43)"/>
+<circle cx="160" cy="60" r="5" fill="#fff"/><circle cx="161" cy="60" r="2.6" fill="#222"/>
+<path d="M170 84 q6 4 10 0" fill="none" stroke="#43302a" stroke-width="2" stroke-linecap="round"/>
+<path d="M44 60 Q95 48 146 60" fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 7"/><path d="M44 74 Q95 62 146 74" fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 7"/><path d="M44 88 Q95 76 146 88" fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 7"/><path d="M44 102 Q95 90 146 102" fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 7"/><circle cx="60" cy="116" r="3" fill="#fff3d6"/><circle cx="62" cy="126" r="3" fill="#fff3d6"/><circle cx="80" cy="118" r="3" fill="#fff3d6"/><circle cx="120" cy="116" r="3" fill="#fff3d6"/><circle cx="122" cy="126" r="3" fill="#fff3d6"/><circle cx="138" cy="118" r="3" fill="#fff3d6"/><circle cx="150" cy="58" r="3" fill="#fff3d6"/><circle cx="160" cy="74" r="3" fill="#fff3d6"/></g></svg>

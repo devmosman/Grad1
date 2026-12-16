@@ -84,6 +84,9 @@ const PIC_LABEL = {
   'prairie-dogs': 'Prairie dogs', 'frog-tadpole': 'Frog and tadpole'
 };
 
+/* Sheet pictures that are hard to see get a clear colour drawing next to them (img/sci/help/<name>.svg) */
+const PIC_HELP = Object.fromEntries(['tapir-1', 'tapir-2', 'tapir-3', 'forest', 'meadow', 'desert', 'wetland', 'ocean'].map(n => [n, n]));
+
 const AR = Object.fromEntries(WORDS.map(w => [w[1].toLowerCase(), w[2]]));
 Object.assign(AR, {
   true: 'صح', false: 'خطأ', same: 'نفس', more: 'أكثر', sizes: 'الأحجام', alike: 'متشابهتان', different: 'مختلفتان',

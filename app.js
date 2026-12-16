@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
 const KEY = SUBJECT.key;
-const DEFAULTS = { stars: 0, best: {}, mastered: [], mistakes: [], wrong: {}, history: [], sound: true, autoRead: true, showAr: false };
+const DEFAULTS = { stars: 0, best: {}, mastered: [], mistakes: [], wrong: {}, history: [], sound: true, autoRead: true, showAr: false, helpPics: true };
 
 document.title = SUBJECT.title + ' – Grade 1';
 $('#title').textContent = `${SUBJECT.icon} ${SUBJECT.title}`;
@@ -31,7 +31,12 @@ const shuffle = a => { a = [...a]; for (let j = a.length - 1; j > 0; j--) { cons
 const pick = (a, n) => shuffle(a).slice(0, n);
 const same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
 const img = n => `${SUBJECT.imgDir}${n.toLowerCase()}.webp`;
-const pic = (n, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="${img(n)}" alt="" draggable="false">`;
+/* A picture from the sheet. When it has a clear helper drawing, both are shown together (solo = sheet picture only). */
+const pic = (n, cls = '', solo = false) => {
+  const sheet = `<img ${cls ? `class="${cls}" ` : ''}src="${img(n)}" alt="" draggable="false">`;
+  if (solo || !S.helpPics || !PIC_HELP[n]) return sheet;
+  return `<span class="duo">${sheet}<img class="help" src="${SUBJECT.imgDir}help/${PIC_HELP[n]}.svg" alt="" draggable="false"></span>`;
+};
 const picName = n => PIC_LABEL[n] || (n[0].toUpperCase() + n.slice(1).replace(/-/g, ' '));
 const arOf = w => AR[String(w).toLowerCase()] || '';
 const blank = s => s.replace('___', '<span class="blank">_____</span>');
@@ -170,6 +175,7 @@ VIEWS.home = () => {
       <button data-act="toggle" data-k="sound" class="${S.sound ? 'on' : ''}">${S.sound ? '🔔' : '🔕'} Sounds</button>
       <button data-act="toggle" data-k="autoRead" class="${S.autoRead ? 'on' : ''}">🗣️ Auto-read</button>
       <button data-act="toggle" data-k="showAr" class="${S.showAr ? 'on' : ''}">ع Arabic help</button>
+      ${Object.keys(PIC_HELP).length ? `<button data-act="toggle" data-k="helpPics" class="${S.helpPics ? 'on' : ''}">🖼️ Clear pictures <small class="ar">صور توضيحية ملوّنة</small></button>` : ''}
     </div>
     <button class="wide" data-go="parent">👨‍👩‍👦 Parents page <small class="ar">صفحة ولي الأمر: الأخطاء المتكررة وآخر النتائج</small></button>
   </section>`;
@@ -381,7 +387,7 @@ VIEWS.result = () => {
     return idx.length ? `<span class="pill">${k}: ${idx.filter(j => isRight(c.list[j], c.answers[j])).length}/${idx.length}</span>` : '';
   }).join('');
   const answerPics = q => q.type === 'spot' ? `<div class="spot sm">${pic(q.spot.img)}<i class="ring" style="left:${q.spot.zone[0] * 100}%;top:${q.spot.zone[1] * 100}%;width:${(q.spot.zone[2] - q.spot.zone[0]) * 100}%;height:${(q.spot.zone[3] - q.spot.zone[1]) * 100}%"></i></div>`
-    : q.pics ? `<div class="thumbs">${[].concat(q.a).map((o, n) => `<span>${pic(o)}${q.type === 'order' ? `<b class="badge">${n + 1}</b>` : ''}</span>`).join('')}</div>` : '';
+    : q.pics ? `<div class="thumbs">${[].concat(q.a).map((o, n) => `<span>${pic(o, '', true)}${q.type === 'order' ? `<b class="badge">${n + 1}</b>` : ''}</span>`).join('')}</div>` : '';
   app.innerHTML = `
   <section class="panel center">
     <div class="emoji">${pct === 100 ? '🏆' : pct >= 80 ? '🌟' : pct >= 50 ? '👍' : '💪'}</div>
@@ -550,7 +556,7 @@ VIEWS.cycle = () => {
     <div class="muted">🔄 Life Cycle Puzzle · ${c.r + 1} / ${CYCLES.length} · ⭐ ${c.score}</div>
     <h2>${cy.name} life cycle</h2>
     <p>Tap the pictures in order. <span class="ar">اضغط الصور بالترتيب · دورة حياة ${cy.ar}</span></p>
-    <div class="chain">${cy.steps.map((st, n) => `<span class="${n < c.chosen.length ? 'filled' : ''}">${n < c.chosen.length ? pic(st[1]) + `<small>${st[0]}</small>` : n + 1}</span>`).join('<b>→</b>')}</div>
+    <div class="chain">${cy.steps.map((st, n) => `<span class="${n < c.chosen.length ? 'filled' : ''}">${n < c.chosen.length ? pic(st[1], '', true) + `<small>${st[0]}</small>` : n + 1}</span>`).join('<b>→</b>')}</div>
     <div class="opts pics many">${c.pool.map(n => `<button class="opt ${c.chosen.includes(n) ? 'good' : ''}" data-act="stage" data-n="${n}" aria-label="Picture" ${c.chosen.includes(n) ? 'disabled' : ''}>${pic(cy.steps[n][1])}</button>`).join('')}</div>
     <p id="feedback" aria-live="polite"></p>
   </section>
