@@ -1,7 +1,7 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v3';
+const VERSION = 'grad1-v4';
 const ASSETS = [
-  './', 'index.html', 'science.html', 'science-data.js', 'science-app.js', 'style.css', 'data.js', 'app.js', 'manifest.json',
+  './', 'index.html', 'science.html', 'science-data.js', 'science-app.js', 'science-visual.js', 'style.css', 'data.js', 'app.js', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'img/mountain.webp', 'img/desert.webp', 'img/plain.webp', 'img/penguin.webp', 'img/oasis.webp',
   'img/neighbor.webp', 'img/camel.webp', 'img/valley.webp', 'img/island.webp'
