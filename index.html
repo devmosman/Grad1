@@ -38,6 +38,13 @@
     </a>
   </div>
   <button id="install" class="primary wide" hidden>📲 Install app <span class="ar">تثبيت التطبيق</span></button>
+  <p id="installmsg" class="panel ar" hidden></p>
+  <details id="installhelp" class="panel" hidden>
+    <summary class="ar">طريقة التثبيت يدويًا</summary>
+    <p class="ar"><b>أندرويد (Chrome):</b> القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» ← «تثبيت».</p>
+    <p class="ar"><b>آيفون (Safari):</b> زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+    <p class="ar">بعد التثبيت قد يظهر التطبيق في قائمة التطبيقات وليس على الشاشة الرئيسية مباشرة.</p>
+  </details>
 </main>
 <script>
 // progress of each subject, read from what its page saved on this device
@@ -51,9 +58,30 @@ function paint() {
   });
 }
 paint(); window.addEventListener('pageshow', paint);
-var deferred = null, btn = document.getElementById('install');
+// ----- install -----
+var deferred = null, btn = document.getElementById('install'), msg = document.getElementById('installmsg'), help = document.getElementById('installhelp');
+var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function say(t) { msg.textContent = t; msg.hidden = !t; }
+if (!standalone) help.hidden = false;                       // manual steps are always there when running in the browser
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
-btn.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }); });
+btn.addEventListener('click', function () {
+  if (!deferred) return;
+  var p = deferred; deferred = null; btn.disabled = true;
+  p.prompt();
+  p.userChoice.then(function (c) {
+    btn.disabled = false;
+    if (c.outcome === 'accepted') {                         // Android installs in the background; this can take up to a minute
+      btn.hidden = true;
+      say('⏳ جارٍ التثبيت… قد يستغرق حتى دقيقة. ستظهر الأيقونة على الشاشة الرئيسية أو في قائمة التطبيقات، ويصلك إشعار من Chrome عند الانتهاء.');
+      setTimeout(function () { if (!installed) { say('لم يكتمل التثبيت بعد. تأكد من الاتصال بالإنترنت، ثم جرّب الطريقة اليدوية بالأسفل.'); help.open = true; } }, 90000);
+    } else {                                                // cancelled: the browser gives one prompt per page load
+      btn.hidden = true; help.open = true;
+      say('تم إلغاء التثبيت. أعد تحميل الصفحة ليظهر الزر من جديد، أو استخدم الطريقة اليدوية بالأسفل.');
+    }
+  });
+});
+var installed = false;
+window.addEventListener('appinstalled', function () { installed = true; btn.hidden = true; help.hidden = true; say('✅ تم تثبيت التطبيق. افتحه من الشاشة الرئيسية أو من قائمة التطبيقات.'); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
 </script>
 </body>
