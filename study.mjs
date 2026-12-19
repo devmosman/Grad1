@@ -30,7 +30,7 @@ async function load() {
     document.head.append(script);
   });
   return QUESTIONS.map(q=>({
-    ...q,subject:sub,source:'pdf',number:q.id+1,lesson:LESSONS[q.lesson].en,
+    ...q,subject:sub,source:'pdf',number:q.id+1,lessonIndex:q.lesson,lesson:LESSONS[q.lesson].en,
     text:q.s,answer:q.type==='spot'?'The smaller animal':[].concat(q.a).join(' → '),
     options:q.opts,explanation:q.e,kind:q.type||'choice'
   }));

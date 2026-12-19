@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
 const KEY = SUBJECT.key;
-const DEFAULTS = { stars: 0, best: {}, mastered: [], mistakes: [], wrong: {}, history: [], sound: true, autoRead: true, showAr: false, helpPics: true };
+const DEFAULTS = { version: 1, completed: [], stats: {}, days: {}, stars: 0, best: {}, mastered: [], mistakes: [], wrong: {}, history: [], sound: true, autoRead: true, showAr: false, helpPics: true };
 
 document.title = SUBJECT.title + ' – Grade 1';
 $('#title').textContent = `${SUBJECT.icon} ${SUBJECT.title}`;
@@ -18,7 +18,7 @@ let S = (() => {
     const raw = localStorage.getItem(KEY);
     if (raw) return Object.assign(fresh(), Progress.load(KEY));
     const s = fresh();                                   // question bank changed: keep only the stars of the old version
-    if (SUBJECT.oldKey) s.stars = (JSON.parse(localStorage.getItem(SUBJECT.oldKey) || '{}').stars) || 0;
+    if (SUBJECT.oldKey) s.stars = Progress.load(SUBJECT.oldKey).stars;
     return s;
   } catch { return fresh(); }
 })();

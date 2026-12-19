@@ -80,10 +80,10 @@ function language(q, rand, words) {
 }
 export function generate(bank,index,seed,words) {
   const rand=random(seed), lesson=[...new Set(bank.map(q=>q.lesson))][index];
-  const pool=bank.filter(q=>q.lesson===lesson&&!q.ambiguity&&!q.review);
+  const pool=bank.filter(q=>q.lesson===lesson&&(!q.ambiguity||q.kind==='order')&&!q.review);
   const q=pool[rand(pool.length)];
   const subject=bank[0].subject;
-  const [text,a,explanation,choices,kind='choice']=subject==='math'?math(lesson,rand):language(q,rand,words?.filter(w=>w[0]===index));
+  const [text,a,explanation,choices,kind='choice']=subject==='math'?math(lesson,rand):language(q,rand,words?.filter(w=>w[0]===q.lessonIndex));
   const answer=String(a);
   const options=kind==='order'?mix(choices,rand):kind==='open'?[]:mix([answer,...mix([...new Set((choices||[a-1,a+1,a+2]).map(String))].filter(v=>v!==answer),rand).slice(0,2)],rand);
   return {id:'g1-'+index+'-'+seed,lesson,subject,source:'generated',kind,text,answer,options,explanation,passage:q?.passage};
