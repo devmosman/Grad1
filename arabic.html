@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" data-subject="arabic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<meta name="description" content="لغتي للصف الأول – مراجعة نهاية الفصل الأول.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<title>Grade 1 Revision</title>
+</head>
+<body>
+<header>
+  <button class="hubbtn" data-act="hub" aria-label="All subjects">⬅ <span class="ar">المواد</span></button>
+  <div class="grow">
+    <h1 id="title"></h1>
+    <div class="sub">Grade 1 · Term 1 · Quiz 2</div>
+  </div>
+  <div class="starbox" aria-label="Stars">⭐ <span id="stars">0</span></div>
+</header>
+<main>
+  <section id="app"></section>
+  <noscript><p class="panel">Please turn on JavaScript to play.</p></noscript>
+</main>
+<nav aria-label="Main">
+  <button data-go="home"><span>🏠</span>Home</button>
+  <button data-go="learn"><span>📚</span>Learn</button>
+  <button data-go="games"><span>🎮</span>Games</button>
+  <button data-go="exam"><span>📝</span>Exam</button>
+</nav>
+<!-- one engine (app.js) for every subject: loader.js reads arabic.json, prepares the data and starts app.js -->
+<script src="progress.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

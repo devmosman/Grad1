@@ -1,6 +1,6 @@
 # Source coverage · first term 2026/2027
 
-Baseline main was eb030c9 (v10). The revision branch started this import at 6789f49. Science (55) and Citizenship (46) retain their original data and 69 files under img/. The three additional sources have 312 records. Across all subjects there are 413 source activities and 47 lesson groups.
+Science (55) and Citizenship (46) retain their original data and 69 files under img/. The three additional sources have 312 records. Across all subjects there are 413 source activities and 47 lesson groups.
 
 | PDF | Pages inspected | Manifest | Activities | Unique WebP |
 |---|---:|---|---:|---:|
@@ -35,8 +35,18 @@ The vocalized syllable analysis follows short vowels, long vowels and a precedin
 
 Generated tasks use separate IDs with version, lesson index and seed in each subject's storage. Sessions draw up to ten distinct prompts or choice sets from lesson templates, vocabulary and reading passages. Finite lessons can yield fewer. A generated worksheet keeps the same set when the answer key is toggled. Validation exercises 100 seeds per lesson across 47 groups. This is a test sample, not a claim of 4,700 distinct questions.
 
-## Browser evidence
+## How the app uses these records
 
-At 1023a94 the commands in the README passed. The original exam tests ran through 55 Science and 46 Citizenship answers both online and offline. The Pages-path suite replayed all 312 new activities, including 300 graded responses and 12 review-only items. It also checked offline navigation, scoped cache upgrades, daily reward replay, saved data migration, parent export/reset, seven model controls, touch drawing and resizing, RTL keyboard ordering, missing speech API, game interactions, image decoding and A4 PDF output. The worker update test uses a simulated prior worker and v10 cache. The 360, 768 and 1440 pixel layouts are Chromium emulations. A separate smoke check verified the requested ar-SA and en-US speech locales using a stub and exercised alternate verb and free writing responses. Real device voices, physical stylus hardware, OS installation and physical printing were not tested.
+- 300 of the 312 new records are graded questions. The other 12 never count for mastery and sit in the **Writing corner**: six English writing tasks, and six Arabic items whose answer the school has to confirm (poem lines 5–6, true/false 2, 10, 11, and the four-part split of مَدْرَسَةُ).
+- Fact-family houses (math 89–92) became "tap the four true facts"; missing letters (English Phonics B) became four letter buttons; Arabic syllables and word order are tapped in order.
+- English verbs: only the sheet's answer is marked right. If the child picks another word that can also be an action, the app says so kindly.
+- Math notes 60, 78, 101 and 114 are shown under the question; all notes are listed on the parents page.
+- The three reading illustrations are kept in `sheets/` but not shown, so the question stays next to the text.
 
-[Subjects](docs/subjects.png) · [Math lab](docs/house.png) · [Reading](docs/reading.png) · [Arabic assembly](docs/syllables.png)
+## Checked at this revision
+
+`node tests/content.mjs` and `python -B tests/browser.py` pass: every sheet question of the five subjects is answered correctly (whole-sheet exam) and wrongly, with the expected answers taken from the JSON sources (math re-computed) and, for Science and Citizenship, from a key typed from the sheets. The run also plays every game, the daily challenge twice, the writing corner, worksheets with answer key, export, and reopens all pages offline.
+
+The Mathematics, English and Arabic PDFs were not available for this review; their records were checked for arithmetic and internal consistency and read through, not compared with the printed pages.
+
+[Subjects](docs/subjects.png) · [Math lab](docs/house.png) · [Reading](docs/reading.png) · [Arabic syllables](docs/syllables.png)

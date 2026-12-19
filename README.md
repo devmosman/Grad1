@@ -1,32 +1,53 @@
-# Grade 1 · First term revision
+# Grade 1 Revision · first term
 
-Static, installable web app for Mathematics, English, Arabic, Science and Citizenship. [Source coverage and review notes](COVERAGE.md).
+Installable, offline web app for **Mathematics, English, Arabic (لغتي), Science and Citizenship**, built from the school revision sheets.
+[What each subject covers and what still needs the teacher](COVERAGE.md).
 
-## Run and update
+**Live:** https://devmosman.github.io/Grad1/ (GitHub Pages follows `main`)
 
-Serve this directory with `python -m http.server 8000` and visit `http://localhost:8000/`. No build or runtime dependencies. Start online, wait for service worker activation, then reopen offline. Install from a supporting browser or use the manual steps on the home screen. Speech depends on installed voices.
+| Subject | Graded questions | Source |
+|---|---:|---|
+| Mathematics | 150 | `math.json` – final revision, chapters 2–5 |
+| English | 104 (+6 writing tasks) | `english.json` – final revision |
+| Arabic | 46 (+6 to review with an adult) | `arabic.json` – final revision |
+| Science | 55 | `data-science.js` – Quiz 2 sheet, parts I–XI |
+| Citizenship | 46 | `data-citizenship.js` – Quiz 2 sheet, parts A–D |
 
-- Open a subject to choose lessons, cards, original practice, exams or games. On Science and Citizenship follow **Daily challenge · Worksheets · Progress** for added activities. The home screen also links directly to reports and worksheets for all subjects.
-- The drawing pad supports pen, eraser, undo and clear. Use typed notes or the keyboard instead. Drawings and typed work are temporary. Review them before advancing. No handwriting recognition.
-- Each subject awards three stars for completing its five-question daily challenge once per local calendar day. A gap restarts the current streak without taking away stars or the best streak.
-- Parents can select a subject, inspect progress, export JSON or confirm a reset. Progress belongs to this browser profile and origin. Clearing site data deletes it. Version 1 reads prior keys and infers earlier completion from mastery and outstanding mistakes. Accuracy and daily activity start with newly recorded attempts. Generated attempts count toward accuracy and do not inflate source completion.
+## One app, one engine
+Every subject opens in the same child-friendly shell: **Home · Learn · Games · Exam**.
 
-## Maintenance
+- **Home** – daily challenge (5 questions, +3 ⭐ once a day, streak), lessons, sheet parts, "Practice my mistakes", resume.
+- **Learn** – cards with the sheet picture, voice, Arabic meaning; the **Math lab** (number line, ten-frame, fact-family house…) in Mathematics.
+- **Question types** – choose, true/false, word bank, pick the picture, missing letter, tap all, put in order, tap on the picture.
+- **Games** – Quick 10, Memory, matching, sorting, Life Cycle Puzzle, **New questions** (made fresh by `practice.mjs`), **Builder** (equation / word / sentence), **Writing corner** with a drawing pad.
+- **Exam** – sheet order, answers at the end; a short exam (21–25 questions) or the whole sheet.
+- **Parents page** – mastery per part, accuracy, activity, most-missed questions, notes to check with the teacher, printable **worksheets** (A4, optional answer key), export, reset.
+- Arabic runs right-to-left with Arabic labels and an Arabic voice.
+- Games and new questions give stars but never change mastery; only sheet questions do.
 
-`index.html` is the hub. `science.html` and `citizenship.html` keep the original `app.js` engine and data files. `study.html?subject=math` (also english, arabic, science, citizenship) uses `study.mjs` with `practice.mjs`, `workspace.mjs` and shared `progress.js`. Preserve IDs, lesson order and generated seed semantics when updating content. Version or migrate saved IDs before reordering.
+## Files
+- `app.js` – the engine for all five subjects · `style.css`, `tools.css`
+- `loader.js` – turns `math.json` / `english.json` / `arabic.json` into the engine's data (lessons, cards, games)
+- `data-science.js`, `data-citizenship.js` – the two Quiz 2 subjects in the engine's own format
+- `practice.mjs` – seeded generator of new questions · `workspace.mjs` – math lab and drawing pad · `progress.js` – saved progress
+- `math.html`, `english.html`, `arabic.html`, `science.html`, `citizenship.html` – the same page; only the data differs
+- `index.html` – subjects page · `study.html` – redirect for old links · `sw.js` – offline cache
+- `sheets/` – pictures cut from the final-revision sheets · `img/` – Quiz 2 pictures
 
-Keep paths relative. Add shell files to `sw.js` and bump VERSION on every deployment, including data-only edits. The worker reads image paths from the three JSON manifests during install. Keep the Pages branch root, `.nojekyll`, manifest scope and icons intact. Updates require an online visit and reload. The public Pages build follows main.
+## Add a subject
+1. Write `<subject>.json` (same record shape as `english.json`) and add its settings to `loader.js`.
+2. Copy `math.html` with `data-subject="<subject>"`, add a card to `index.html`, and the files to `sw.js`.
 
-## Verification
-
-Use Node 22+, Python 3, Playwright, Chromium and Poppler pdfinfo. Install Python Playwright with `python -m pip install playwright`. If Chromium is absent, use `python -m playwright install chromium`.
+## Check before publishing
+Needs Node 22+, Python 3 and Playwright (`python -m pip install playwright`, `python -m playwright install chromium`).
 
 ```sh
-node tests/content.mjs
-python -B tests/regression.py
-python -B tests/regression.py --offline
-python -B tests/browser.py
-git diff --exit-code origin/main -- data-science.js data-citizenship.js img/
+node tests/content.mjs        # sources: ids, pictures, arithmetic, 100 seeds per lesson for new questions
+python -B tests/browser.py    # every question right and wrong, every game, parents page, worksheets, offline
 ```
 
-The browser suite serves the app under /Grad1/, exercises a worker update, runs offline with emulated touch, and requires no real school or family data. Browser answer replay validates the interface and recorded scores. It cannot certify a school's intended answer for ambiguous text.
+`tests/browser.py math` runs one subject; `--shots DIR` saves screenshots.
+Bump `VERSION` in `sw.js` on every release so installed copies update. Keep paths relative and ids stable (saved progress uses them).
+
+## Not covered by the tests
+Real device voices, installing on a phone, a real printer and stylus hardware.

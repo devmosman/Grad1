@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2f6fed">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="study.css">
-<title>Grade 1 · Revision</title>
+<title>Grade 1 Revision</title>
+<script>
+// study.html was replaced by one page per subject; old links and bookmarks land on the right one
+var p = new URLSearchParams(location.search), s = p.get('subject'), v = p.get('view');
+var ok = ['math', 'english', 'arabic', 'science', 'citizenship'];
+location.replace(ok.indexOf(s) < 0 ? './' : s + '.html' + (v === 'parent' ? '#parent' : v === 'print' ? '#print' : ''));
+</script>
 </head>
-<body>
-<header><a class="hubbtn" href="./">Subjects<br>المواد</a><h1></h1><span class="starbox"></span></header>
-<main><div id="tools"></div><section id="study" aria-live="polite"></section></main>
-<script src="progress.js"></script>
-<script type="module" src="study.mjs"></script>
-</body>
+<body><a href="./">Grade 1 Revision</a></body>
 </html>

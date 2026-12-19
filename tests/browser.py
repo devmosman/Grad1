@@ -1,254 +1,265 @@
-"""Browser acceptance checks under the GitHub Pages path. Run from repo root."""
-import json
-import subprocess
-import tempfile
+"""End-to-end check of all five subjects in Chromium.
+
+    python -B tests/browser.py            # everything
+    python -B tests/browser.py math       # one subject (math, english, arabic, science, citizenship)
+    python -B tests/browser.py --shots DIR  # also save screenshots
+
+Needs: python -m pip install playwright ; python -m playwright install chromium
+Every sheet question is answered once correctly (full exam) and once wrongly, each game is played,
+and the app is reopened offline. Answers are compared with the JSON sources / an independent key.
+"""
+import asyncio, json, re, sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
+from playwright.async_api import async_playwright
 
-from regression import Handler, ThreadingHTTPServer, Thread, partial, sync_playwright, which
+ROOT = Path(__file__).resolve().parent.parent
+SHOTS = Path(sys.argv[sys.argv.index('--shots') + 1]) if '--shots' in sys.argv else None
+ONLY = [a for a in sys.argv[1:] if a in ('math', 'english', 'arabic', 'science', 'citizenship')]
+T, F = 'True', 'False'
+# answer keys typed from the school sheets, independent of the data files
+KEYS = {
+ 'citizenship': ['continent','peak','low','rain','cold','country','neighbors','government','desert','share',
+  'gifts','neighborhood','ice','flat','Asia','smile','island','sharing','oasis','penguin',
+  'Mountain','Desert','Plain','Penguin','Oasis','Neighbor','Camel','Valley','Island',
+  T,F,T,T,F,T,T,F,T,F,F,F,T,T,T,F,T],
+ 'science': ['desert','environment','boy-desk','Water','salt','ocean','meadow','it is smaller','young plant','fish',
+  F,F,T,T,T,T,T,F,F,T, 'Forest','Meadow','Desert','Wetland','Ocean',
+  'seed','young plant','adult plant',['seed','young-plant','adult-plant'],
+  ['tapir-1','tapir-2','tapir-3'],['egg','chick','hen'],
+  'Alike','Alike','Alike','Different','Different','Different','young-leaves','parent-flower','prairie-dogs',
+  'hit','hit','hit','kit','lamb','calf','duckling','poult',
+  ['water','food','air','shelter'],['green-fish','dog','snake','boy','flower'],
+  'same','smaller','more','fur','sizes'],
+}
+ZW = '\u200b'
+errors = []
 
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
 
-class Pages(Handler):
-    old = True
+def calc(expr):
+    return sum(int(t) for t in re.findall(r'[+-]?\d+', expr.replace('−', '-')))
 
-    def translate_path(self, path):
-        return super().translate_path(path.removeprefix('/Grad1'))
+def source_key(sub):
+    """Expected answers of a JSON subject, taken from the source file; math is re-computed."""
+    out = []
+    for r in json.loads((ROOT / f'{sub}.json').read_text('utf-8'))['questions']:
+        if r['kind'] == 'open' or r.get('review'): continue
+        a = r['answer']
+        if sub == 'math' and r['equation'] != 'shape':
+            e = r['equation']
+            if r['kind'] == 'family':
+                assert all(calc(x.split('=')[0]) == int(x.split('=')[1]) for x in a.replace(' ', '').split(',')), r['id']
+            elif '=' not in e: assert str(calc(e)) == a, r['id']
+            elif '_' in e: l, rr = e.replace('_', a).split('='); assert calc(l) == calc(rr), r['id']
+            else: l, rr = e.split('='); assert str(calc(l) == calc(rr)) == a, r['id']
+        if r['kind'] == 'family': a = sorted(re.sub(r'\s', '', x).replace('-', '−') for x in a.split(','))
+        elif r['kind'] == 'order': a = a.split(' ')
+        out.append(a)
+    return out
 
-    def do_GET(self):
-        if self.old and self.path == '/Grad1/sw.js':
-            self.send_response(200)
-            self.send_header('Content-Type', 'text/javascript')
-            self.end_headers()
-            self.wfile.write(b"self.addEventListener('activate',e=>e.waitUntil(clients.claim()))")
-        else:
-            super().do_GET()
+def norm(a):
+    if isinstance(a, list): return [re.sub(r'\s', '', x.replace(ZW, '')) for x in a]
+    return a
 
+async def answer(pg, correct=True, nxt=True):
+    q = await pg.evaluate("(()=>{const c=ctx,q=c.list[c.i];return {type:q.type||'single',a:q.a,opts:c.opts,zone:q.spot&&q.spot.zone,exam:c.exam}})()")
+    if q['type'] == 'spot':
+        bb = await pg.locator('.spot img').bounding_box(); z = q['zone']
+        fx, fy = ((z[0]+z[2])/2, (z[1]+z[3])/2) if correct else ((0.9, 0.1) if z[0] < 0.4 else (0.1, 0.1))
+        await pg.mouse.click(bb['x'] + bb['width']*fx, bb['y'] + bb['height']*fy)
+    elif q['type'] in ('multi', 'order'):
+        seq = list(q['a']) if correct else (list(reversed(q['a'])) if q['type'] == 'order' else [o for o in q['opts'] if o not in q['a']][:1] + q['a'][:1])
+        for o in seq: await pg.click(f'.opt[data-j="{q["opts"].index(o)}"]')
+        if not q['exam']: await pg.click('#check')
+    else:
+        idx = q['opts'].index(q['a']) if correct else next(i for i, o in enumerate(q['opts']) if o != q['a'])
+        await pg.click(f'.opt[data-j="{idx}"]')
+    await pg.wait_for_timeout(50)
+    if not q['exam']:
+        assert await pg.locator('.opt.good, .ring:not([hidden])').count() >= 1, 'no correct mark'
+        if not correct: assert await pg.locator('.opt.bad, .dot.bad, .opt.good').count() >= 1
+    if nxt: await pg.click('#next')
+    return q
 
-def images(page):
-    page.evaluate('Promise.all([...document.images].map(i=>i.decode()))')
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), page.url
+async def subject(ctx, base, sub):
+    pg = await ctx.new_page()
+    pg.on('console', lambda m: errors.append(f'{sub}: {m.text}') if m.type == 'error' else None)
+    pg.on('pageerror', lambda e: errors.append(f'{sub}: PAGEERR {e}'))
+    pg.on('response', lambda r: errors.append(f'{sub}: HTTP {r.status} {r.url}') if r.status >= 400 else None)
+    raw = pg.click
+    async def click(sel):
+        await raw(sel, timeout=6000); await pg.wait_for_timeout(70)
+    pg.click = click
+    async def shot(name, full=False):
+        if SHOTS: await pg.screenshot(path=str(SHOTS / f'{sub}_{name}.png'), full_page=full)
+    start = lambda expr: pg.evaluate(expr)
+    await pg.goto(base + sub + '.html'); await pg.wait_for_selector('.tile'); await pg.wait_for_timeout(300)
 
+    # 1 content: engine answers = independent key
+    qs = await pg.evaluate("QUESTIONS.map(q=>({id:q.id,sec:q.sec,a:q.a,opts:q.opts,type:q.type||''}))")
+    key = KEYS.get(sub) or source_key(sub)
+    got = [sorted(norm(q['a'])) if q['type'] == 'multi' and sub == 'math' else norm(q['a']) for q in qs]
+    assert got == [norm(k) for k in key], f'{sub}: answers differ from the key'
+    assert all(q['type'] == 'spot' or all(x in q['opts'] for x in (q['a'] if isinstance(q['a'], list) else [q['a']])) for q in qs)
+    pics = await pg.evaluate("[...new Set([...QUESTIONS.flatMap(q=>[...(q.scene||[]),...(q.pics?q.opts:[]),...(q.spot?[q.spot.img]:[]),...(q.asset?[q.asset]:[])]),...Object.values(WORD_PICS),...MEMORY.flat().filter(k=>k.img).map(k=>k.img),...(typeof REVIEW==='undefined'?[]:REVIEW).filter(r=>r.asset).map(r=>r.asset)])].map(img)")
+    missing = [p for p in pics if (await ctx.request.get(base + p)).status != 200]
+    assert not missing, missing
+    print(f'[{sub}] {len(qs)} questions match the key · {len(pics)} pictures present')
+    await shot('home', True)
 
-def exam(page, subject):
-    bank = json.loads(Path(subject+'.json').read_text())['questions']
-    page.click('#exam')
-    # Exercise all inputs and the real form handlers, without waiting for animation frames.
-    page.evaluate("""bank=>{
-        for (const q of bank) {
-          const submit=document.querySelector('#submit')
-          const pick=[...document.querySelectorAll('.pick')]
-          if(q.kind==='choice') pick[q.options.indexOf(q.answer)].click()
-          else if(q.kind==='order') {
-            for(const s of q.answer.split(' ')) pick.find(b=>b.textContent===s&&!b.disabled).click()
-          } else {
-            document.querySelectorAll('.entry').forEach((el,i)=>{
-              el.value=q.kind==='open'?'My own writing.':q.answer.split(', ')[i]
-              el.dispatchEvent(new Event('input'))
-            })
-          }
-          if(submit.disabled)throw Error(q.id)
-          submit.click()
-        }
-    }""", bank)
-    total = sum(q['kind'] != 'open' and not q.get('review') for q in bank)
-    assert f'{total} / {total}' in page.inner_text('#study h2'), page.inner_text('#study h2')
-    print(subject, 'exam:', len(bank), 'submitted,', total, 'graded')
+    # 2 main exam, all correct, with one step back
+    await pg.click('nav [data-go=exam]'); await shot('examhome')
+    quota = await pg.evaluate('!!QUOTA')
+    await pg.click('[data-act=quotaexam]' if quota else '[data-act=fullexam]')
+    n = await pg.evaluate('ctx.list.length'); secs = await pg.evaluate('ctx.list.map(q=>q.sec)')
+    order = list(dict.fromkeys(q['sec'] for q in qs))
+    assert secs == sorted(secs, key=order.index), 'exam is not in sheet order'
+    for i in range(n):
+        if i == 3:
+            await answer(pg); await pg.click('[data-act=prevq]')
+            assert await pg.locator('.opt.sel, .dot:not([hidden])').count() >= 1, 'selection lost on back'
+            await pg.click('#next')
+        else: await answer(pg)
+    assert (await pg.inner_text('.word')).replace(' ', '') == f'{n}/{n}'
+    # 3 whole sheet: all correct, then all wrong
+    for good in (True, False):
+        await pg.click('nav [data-go=exam]'); await pg.click('[data-act=fullexam]'); n = await pg.evaluate('ctx.list.length')
+        for i in range(n):
+            if good and SHOTS and i % max(1, n // 6) == 0: await shot(f'q{i:03d}')
+            await answer(pg, good)
+        assert (await pg.inner_text('.word')).replace(' ', '') == (f'{n}/{n}' if good else f'0/{n}')
+    assert await pg.locator('.review').count() == n and await pg.evaluate('S.mistakes.length') == n
+    await shot('review', True)
+    print(f'[{sub}] exams OK (short {len(secs)}, whole sheet {n} right and {n} wrong)')
 
+    # 4 practice every sheet part with instant feedback: first wrong, rest right
+    for s in await pg.evaluate('Object.keys(SECTIONS)'):
+        await start(f"ACTIONS.section({{dataset:{{s:'{s}'}}}})"); await pg.wait_for_selector('.quiz'); k = await pg.evaluate('ctx.list.length')
+        for i in range(k):
+            if i == 0: await answer(pg, False, False); await shot(f'wrong_{s}'); await pg.click('#next')
+            else: await answer(pg)
+        assert (await pg.inner_text('.word')).replace(' ', '') == f'{k-1}/{k}', s
+        await pg.click('[data-go=home]')
+    assert await pg.evaluate('Array.isArray(S.pending)') is False
+    await pg.click('[data-act=mistakes]')
+    for i in range(await pg.evaluate('ctx.list.length')): await answer(pg)
+    assert await pg.evaluate('S.mistakes.length') == 0 and await pg.evaluate('S.mastered.length') == len(qs)
 
-def draw(page):
-    page.click('#workspace summary')
-    canvas = page.locator('canvas')
-    canvas.scroll_into_view_if_needed()
-    rect = canvas.bounding_box()
-    page.touchscreen.tap(rect['x']+30, rect['y']+30)
-    ink = "c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(x=>x)"
-    assert canvas.evaluate(ink)
-    page.set_viewport_size(dict(width=820,height=950))
-    page.wait_for_function("document.querySelector('canvas').width>900")
-    assert canvas.evaluate(ink)
-    page.click('#workspace button:nth-child(2)')
-    page.mouse.click(rect['x']+50,rect['y']+35)
-    page.click('#workspace button:nth-child(4)')
-    assert not canvas.evaluate(ink)
-    canvas.scroll_into_view_if_needed()
-    rect=canvas.bounding_box()
-    page.mouse.click(rect['x']+50,rect['y']+35)
-    page.click('#workspace button:nth-child(1)')
-    page.mouse.click(rect['x']+70,rect['y']+45)
-    assert canvas.evaluate(ink)
-    page.click('#workspace button:nth-child(3)')
-    assert not canvas.evaluate(ink)
-    page.click('#lab summary')
-    for i in range(7):
-        page.select_option('#lab select',index=i)
-        page.locator('#lab input').first.press('ArrowRight')
-        assert page.locator('.model').inner_text()
-    page.select_option('#lab select',index=0)
-    page.click('#lab button:last-child')
-    page.click('#lab button:first-child')
+    # 5 daily challenge: +3 stars once, streak 1
+    await pg.click('[data-go=home]'); stars = await pg.evaluate('S.stars'); await pg.click('[data-act=daily]')
+    for i in range(5): await answer(pg)
+    assert await pg.evaluate('S.streak') == 1 and await pg.evaluate('S.stars') == stars + 5 + 3
+    await pg.click('[data-go=home]'); await pg.click('[data-act=daily]')
+    for i in range(5): await answer(pg)
+    assert await pg.evaluate('S.stars') == stars + 13, 'daily bonus given twice'
 
+    # 6 learn cards, parents page, worksheets
+    await pg.click('nav [data-go=learn]')
+    for k in range(await pg.evaluate('WORDS.length')): await pg.click('[data-act=cardnav][data-d="1"]')
+    await shot('learn')
+    await pg.click('nav [data-go=home]'); await pg.click('[data-go=parent]'); await pg.wait_for_selector('.prow'); await shot('parent', True)
+    async with pg.expect_download() as dl: await pg.click('[data-act=export]')
+    saved = json.loads(Path(await (await dl.value).path()).read_text('utf-8')); assert saved['stars'] == stars + 13
+    await pg.click('[data-go=print]'); tasks = await pg.locator('.task').count(); assert tasks >= len(qs) - 3
+    await pg.click('[data-act=pkey]'); assert await pg.locator('.key p').count() == tasks
+    await pg.click('[data-act=pfresh]'); await pg.wait_for_timeout(600); assert 5 <= await pg.locator('.task').count() <= 12
+    await shot('print', True)
+    await pg.emulate_media(media='print'); assert not await pg.locator('nav').is_visible(); await pg.emulate_media(media='screen')
 
-def run(page,base):
-    page.goto(base)
-    page.wait_for_function("!!navigator.serviceWorker.controller")
-    page.evaluate("""async()=>{
-      await caches.open('grad1-unrelated')
-      const old=await caches.open('grad1-v10')
-      await old.add('science.html')
-      localStorage.setItem('science-g1-q2-v2', JSON.stringify({stars:42,mastered:[1],mistakes:[2],history:[]}))
-      localStorage.setItem('grad1-english','{bad')
-      localStorage.setItem('grad1-arabic','{"mastered":true,"history":[null]}')
-    }""")
-    Pages.old=False
-    page.evaluate("""async()=>{
-      const next=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(1),{once:true}))
-      await (await navigator.serviceWorker.ready).update()
-      return Promise.race([next,new Promise((_,fail)=>setTimeout(()=>fail(Error('upgrade timeout')),30000))])
-    }""")
-    page.wait_for_function("caches.keys().then(a=>!a.includes('grad1-v10'))")
-    assert page.evaluate("caches.has('grad1-unrelated')")
-    print('scope upgrade OK')
-    page.context.set_offline(True)
-    page.reload()
-    assert page.locator('.subject').count()==5
-    images(page)
-    page.screenshot(path='/tmp/subjects.png',full_page=True)
-    for sub in ['math','english','arabic','science','citizenship']:
-        page.goto(base)
-        page.click('.subject[href*="'+sub+'"]')
-        legacy=sub in ('science','citizenship')
-        if legacy:
-            if sub=='science':
-                assert page.evaluate('S.stars===42&&S.completed.length===2')
-            page.click('[data-act=lesson]')
-            page.click('[data-act=cardnav][data-d="1"]')
-            page.click('[data-go=games]')
-            page.click('[data-act=memory]')
-            page.locator('.mcard').first.click()
-            assert page.locator('.mcard.up').count()==1
-            page.click('nav [data-go=games]')
-            page.locator('[data-act=match]').first.click()
-            left=page.locator('[data-act=mleft]').first
-            index=left.get_attribute('data-n')
-            left.click()
-            page.click(f'[data-act=mright][data-n="{index}"]')
-            assert page.evaluate('ctx.score')==1
-            page.click('nav [data-go=games]')
-            page.locator('[data-act=sort]').first.click()
-            page.wait_for_selector('.bin')
-            target=page.evaluate('ctx.items[0][1]')
-            page.click(f'.bin[data-k="{target}"]')
-            assert page.evaluate('ctx.score')==1
-            if sub=='science':
-                page.click('nav [data-go=games]')
-                page.click('[data-act=cycle]')
-                page.click('[data-act=stage][data-n="0"]')
-                assert page.locator('.chain .filled').count()==1
-            page.click('nav [data-go=home]')
-            page.click('a[href^="study"]')
-        page.wait_for_selector('#daily')
-        for width in [360,768,1440]:
-            page.set_viewport_size(dict(width=width,height=900))
-            images(page)
-        page.set_viewport_size(dict(width=390,height=844))
-        if sub=='math':
-            draw(page)
-            page.click('#original')
-            page.click('#say')
-            assert page.inner_text('#voice')
-            page.click('[data-i="1"]')
-            page.click('#submit')
-            assert page.locator('#feedback .bad').count()
-            page.reload()
-            page.wait_for_selector('#resume')
-            page.click('#resume')
-            assert page.locator('#study .pill').first.inner_text().endswith('#1')
-            page.click('#home')
-            page.click('#misses')
-            page.click('[data-i="0"]')
-            page.click('#submit')
-            assert page.locator('#feedback .good').count()
-            page.click('#home')
-            assert not page.locator('#misses').count()
-        if sub=='arabic':
-            page.screenshot(path='/tmp/arabic-home.png',full_page=True)
-            assert page.evaluate("document.documentElement.dir==='rtl'")
-            page.select_option('#lesson','3')
-            page.click('#original')
-            for s in ['أَفْ','نَا','نُ']:
-                page.get_by_role('button',name=s,exact=True).press('Enter')
-            page.screenshot(path='/tmp/syllables.png',full_page=True)
-            page.click('#submit')
-            assert page.locator('#feedback .good').count()
-            page.click('#home')
-            page.select_option('#lesson','-1')
-        if not legacy:
-            page.click('#cards')
-            page.click('#submit')
-            assert page.inner_text('#feedback')
-            page.click('#home')
-            exam(page,sub)
-            page.click('#home')
-        page.click('#game')
-        page.locator('.pick').first.click()
-        page.click('#undo')
-        page.click('#home')
-        page.click('#variable')
-        images(page)
-        page.click('#home')
-        stars=int(page.inner_text('.starbox').split()[-1])
-        for _ in range(2):
-            page.reload()
-            page.click('#daily')
-            for i in range(5):
-                page.locator('.pick').first.click()
-                page.click('#submit')
-                page.click('#submit')
-            assert int(page.inner_text('.starbox').split()[-1])==stars+3
-            page.click('#home')
-        page.click('#parent')
-        assert page.locator('.stats').count()>1
-        with page.expect_download():
-            page.click('#export')
-        page.click('#print')
-        images(page)
-        page.select_option('#lesson','0')
-        page.check('#answers')
-        with tempfile.TemporaryDirectory() as tmp:
-            target=Path(tmp)/'print.pdf'
-            page.pdf(path=str(target),prefer_css_page_size=True)
-            info=subprocess.check_output(['pdfinfo',target],text=True)
-            assert 'A4' in info and target.stat().st_size>10000,info
-        page.check('#generated')
-        assert page.locator('.key p').count()
-        images(page)
-        print(sub,'offline daily, parent, print OK')
-    page.select_option('#subject','english')
-    page.wait_for_url('**/*subject=english*')
-    page.click('#home')
-    page.select_option('#lesson','4')
-    page.click('#original')
-    images(page)
-    assert page.locator('.passage').count()
-    page.screenshot(path='/tmp/reading.png',full_page=True)
-    page.click('#parent')
-    page.once('dialog',lambda d:d.accept())
-    page.click('#reset')
-    page.wait_for_function("localStorage.getItem('grad1-english') && !JSON.parse(localStorage.getItem('grad1-english')).stars")
+    # 7 games
+    await pg.click('nav [data-go=games]'); await shot('games', True)
+    if await pg.locator('[data-act=memory]').count():
+        await pg.click('[data-act=memory]'); cards = await pg.evaluate('ctx.cards')
+        for i in range(6):
+            a, b = [j for j, k in enumerate(cards) if k['n'] == i]
+            await pg.click(f'.mcard[data-j="{a}"]'); await pg.click(f'.mcard[data-j="{b}"]')
+            if i == 3: await shot('memory')
+        await pg.wait_for_selector('[data-act=memory].primary')
+    for g in range(await pg.evaluate('MATCH_SETS.length')):
+        await pg.click('nav [data-go=games]'); await pg.click(f'[data-act=match][data-g="{g}"]')
+        for r in range(await pg.evaluate('ctx.rounds.length')):
+            ns = await pg.evaluate('ctx.rounds[ctx.r]')
+            for k, x in enumerate(ns):
+                await pg.click(f'[data-act=mleft][data-n="{x}"]'); await pg.click(f'[data-act=mright][data-n="{x}"]')
+                if r == 0 and k == 0: await shot(f'match{g}')
+            await pg.wait_for_timeout(800)
+        await pg.wait_for_selector('[data-act=match].primary')
+    if await pg.evaluate('!!CYCLES'):
+        await pg.click('nav [data-go=games]'); await pg.click('[data-act=cycle]')
+        for r in range(3):
+            for k in range(3): await pg.click(f'[data-act=stage][data-n="{k}"]')
+            await pg.wait_for_timeout(1250)
+        await pg.wait_for_selector('[data-act=cycle].primary')
+    for g in range(await pg.evaluate('SORTS.length')):
+        await pg.click('nav [data-go=games]'); await pg.click(f'[data-act=sort][data-g="{g}"]'); k = await pg.evaluate('ctx.items.length')
+        for i in range(k):
+            b = await pg.evaluate('ctx.items[ctx.i][1]')
+            if i == 0: await shot(f'sort{g}')
+            await pg.click(f'.bin[data-k={b}]'); await pg.wait_for_timeout(830)
+        await pg.wait_for_selector('[data-act=sort].primary')
+        assert await pg.evaluate("S.best['sort-'+SORTS[%d].id]" % g) == k
+    mastered = await pg.evaluate('S.mastered.length')
+    for act in ['quick', 'generated'] + (['build'] if await pg.evaluate('BUILDS.length') else []):
+        await pg.click('nav [data-go=games]'); await pg.click(f'[data-act={act}]'); await pg.wait_for_selector('.quiz'); k = await pg.evaluate('ctx.list.length')
+        for i in range(k):
+            if i == 1: await shot(act)
+            await answer(pg)
+        assert (await pg.inner_text('.word')).replace(' ', '') == f'{k}/{k}', act
+    assert await pg.evaluate('S.mastered.length') == mastered, 'games changed mastery'
+    if await pg.evaluate('REVIEWS.length'):
+        await pg.click('nav [data-go=games]'); await pg.click('[data-go=writing]'); k = await pg.evaluate('REVIEWS.length')
+        await pg.wait_for_selector('#pad canvas', state='attached'); await shot('writing', True)
+        for i in range(k): await pg.click('[data-act=wdone]')
+        assert await pg.evaluate('REVIEWS.every(r=>S.completed.includes(r.id))')
+    if await pg.evaluate('!!SUBJECT.lab'):
+        await pg.evaluate("ACTIONS.section({dataset:{s:Object.keys(SECTIONS)[0]}})"); await pg.wait_for_selector('#lab details'); await pg.click('#lab summary')
+        for m in range(7): await pg.select_option('#lab select', index=m); assert await pg.locator('#lab .model').inner_text() != ''
+        await shot('lab', True); await pg.click('[data-act=quit]')
+    if sub == 'arabic': assert await pg.evaluate("app.dir") == 'rtl'
+    # 8 saved progress survives a reload; back button returns home
+    await pg.click('nav [data-go=home]'); total = await pg.evaluate('S.stars'); await pg.reload(); await pg.wait_for_selector('.tile'); assert await pg.evaluate('S.stars') == total
+    await pg.click('nav [data-go=games]'); await pg.go_back(); await pg.wait_for_selector('.hero')
+    print(f'[{sub}] practice, daily challenge, learn, parents, worksheets and games OK · ⭐ {total}')
+    await pg.close()
 
+async def main():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{server.server_port}/'
+    if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
+    async with async_playwright() as p:
+        try: browser = await p.chromium.launch()
+        except Exception: browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 800}, device_scale_factor=2, accept_downloads=True)
+        for sub in ONLY or ['math', 'english', 'arabic', 'science', 'citizenship']:
+            await subject(ctx, base, sub)
+        if not ONLY:
+            pg = await ctx.new_page(); pg.on('pageerror', lambda e: errors.append(f'hub: PAGEERR {e}'))
+            pg.on('response', lambda r: errors.append(f'hub: HTTP {r.status} {r.url}') if r.status >= 400 else None)
+            await pg.goto(base); await pg.wait_for_selector('.subject')
+            cards = [(await x.inner_text()).replace('\n', ' | ') for x in await pg.locator('.subject').all()]
+            assert len(cards) == 5 and all('mastered' in c for c in cards), cards
+            if SHOTS: await pg.screenshot(path=str(SHOTS / 'hub.png'), full_page=True)
+            await pg.goto(base + 'study.html?subject=math&view=parent'); await pg.wait_for_url('**/math.html#parent')
+            await pg.goto(base); await pg.evaluate('navigator.serviceWorker.ready.then(()=>1)')
+            for _ in range(60):
+                if await pg.evaluate("caches.keys().then(k=>Promise.all(k.map(n=>caches.open(n).then(c=>c.keys())))).then(a=>a.flat().length)") > 250: break
+                await pg.wait_for_timeout(500)
+            await pg.wait_for_timeout(1500); await ctx.set_offline(True)
+            for u in ['', 'math.html', 'english.html', 'arabic.html', 'science.html', 'citizenship.html']:
+                await pg.goto(base + u); await pg.wait_for_selector('.subject, .tile')
+                bad = await pg.evaluate("typeof QUESTIONS==='undefined'?[]:Promise.all([...new Set(QUESTIONS.flatMap(q=>[...(q.scene||[]),...(q.pics?q.opts:[]),...(q.asset?[q.asset]:[])]))].map(n=>fetch(img(n)).then(r=>r.ok?null:n).catch(()=>n))).then(a=>a.filter(Boolean))")
+                assert not bad, (u, bad[:5])
+            await pg.goto(base + 'math.html#games'); await pg.wait_for_selector('[data-act=generated]'); await pg.click('[data-act=generated]'); await pg.wait_for_selector('.quiz')
+            await ctx.set_offline(False)
+            print('[hub] five cards, old study.html links redirect, everything works offline')
+        await browser.close()
+    server.shutdown()
+    if errors: print('ERRORS:', *errors, sep='\n  '); sys.exit(1)
+    print('ALL OK')
 
-if __name__=='__main__':
-    with ThreadingHTTPServer(('127.0.0.1',0),partial(Pages,directory=str(Path.cwd()))) as server:
-        Thread(target=server.serve_forever,daemon=True).start()
-        with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path=which('chromium'))
-            page=browser.new_page(has_touch=True,device_scale_factor=2,viewport=dict(width=390,height=844))
-            page.set_default_timeout(6000)
-            errors=[]
-            page.on('pageerror',lambda e:(print(e),errors.append(str(e))))
-            page.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
-            page.on('console',lambda msg:errors.append(str(msg.location)+msg.text) if msg.type=='error' else None)
-            page.add_init_script("delete window.speechSynthesis")
-            run(page,f'http://127.0.0.1:{server.server_port}/Grad1/')
-            assert not errors,errors
-            browser.close()
-        server.shutdown()
+asyncio.run(main())

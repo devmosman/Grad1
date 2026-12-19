@@ -10,6 +10,12 @@ const DEFAULTS = { version: 1, completed: [], stats: {}, days: {}, stars: 0, bes
 
 document.title = SUBJECT.title + ' – Grade 1';
 $('#title').textContent = `${SUBJECT.icon} ${SUBJECT.title}`;
+if (SUBJECT.sub) $('header .sub').textContent = SUBJECT.sub;
+const RTL = !!SUBJECT.rtl, T = (en, ar) => RTL ? ar : en;          // Arabic subject: Arabic labels, right-to-left
+if (RTL) { app.dir = 'rtl'; app.lang = 'ar'; document.body.classList.add('rtl'); }
+const REVIEWS = typeof REVIEW === 'undefined' ? [] : REVIEW;       // writing tasks, never graded
+const BUILDS = typeof BUILD === 'undefined' ? [] : BUILD;          // tiles for the "build it" game
+QUESTIONS.forEach((q, n) => { q.n = n; });                         // position on the sheet
 
 /* ---------- storage ---------- */
 const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));
@@ -30,34 +36,53 @@ save();
 const shuffle = a => { a = [...a]; for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [a[j], a[k]] = [a[k], a[j]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
 const same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
-const img = n => `${SUBJECT.imgDir}${n.toLowerCase()}.webp`;
+const img = n => n.includes('/') ? n : `${SUBJECT.imgDir}${n.toLowerCase()}.webp`;   // a full path (sheets/…) is used as it is
+const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const strip = s => String(s).replace(/\u200b/g, '');                 // twin tiles carry an invisible mark
+const marked = tokens => { const seen = {}; return tokens.map(t => { const n = seen[t] || 0; seen[t] = n + 1; return t + '\u200b'.repeat(n); }); };
 /* A picture from the sheet. When it has a clear helper drawing, both are shown together (solo = sheet picture only). */
 const pic = (n, cls = '', solo = false) => {
   const sheet = `<img ${cls ? `class="${cls}" ` : ''}src="${img(n)}" alt="" draggable="false">`;
   if (solo || !S.helpPics || !PIC_HELP[n]) return sheet;
   return `<span class="duo">${sheet}<img class="help" src="${SUBJECT.imgDir}help/${PIC_HELP[n]}.svg" alt="" draggable="false"></span>`;
 };
-const picName = n => PIC_LABEL[n] || (n[0].toUpperCase() + n.slice(1).replace(/-/g, ' '));
+const picName = n => PIC_LABEL[n] || (n.includes('/') ? 'Picture' : n[0].toUpperCase() + n.slice(1).replace(/-/g, ' '));
 const arOf = w => AR[String(w).toLowerCase()] || '';
 const blank = s => s.replace('___', '<span class="blank">_____</span>');
+/* question text: blank, missing letter, underlined word */
+function qHTML(q) {
+  let t = q.letter ? esc(q.s).replace('_', '<span class="blank">_</span>') : blank(esc(q.s));
+  if (q.u) t = t.replace(esc(q.u), `<u>${esc(q.u)}</u>`);
+  return t;
+}
+const trueEquation = s => { const m = s.replace(/\s/g, '').match(/^(\d+)\+(\d+)=(\d+)$/); return !!m && +m[1] + +m[2] === +m[3]; };
+const isPart = k => /^[A-Z]{1,4}$/.test(k);                                // A, II… are sheet part numbers; other keys are names
+const secShort = k => isPart(k) ? k : SECTIONS[k].en;          // A, II… are sheet part numbers; other keys are names
 const isMulti = q => q.type === 'multi' || q.type === 'order';
-const label = (q, o) => q.pics ? picName(o) : o;
+const label = (q, o) => q.pics ? picName(o) : strip(o);
 
 function isRight(q, ans) {
   if (ans == null) return false;
+  const also = q.accepted || [];
   if (q.type === 'multi') return Array.isArray(ans) && same([...ans].sort(), [...q.a].sort());
-  if (q.type === 'order') return Array.isArray(ans) && same(ans, q.a);
-  return ans === q.a;                                    // also 'spot': the answer is 'hit'
+  if (q.type === 'order') {
+    if (!Array.isArray(ans)) return false;
+    const got = ans.map(strip).join(' ');
+    if (q.check === 'equation') return trueEquation(got);          // 2 + 6 = 8 is as good as 6 + 2 = 8
+    return got === q.a.map(strip).join(' ') || also.includes(got);
+  }
+  return ans === q.a || also.includes(ans);                         // also 'spot': the answer is 'hit'
 }
 function answerText(q) {
   if (q.type === 'spot') return 'the small one';
-  if (Array.isArray(q.a)) return q.a.map(o => label(q, o)).join(q.type === 'order' ? ' → ' : ', ');
+  if (Array.isArray(q.a)) return q.a.map(o => label(q, o)).join(q.type !== 'order' ? ', ' : q.pics ? ' → ' : q.check ? ' ' : RTL ? ' ' : q.opts.every(o => strip(o).length < 2) ? '' : ' ');
   return label(q, q.a);
 }
-const spoken = q => q.s.includes('___') && !Array.isArray(q.a) ? q.s.replace('___', q.a) : q.e;
+const spoken = q => q.say ? q.say : q.s.includes('___') && !Array.isArray(q.a) ? q.s.replace('___', q.a) : q.e;
 
 function addStars(n) { if (n > 0) { S.stars += n; save(); $('#stars').textContent = S.stars; } }
 function markResult(q, ok) {
+  if (q.nomark) return;                                  // games and new questions give stars but do not change mastery
   Progress.record(S,q.id,ok);
   if (ok) {
     if (!S.mastered.includes(q.id)) S.mastered.push(q.id);
@@ -73,15 +98,18 @@ function markResult(q, ok) {
 let voice = null;
 function loadVoice() {
   if (!('speechSynthesis' in window)) return;
-  const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang));
+  const L = (SUBJECT.lang || 'en-US').slice(0, 2).toLowerCase();
+  const v = speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith(L));
   voice = v.find(x => /en[-_]US/i.test(x.lang) && /female|samantha|google/i.test(x.name)) || v.find(x => /en[-_]US/i.test(x.lang)) || v[0] || null;
 }
 if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/_{2,}/g, ' blank ').replace(/→/g, ', then ').replace(/[^\x20-\x7E’]/g, ' '));
-  u.lang = 'en-US'; u.rate = 0.8; if (voice) u.voice = voice;
+  const clean = RTL ? text.replace(/_+/g, ' فراغ ').replace(/[\u200b→·–]/g, ' ')
+    : text.replace(/_{2,}/g, ' blank ').replace(/_/g, ' ').replace(/→/g, ', then ').replace(/[^\x20-\x7E’]/g, ' ');
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = SUBJECT.lang || 'en-US'; u.rate = 0.8; if (voice) u.voice = voice;
   speechSynthesis.speak(u);
 }
 const hush = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
@@ -122,6 +150,17 @@ function confetti() {
 let view = 'home', ctx = null;   // ctx = state of the running activity
 const VIEWS = {};
 const NEEDS_CTX = ['quiz', 'result', 'memory', 'match', 'sort', 'cycle'];
+/* Math lab and drawing pad live in workspace.mjs; they are loaded only for subjects that use them */
+let Tools = null, disposePad = null;
+function mountTools() {
+  if (disposePad) { disposePad(); disposePad = null; }
+  if (!Tools) return;
+  const lab = $('#lab'), pad = $('#pad');
+  if (lab && !lab.firstChild) Tools.lab(lab);
+  if (pad && !pad.firstChild) { disposePad = Tools.workspace(pad, RTL); if (pad.dataset.open) $('details', pad).open = true; }
+}
+if (SUBJECT.lab || SUBJECT.pad) import('./workspace.mjs').then(m => { Tools = m; mountTools(); }).catch(() => {});
+const toolsHTML = (open = false) => `${SUBJECT.lab ? '<div id="lab"></div>' : ''}${SUBJECT.pad ? `<div id="pad"${open ? ' data-open="1"' : ''}></div>` : ''}`;
 function go(v, c) {
   hush(); view = v; if (c !== undefined) ctx = c;
   if (location.hash !== '#' + v) { location.hash = v; } else render();
@@ -134,6 +173,7 @@ function render() {
   $('#stars').textContent = S.stars;
   $$('.confetti').forEach(x => x.remove());
   VIEWS[view]();
+  mountTools();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => { hush(); render(); });
@@ -151,33 +191,36 @@ ACTIONS.hub = () => { if (!examRunning() || confirm('Stop the exam?\nهل تري
 
 /* ---------- HOME ---------- */
 VIEWS.home = () => {
-  const pct = Math.round(S.mastered.length / QUESTIONS.length * 100);
-  app.innerHTML = `
-  <section class="panel hero">
-    <h2>Ready to explore? 🚀</h2>
-    <p class="ar">تعلّم، استمع، والعب لتجمع النجوم!</p>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <p class="muted">${S.mastered.length} / ${QUESTIONS.length} questions mastered · ⭐ ${S.stars} stars</p>
-    ${S.mistakes.length ? `<button class="warn wide" data-act="mistakes">🔁 Practice my ${S.mistakes.length} mistake${S.mistakes.length > 1 ? 's' : ''} <small class="ar">راجع أخطائي</small></button>` : ''}
-  </section>
-  ${Array.isArray(S.pending) && S.pending.length?'<button class="wide warn" data-act="resume">Resume practice · متابعة التدريب</button>':''}
-  <a class="pill" href="study.html?subject=${SUBJECT.id}">Daily challenge · Worksheets · Progress</a>
-  <h3>Lessons <span class="ar">الدروس</span></h3>
+  const lessonsHTML = `
+  <h3>${T('Lessons <span class="ar">الدروس</span>', 'الدروس')}</h3>
   <div class="grid">${LESSONS.map((l, j) => {
     const qs = QUESTIONS.filter(q => q.lesson === j), done = qs.filter(q => S.mastered.includes(q.id)).length;
     return `<button class="tile" data-act="lesson" data-l="${j}"><span class="big">${l.icon}</span><b>${l.en}</b><small class="ar">${l.ar}</small><small class="muted">${l.week ? `Week ${l.week} · ` : ''}${done}/${qs.length} ${done === qs.length ? '✅' : ''}</small></button>`;
-  }).join('')}</div>
-  <h3>Practice like the sheet <span class="ar">تدرب مثل ورقة المراجعة</span></h3>
+  }).join('')}</div>`;
+  const sectionsHTML = SUBJECT.hideSections ? '' : `  <h3>Practice like the sheet <span class="ar">تدرب مثل ورقة المراجعة</span></h3>
   <div class="grid">${Object.entries(SECTIONS).map(([k, s]) => {
     const qs = QUESTIONS.filter(q => q.sec === k), done = qs.filter(q => S.mastered.includes(q.id)).length;
-    return `<button class="tile" data-act="section" data-s="${k}"><span class="big">${s.icon}</span><b>${k} – ${s.en}</b><small class="ar">${s.ar}</small><small class="muted">${done}/${qs.length} ${done === qs.length ? '✅' : ''}</small></button>`;
-  }).join('')}</div>
+    return `<button class="tile" data-act="section" data-s="${k}"><span class="big">${s.icon}</span><b>${isPart(k) ? `${k} – ${s.en}` : s.en}</b><small class="ar">${s.ar}</small><small class="muted">${done}/${qs.length} ${done === qs.length ? '✅' : ''}</small></button>`;
+  }).join('')}</div>`;
+  const pct = Math.round(S.mastered.length / QUESTIONS.length * 100);
+  app.innerHTML = `
+  <section class="panel hero">
+    <h2>${T('Ready to explore? 🚀', 'هيّا نبدأ! 🚀')}</h2>
+    <p class="ar">تعلّم، استمع، والعب لتجمع النجوم!</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="muted">${T(`${S.mastered.length} / ${QUESTIONS.length} questions mastered · ⭐ ${S.stars} stars`, `أتقنت ${S.mastered.length} من ${QUESTIONS.length} سؤالًا · ⭐ ${S.stars} نجمة`)}</p>
+    ${S.mistakes.length ? `<button class="warn wide" data-act="mistakes">🔁 Practice my ${S.mistakes.length} mistake${S.mistakes.length > 1 ? 's' : ''} <small class="ar">راجع أخطائي</small></button>` : ''}
+  </section>
+  ${Array.isArray(S.pending) && S.pending.length?'<button class="wide warn" data-act="resume">Resume practice · متابعة التدريب</button>':''}
+  <button class="wide daily ${S.daily === Progress.day() ? 'on' : 'primary'}" data-act="daily">🔥 Daily challenge ${S.daily === Progress.day() ? '✓' : '· +3 ⭐'} <small class="${S.daily === Progress.day() ? 'ar' : ''}">${S.streak ? `${S.streak} day${S.streak > 1 ? 's' : ''} in a row · ` : ''}تحدّي اليوم: ٥ أسئلة</small></button>
+  ${REVIEWS.length ? `<button class="wide" data-go="writing">✍️ Writing corner <small class="ar">ركن الكتابة والمراجعة مع الكبار · ${REVIEWS.filter(r => S.completed.includes(r.id)).length}/${REVIEWS.length}</small></button>` : ''}
+  ${LESSONS.length > 8 ? sectionsHTML + lessonsHTML : lessonsHTML + sectionsHTML}
   <section class="panel">
-    <h3>Settings <span class="ar">الإعدادات</span></h3>
+    <h3>${T('Settings <span class="ar">الإعدادات</span>', 'الإعدادات')}</h3>
     <div class="row">
       <button data-act="toggle" data-k="sound" class="${S.sound ? 'on' : ''}">${S.sound ? '🔔' : '🔕'} Sounds</button>
       <button data-act="toggle" data-k="autoRead" class="${S.autoRead ? 'on' : ''}">🗣️ Auto-read</button>
-      <button data-act="toggle" data-k="showAr" class="${S.showAr ? 'on' : ''}">ع Arabic help</button>
+      ${QUESTIONS.some(q => q.ar) || Object.values(AR).some(Boolean) ? `<button data-act="toggle" data-k="showAr" class="${S.showAr ? 'on' : ''}">ع Arabic help</button>` : ''}
       ${Object.keys(PIC_HELP).length ? `<button data-act="toggle" data-k="helpPics" class="${S.helpPics ? 'on' : ''}">🖼️ Clear pictures <small class="ar">صور توضيحية ملوّنة</small></button>` : ''}
     </div>
     <button class="wide" data-go="parent">👨‍👩‍👦 Parents page <small class="ar">صفحة ولي الأمر: الأخطاء المتكررة وآخر النتائج</small></button>
@@ -185,14 +228,16 @@ VIEWS.home = () => {
 };
 ACTIONS.toggle = b => { S[b.dataset.k] = !S[b.dataset.k]; save(); sfx.tap(); render(); };
 ACTIONS.lesson = b => go('learn', { view: 'learn', lesson: +b.dataset.l, i: 0 });
-ACTIONS.resume = () => startQuiz({title:'Resume practice',list:S.pending.map(id=>QUESTIONS.find(q=>q.id===id)).filter(Boolean)});
-ACTIONS.section = b => startQuiz({ title: `${b.dataset.s} – ${SECTIONS[b.dataset.s].en}`, list: shuffle(QUESTIONS.filter(q => q.sec === b.dataset.s)) });
+ACTIONS.section = b => startQuiz({ title: isPart(b.dataset.s) ? `${b.dataset.s} – ${SECTIONS[b.dataset.s].en}` : SECTIONS[b.dataset.s].en, list: shuffle(QUESTIONS.filter(q => q.sec === b.dataset.s)) });
 ACTIONS.mistakes = () => startQuiz({ title: 'My mistakes', list: shuffle(QUESTIONS.filter(q => S.mistakes.includes(q.id))) });
 
 /* ---------- PARENTS PAGE ---------- */
 VIEWS.parent = () => {
   const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
   const missed = Object.entries(S.wrong).map(([id, n]) => ({ q: byId[id], n })).filter(x => x.q).sort((a, b) => b.n - a.n).slice(0, 6);
+  const tries = Object.values(S.stats).reduce((n, v) => n + v.tries, 0), hits = Object.values(S.stats).reduce((n, v) => n + v.hits, 0);
+  const acc = tries ? Math.round(100 * hits / tries) : null;
+  const notes = [...QUESTIONS.filter(q => q.note), ...REVIEWS.filter(r => r.note)];   // things the sheet leaves unclear
   const date = t => { try { return new Date(t).toLocaleDateString('ar', { day: 'numeric', month: 'short' }); } catch { return ''; } };
   app.innerHTML = `
   <section class="panel" dir="rtl">
@@ -201,13 +246,19 @@ VIEWS.parent = () => {
     <h3>الإتقان حسب أجزاء الورقة</h3>
     ${Object.entries(SECTIONS).map(([k, s]) => {
       const qs = QUESTIONS.filter(q => q.sec === k), done = qs.filter(q => S.mastered.includes(q.id)).length;
-      return `<div class="prow"><span>${k} – ${s.ar}</span><div class="bar"><i style="width:${done / qs.length * 100}%"></i></div><b>${done}/${qs.length}</b></div>`;
+      return `<div class="prow"><span>${isPart(k) ? k + ' – ' : ''}${RTL ? s.en : s.ar || s.en}</span><div class="bar"><i style="width:${done / qs.length * 100}%"></i></div><b>${done}/${qs.length}</b></div>`;
     }).join('')}
+  </section>
+  <section class="panel" dir="rtl">
+    <h3>النشاط</h3>
+    <p>${acc === null ? 'لا توجد محاولات مسجّلة بعد.' : `الدقة <b>${acc}%</b> في ${tries} محاولة`} · 🔥 تحدّي اليوم: ${S.streak || 0} يوم متتالٍ (الأفضل ${S.longest || 0})</p>
+    <p>${Object.entries(S.days).slice(-7).reverse().map(([d, n]) => `<span class="pill">${d.split('-').slice(1).reverse().join('/')} · ${n}</span>`).join('') || ''}</p>
+    ${notes.length ? `<details><summary>⚠️ ${notes.length} ملاحظة تحتاج مراجعة مع المعلّم</summary>${notes.map(n => `<p><b>${esc(n.s)}</b><br><span class="muted">${esc(n.note)}</span></p>`).join('')}</details>` : ''}
   </section>
   <section class="panel">
     <h3 dir="rtl">أكثر الأسئلة خطأً</h3>
-    ${missed.length ? missed.map(({ q, n }) => `<div class="review"><b>${q.s.replace('___', '_____')}</b>
-      <p>✅ ${answerText(q)} <span class="pill x">✗ ${n}</span> ${S.mastered.includes(q.id) && !S.mistakes.includes(q.id) ? '<span class="pill">أتقنه الآن</span>' : ''}</p>
+    ${missed.length ? missed.map(({ q, n }) => `<div class="review"><b>${esc(q.s).replace('___', '_____')}</b>
+      <p>✅ ${esc(answerText(q))} <span class="pill x">✗ ${n}</span> ${S.mastered.includes(q.id) && !S.mistakes.includes(q.id) ? '<span class="pill">أتقنه الآن</span>' : ''}</p>
       <p class="ar">${q.ar || ''}</p></div>`).join('<hr>') : '<p class="ar">لا توجد أخطاء مسجلة بعد.</p>'}
     ${S.mistakes.length ? '<button class="primary wide" data-act="mistakes">🔁 Practice these mistakes</button>' : ''}
   </section>
@@ -215,6 +266,10 @@ VIEWS.parent = () => {
     <h3 dir="rtl">آخر النتائج</h3>
     ${S.history.length ? S.history.map(h => `<div class="prow"><span>${h.exam ? '📝' : '🎯'} ${h.title.replace(/[<>&]/g,'')}</span><b>${h.score}/${h.total}</b><span class="muted">${date(h.t)}</span></div>`).join('') : '<p class="ar">لم يكمل أي تدريب بعد.</p>'}
   </section>
+  <div class="row">
+    <button data-go="print">🖨️ Worksheets <small class="ar">أوراق عمل للطباعة</small></button>
+    <button data-act="export">💾 Export progress <small class="ar">تصدير التقدم</small></button>
+  </div>
   <button data-act="reset" class="ghost wide">🗑️ Reset progress <span class="ar">حذف التقدم</span></button>`;
 };
 ACTIONS.reset = () => { if (confirm('Delete all stars and progress?\nهل تريد حذف كل التقدم؟')) { S = fresh(); S.total = QUESTIONS.length; save(); go('home'); } };
@@ -234,12 +289,13 @@ VIEWS.learn = () => {
     <div class="muted">${L.icon} ${L.en} · ${ctx.i + 1} / ${list.length}</div>
     ${p ? pic(p, 'photo') : `<div class="emoji">${w[4]}</div>`}
     <div class="word">${w[1]}</div>
-    <div class="ar arword">${w[2]}</div>
+    ${w[2] ? `<div class="ar arword">${w[2]}</div>` : ''}
     <p>${w[3]}</p>
-    <button class="primary" data-act="say">🔊 Listen</button>
-    <div class="row"><button data-act="cardnav" data-d="-1">← Back</button><button data-act="cardnav" data-d="1">Next →</button></div>
+    <button class="primary" data-act="say">🔊 ${T('Listen', 'استمع')}</button>
+    <div class="row"><button data-act="cardnav" data-d="-1">${T('← Back', 'السابق →')}</button><button data-act="cardnav" data-d="1">${T('Next →', 'التالي ←')}</button></div>
   </section>
-  <button class="primary wide" data-act="lessonquiz">🎯 Practice ${ctx.lesson < 0 ? 'all questions' : 'this lesson'}</button>`;
+  ${SUBJECT.lab ? '<section class="panel"><div id="lab" data-open="1"></div></section>' : ''}
+  <button class="primary wide" data-act="lessonquiz">🎯 ${ctx.lesson < 0 ? T('Practice all questions', 'تدرّب على كل الأسئلة') : T('Practice this lesson', 'تدرّب على هذا الدرس')}</button>`;
   ctx.say = `${w[1]}. ${w[3]}`;
   if (S.autoRead && ctx.spoken !== w[1]) { ctx.spoken = w[1]; speak(w[1]); }
 };
@@ -252,9 +308,9 @@ ACTIONS.lessonquiz = () => {
 };
 
 /* ---------- QUIZ (practice + exam) ---------- */
-function startQuiz({ title, list, exam = false, bestKey = '' }) {
+function startQuiz({ title, list, exam = false, bestKey = '', daily = false, transient = false }) {
   if (!list.length) return go('home');
-  go('quiz', { view: 'quiz', title, list, exam, bestKey, i: 0, score: 0, answers: [], optsHist: [], taps: [], opts: null, sel: null, done: false });
+  go('quiz', { view: 'quiz', title, list, exam, bestKey, daily, transient, i: 0, score: 0, answers: [], optsHist: [], taps: [], opts: null, sel: null, done: false });
 }
 function optionsFor(q, exam) {
   if (q.type === 'spot') return [];
@@ -268,32 +324,39 @@ function optionsFor(q, exam) {
 }
 VIEWS.quiz = () => {
   const c = ctx, q = c.list[c.i];
-  if (!c.exam) { S.pending=c.list.slice(c.i).map(item=>item.id); save(); }
+  if (!c.exam && !c.transient) { S.pending = c.list.slice(c.i).map(item => item.id); save(); }   // lets the child resume later
   if (!c.opts) c.opts = optionsFor(q, c.exam);
   if (!c.sel) c.sel = c.exam && Array.isArray(c.answers[c.i]) ? [...c.answers[c.i]] : [];
   const multi = isMulti(q), tf = q.opts === TF, last = c.i + 1 === c.list.length;
-  const grid = q.pics ? 'pics' + (c.opts.length > 4 ? ' many' : '') : tf ? 'tf' : c.opts.length > 4 ? 'bank' : '';
+  const tiny = c.opts.length > 0 && c.opts.every(o => strip(o).length <= 2);
+  const grid = q.pics ? 'pics' + (c.opts.length > 4 ? ' many' : '') : tf ? 'tf' : tiny ? 'letters' : c.opts.length > 4 ? 'bank' : '';
   app.innerHTML = `
   <section class="panel quiz">
-    <div class="muted">${c.exam ? '📝 Exam' : c.title} · ${SECTIONS[q.sec].icon} ${q.sec} · ${c.i + 1} / ${c.list.length}${c.exam ? '' : ` · ⭐ ${c.score}`}</div>
+    <div class="muted">${c.exam ? '📝 Exam' : c.title} · ${SECTIONS[q.sec].icon} ${secShort(q.sec)} · ${c.i + 1} / ${c.list.length}${c.exam ? '' : ` · ⭐ ${c.score}`}</div>
     <div class="bar"><i style="width:${c.i / c.list.length * 100}%"></i></div>
-    <h2 class="q">${blank(q.s)}</h2>
+    ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}
+    ${q.passage ? `<div class="passage">${esc(q.passage)}</div>` : ''}
+    ${q.asset ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
+    <h2 class="q ${q.letter ? 'bigword' : ''}">${qHTML(q)}</h2>
+    ${q.note ? `<p class="note">ℹ️ ${esc(q.note)}</p>` : ''}
     ${S.showAr && q.ar ? `<p class="ar">${q.ar}</p>` : ''}
-    <button class="small" data-act="readq">🔊 Read</button>
+    <button class="small" data-act="readq">🔊 ${T('Read', 'استمع')}</button>
     ${q.scene ? `<div class="scene">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
     ${q.type === 'spot' ? `<div class="spot" data-act="spot">${pic(q.spot.img)}<i class="ring" hidden></i><i class="dot" hidden></i></div>` : `
+    ${q.type === 'order' && !q.pics ? '<p id="picked" class="picked" aria-live="polite">…</p>' : ''}
     <div class="opts ${grid}">
       ${c.opts.map((o, j) => `<button class="opt" data-act="answer" data-j="${j}" ${q.pics ? `aria-label="Picture ${j + 1}"` : ''}>${
-        q.pics ? pic(o) : `${tf ? (o === 'True' ? '✅ ' : '❌ ') : ''}${o}${S.showAr && arOf(o) ? `<small class="ar">${arOf(o)}</small>` : ''}`}<b class="badge" hidden></b></button>`).join('')}
+        q.pics ? pic(o) : `${tf ? (o === TF[0] ? '✅ ' : '❌ ') : ''}${esc(strip(o))}${S.showAr && arOf(o) ? `<small class="ar">${arOf(o)}</small>` : ''}`}<b class="badge" hidden></b></button>`).join('')}
     </div>`}
     <p id="feedback" aria-live="polite"></p>
     <div class="row">
-      ${c.exam && c.i > 0 ? '<button data-act="prevq">← Back</button>' : ''}
-      ${multi && !c.exam ? '<button id="check" class="primary" data-act="check" disabled>Check ✓</button>' : ''}
-      <button id="next" class="primary" data-act="nextq" hidden>${last ? 'Finish 🏁' : 'Next →'}</button>
+      ${c.exam && c.i > 0 ? `<button data-act="prevq">${T('← Back', 'السابق →')}</button>` : ''}
+      ${multi && !c.exam ? `<button id="check" class="primary" data-act="check" disabled>${T('Check ✓', 'تحقّق ✓')}</button>` : ''}
+      <button id="next" class="primary" data-act="nextq" hidden>${last ? T('Finish 🏁', 'إنهاء 🏁') : T('Next →', 'التالي ←')}</button>
     </div>
+    ${c.exam || !SUBJECT.lab ? '' : toolsHTML()}
   </section>
-  <button class="ghost wide" data-act="quit">✖ Stop</button>`;
+  <button class="ghost wide" data-act="quit">✖ ${T('Stop', 'إيقاف')}</button>`;
   if (c.exam) {                                   // coming back to an answered exam question
     const a = c.answers[c.i];
     if (q.type === 'spot' && c.taps[c.i]) showDot(c.taps[c.i]);
@@ -301,7 +364,7 @@ VIEWS.quiz = () => {
     else if (a !== undefined) $$('.opt').forEach((b, j) => b.classList.toggle('sel', c.opts[j] === a));
     if (a !== undefined) $('#next').hidden = false;
   }
-  if (S.autoRead && c.spokenI !== c.i) { c.spokenI = c.i; speak(q.s); }
+  if (S.autoRead && c.spokenI !== c.i) { c.spokenI = c.i; speak(q.say || q.s); }
 };
 function paintSel() {                             // multi / order: show what is picked without redrawing the question
   const c = ctx, q = c.list[c.i];
@@ -310,6 +373,7 @@ function paintSel() {                             // multi / order: show what is
     b.classList.toggle('sel', k >= 0); b.setAttribute('aria-pressed', k >= 0);
     const badge = $('.badge', b); badge.hidden = !(q.type === 'order' && k >= 0); badge.textContent = k + 1;
   });
+  if ($('#picked')) $('#picked').textContent = c.sel.map(strip).join(q.opts.every(o => strip(o).length < 2) ? '' : ' ') || '…';
   const ready = q.type === 'order' ? c.sel.length === c.opts.length : c.sel.length > 0;
   if (c.exam) { c.answers[c.i] = ready ? [...c.sel] : undefined; $('#next').hidden = !ready; }
   else if ($('#check')) $('#check').disabled = !ready;
@@ -318,7 +382,7 @@ function showDot(p, cls = '') {
   const d = $('.spot .dot'); d.hidden = false; d.className = 'dot ' + cls;
   d.style.left = p.x * 100 + '%'; d.style.top = p.y * 100 + '%';
 }
-ACTIONS.readq = () => speak(ctx.list[ctx.i].s);
+ACTIONS.readq = () => { const q = ctx.list[ctx.i]; speak((q.passage ? q.passage + ' ' : '') + (q.say || q.s)); };
 ACTIONS.quit = () => { if (!ctx.exam || confirm('Stop the exam?\nهل تريد إيقاف الاختبار؟')) go('home', null); };
 ACTIONS.answer = b => {
   const c = ctx, q = c.list[c.i], o = c.opts[+b.dataset.j];
@@ -356,13 +420,15 @@ function grade(ans) {                             // practice: show right / wron
   markResult(q, ok);
   if (q.type === 'spot') { showRing(q); if (!ok) showDot(c.taps[c.i], 'bad'); }
   else $$('.opt').forEach((z, j) => {
-    const o = c.opts[j], right = Array.isArray(q.a) ? q.a.includes(o) : o === q.a, chosen = Array.isArray(ans) ? ans.includes(o) : ans === o;
+    const o = c.opts[j], chosen = Array.isArray(ans) ? ans.includes(o) : ans === o;
+    const right = Array.isArray(q.a) ? q.a.includes(o) : o === q.a || (ok && chosen);        // an accepted second answer is right too
     z.disabled = true; z.classList.remove('sel');
     if (right) z.classList.add('good'); else if (chosen) z.classList.add('bad');
-    if (q.type === 'order') { const bd = $('.badge', z); bd.hidden = false; bd.textContent = q.a.indexOf(o) + 1; }
+    if (q.type === 'order' && !q.check) { const bd = $('.badge', z); bd.hidden = false; bd.textContent = q.a.indexOf(o) + 1; }
   });
   if ($('#check')) $('#check').hidden = true;
-  $('#feedback').innerHTML = `<b>${ok ? '🌟 Great job!' : '💪 Good try!'}</b> ${ok || q.type === 'spot' ? '' : `Answer: <b>${answerText(q)}</b>. `}${q.e}`;
+  $('#feedback').innerHTML = `<b>${ok ? T('🌟 Great job!', '🌟 أحسنت!') : T('💪 Good try!', '💪 محاولة جيدة!')}</b> ${ok || q.type === 'spot' ? '' : `${T('Answer', 'الإجابة')}: <b>${esc(answerText(q))}</b>. `}${esc(q.e)}`;
+  if (!ok && (q.alt || []).includes(ans)) $('#feedback').innerHTML += `<br><span class="muted">🤔 “${esc(ans)}” can be an action too, but the sheet answer is “${esc(q.a)}”.</span>`;
   $('#next').hidden = false; $('#next').focus({ preventScroll: true });
   if (S.autoRead) speak(spoken(q));
 }
@@ -377,7 +443,8 @@ ACTIONS.nextq = () => {
     c.list.forEach((q, j) => { const ok = isRight(q, c.answers[j]); if (ok) c.score++; markResult(q, ok); });
     addStars(c.score);
   }
-  if (!c.exam) delete S.pending;
+  if (!c.exam && !c.transient) delete S.pending;
+  if (c.daily) { c.dailyFirst = S.daily !== Progress.day(); Progress.daily(S); }        // +3 stars and the streak, once a day
   if (c.bestKey) S.best[c.bestKey] = Math.max(S.best[c.bestKey] || 0, c.score);
   if (c.exam || c.list.length >= 5) S.history = [{ t: Date.now(), title: c.title, score: c.score, total: c.list.length, exam: c.exam }, ...S.history].slice(0, 12);
   save();
@@ -390,30 +457,32 @@ VIEWS.result = () => {
   const wrong = c.list.map((q, j) => ({ q, a: c.answers[j] })).filter(x => !isRight(x.q, x.a));
   const bySec = Object.keys(SECTIONS).map(k => {
     const idx = c.list.map((q, j) => q.sec === k ? j : -1).filter(j => j >= 0);
-    return idx.length ? `<span class="pill">${k}: ${idx.filter(j => isRight(c.list[j], c.answers[j])).length}/${idx.length}</span>` : '';
+    return idx.length ? `<span class="pill">${secShort(k)}: ${idx.filter(j => isRight(c.list[j], c.answers[j])).length}/${idx.length}</span>` : '';
   }).join('');
   const answerPics = q => q.type === 'spot' ? `<div class="spot sm">${pic(q.spot.img)}<i class="ring" style="left:${q.spot.zone[0] * 100}%;top:${q.spot.zone[1] * 100}%;width:${(q.spot.zone[2] - q.spot.zone[0]) * 100}%;height:${(q.spot.zone[3] - q.spot.zone[1]) * 100}%"></i></div>`
     : q.pics ? `<div class="thumbs">${[].concat(q.a).map((o, n) => `<span>${pic(o, '', true)}${q.type === 'order' ? `<b class="badge">${n + 1}</b>` : ''}</span>`).join('')}</div>` : '';
   app.innerHTML = `
   <section class="panel center">
     <div class="emoji">${pct === 100 ? '🏆' : pct >= 80 ? '🌟' : pct >= 50 ? '👍' : '💪'}</div>
-    <h2>${pct === 100 ? 'Perfect!' : pct >= 80 ? 'Great work!' : pct >= 50 ? 'Good job!' : 'Keep practicing!'}</h2>
+    <h2>${pct === 100 ? T('Perfect!', 'ممتاز!') : pct >= 80 ? T('Great work!', 'عمل رائع!') : pct >= 50 ? T('Good job!', 'أحسنت!') : T('Keep practicing!', 'واصل التدريب!')}</h2>
     <div class="word">${c.score} / ${total}</div>
-    <p class="muted">${pct}% correct</p>
+    <p class="muted">${T(`${pct}% correct`, `${pct}% إجابات صحيحة`)}</p>
+    ${c.daily ? `<p class="pill">🔥 ${S.streak} day${S.streak > 1 ? 's' : ''} in a row${c.dailyFirst ? ' · +3 ⭐' : ''}</p>` : ''}
     <p>${bySec}</p>
     <div class="row">
-      <button data-go="home">🏠 Home</button>
-      ${wrong.length ? '<button class="primary" data-act="retry">🔁 Practice mistakes</button>' : ''}
+      <button data-go="home">🏠 ${T('Home', 'الرئيسية')}</button>
+      ${wrong.length ? `<button class="primary" data-act="retry">🔁 ${T('Practice mistakes', 'راجع الأخطاء')}</button>` : ''}
     </div>
   </section>
   ${wrong.length ? `<h3>Let’s review <span class="ar">لنراجع معًا</span></h3>` : ''}
   ${wrong.map(({ q, a }) => `<section class="panel review">
-      <b>${q.s.includes('___') ? q.s.replace('___', `<u>${q.a}</u>`) : q.s}</b>
+      <b>${q.s.includes('___') && !Array.isArray(q.a) ? esc(q.s).replace('___', `<u>${esc(q.a)}</u>`) : qHTML(q)}</b>
+      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
       ${answerPics(q)}
-      <p>✅ ${answerText(q)}${a && !q.pics && q.type !== 'spot' ? ` &nbsp; <span class="x">✗ ${a}</span>` : ''}</p>
-      <p class="muted">${q.e}</p>
-      <p class="ar">${(q.ar || '').replace('___', arOf(q.a) || '___')}</p>
+      <p>✅ ${esc(answerText(q))}${a && !q.pics && q.type !== 'spot' ? ` &nbsp; <span class="x">✗ ${esc([].concat(a).map(strip).join(' '))}</span>` : ''}</p>
+      <p class="muted">${esc(q.e)}</p>
+      ${q.ar ? `<p class="ar">${q.ar.replace('___', arOf(q.a) || '___')}</p>` : ''}
     </section>`).join('')}`;
   if (!c.celebrated) { c.celebrated = true; if (pct >= 80) { sfx.win(); confetti(); } }
 };
@@ -446,7 +515,7 @@ VIEWS.exam = () => {
     <button class="wide" data-act="miniexam">Mini exam (12 questions)</button>
   </section>`;
 };
-const bySheet = (a, b) => a.id - b.id;
+const bySheet = (a, b) => a.n - b.n;
 ACTIONS.fullexam = () => startQuiz({ title: QUOTA ? 'Whole sheet' : 'Exam', list: [...QUESTIONS], exam: true, bestKey: QUOTA ? 'examFull' : 'exam' });
 ACTIONS.quotaexam = () => startQuiz({ title: 'Exam', exam: true, bestKey: 'exam', list: Object.entries(QUOTA).flatMap(([k, n]) => pick(QUESTIONS.filter(q => q.sec === k), n).sort(bySheet)) });
 ACTIONS.miniexam = () => startQuiz({ title: 'Mini exam', exam: true, list: Object.keys(SECTIONS).flatMap(k => pick(QUESTIONS.filter(q => q.sec === k), 3).sort(bySheet)) });
@@ -455,17 +524,20 @@ ACTIONS.miniexam = () => startQuiz({ title: 'Mini exam', exam: true, list: Objec
 const CYCLE_TOTAL = CYCLES ? CYCLES.reduce((n, c) => n + c.steps.length, 0) : 0;
 VIEWS.games = () => {
   app.innerHTML = `
-  <h3>Games <span class="ar">الألعاب</span></h3>
+  <h3>${T('Games <span class="ar">الألعاب</span>', 'الألعاب')}</h3>
   <div class="grid">
     <button class="tile" data-act="quick"><span class="big">⚡</span><b>Quick 10</b><small class="ar">١٠ أسئلة سريعة</small><small class="muted">Best: ${S.best.quick || 0}/10</small></button>
-    <button class="tile" data-act="memory"><span class="big">🧠</span><b>Memory Match</b><small class="ar">لعبة الذاكرة</small><small class="muted">${S.best.memory ? 'Best: ' + S.best.memory + ' moves' : 'Find the pairs'}</small></button>
-    ${MATCH_SETS.map((m, j) => `<button class="tile" data-act="match" data-g="${j}"><span class="big">${m.icon}</span><b>${m.en}</b><small class="ar">${m.ar}</small><small class="muted">Best: ${S.best[m.id] || 0}/${m.pairs.length}</small></button>`).join('')}
+    ${MEMORY.length >= 6 ? `<button class="tile" data-act="memory"><span class="big">🧠</span><b>Memory Match</b><small class="ar">لعبة الذاكرة</small><small class="muted">${S.best.memory ? 'Best: ' + S.best.memory + ' moves' : 'Find the pairs'}</small></button>` : ''}
+    ${MATCH_SETS.map((m, j) => `<button class="tile" data-act="match" data-g="${j}"><span class="big">${m.icon}</span><b>${m.en}</b><small class="ar">${m.ar}</small><small class="muted">Best: ${S.best[m.id] || 0}/${Math.min(m.max || 99, m.pairs.length)}</small></button>`).join('')}
+    <button class="tile" data-act="generated"><span class="big">🎲</span><b>New questions</b><small class="ar">أسئلة جديدة كل مرة</small><small class="muted">Best: ${S.best.generated || 0}/10</small></button>
+    ${BUILDS.length ? `<button class="tile" data-act="build"><span class="big">🧩</span><b>${SUBJECT.buildName[0]}</b><small class="ar">${SUBJECT.buildName[1]}</small><small class="muted">Best: ${S.best.build || 0}/6</small></button>` : ''}
+    ${REVIEWS.length ? `<button class="tile" data-go="writing"><span class="big">✍️</span><b>Writing corner</b><small class="ar">ركن الكتابة</small><small class="muted">${REVIEWS.filter(r => S.completed.includes(r.id)).length}/${REVIEWS.length}</small></button>` : ''}
     ${CYCLES ? `<button class="tile" data-act="cycle"><span class="big">🔄</span><b>Life Cycle Puzzle</b><small class="ar">رتب مراحل النمو</small><small class="muted">Best: ${S.best.cycle || 0}/${CYCLE_TOTAL}</small></button>` : ''}
-    ${SORTS.map((g, j) => `<button class="tile" data-act="sort" data-g="${j}"><span class="big">${g.icon}</span><b>${g.en}</b><small class="ar">${g.ar}</small><small class="muted">Best: ${S.best['sort-' + g.id] || 0}/${g.items.length}</small></button>`).join('')}
+    ${SORTS.map((g, j) => `<button class="tile" data-act="sort" data-g="${j}"><span class="big">${g.icon}</span><b>${g.en}</b><small class="ar">${g.ar}</small><small class="muted">Best: ${S.best['sort-' + g.id] || 0}/${Math.min(g.max || 99, g.items.length)}</small></button>`).join('')}
   </div>`;
 };
 ACTIONS.quick = () => startQuiz({ title: '⚡ Quick 10', list: pick(QUESTIONS, 10), bestKey: 'quick' });
-const face = k => k.img ? pic(k.img) : `<b>${k.text}</b>`;       // a game card is a picture or a word
+const face = k => k.img ? pic(k.img) : `<b>${esc(k.text)}</b>`;       // a game card is a picture or a word
 const cardName = k => k.text || picName(k.img);
 
 /* ---------- MEMORY MATCH ---------- */
@@ -510,14 +582,14 @@ ACTIONS.flip = b => {
 
 /* ---------- MATCHING (tap one on the left, then its partner on the right) ---------- */
 ACTIONS.match = b => {
-  const gi = +b.dataset.g || 0, set = MATCH_SETS[gi], order = shuffle(set.pairs.map((_, n) => n)), rounds = [];
+  const gi = +b.dataset.g || 0, set = MATCH_SETS[gi], order = shuffle(set.pairs.map((_, n) => n)).slice(0, set.max || set.pairs.length), rounds = [];
   for (let s = 0; s < order.length; s += 3) rounds.push(order.slice(s, s + 3));
   if (rounds.length > 1 && rounds[rounds.length - 1].length === 1) rounds[rounds.length - 2].push(rounds.pop()[0]);
-  go('match', { view: 'match', gi, set, rounds, r: 0, right: shuffle(rounds[0]), sel: null, done: [], score: 0, missed: [], over: false });
+  go('match', { view: 'match', gi, set, total: order.length, rounds, r: 0, right: shuffle(rounds[0]), sel: null, done: [], score: 0, missed: [], over: false });
 };
 VIEWS.match = () => {
   const c = ctx, s = c.set;
-  if (c.over) return finishGame(`${s.icon} ${s.en}`, `${c.score} / ${s.pairs.length} on the first try`, 'match', c.score / s.pairs.length, c.gi);
+  if (c.over) return finishGame(`${s.icon} ${s.en}`, `${c.score} / ${c.total} on the first try`, 'match', c.score / c.total, c.gi);
   const btn = (n, side) => { const k = s.pairs[n][side], d = c.done.includes(n);
     return `<button class="${side ? 'mpic' : 'mword'} ${!side && c.sel === n ? 'sel' : ''} ${d ? 'good' : ''}" data-act="${side ? 'mright' : 'mleft'}" data-n="${n}" aria-label="${k.text || 'Picture'}" ${d ? 'disabled' : ''}>${face(k)}${k.text && S.showAr && arOf(k.text) ? `<small class="ar">${arOf(k.text)}</small>` : ''}</button>`; };
   app.innerHTML = `
@@ -593,7 +665,7 @@ ACTIONS.stage = b => {
 /* ---------- SORTING GAMES ---------- */
 ACTIONS.sort = b => {
   const g = SORTS[+b.dataset.g];
-  go('sort', { view: 'sort', g, gi: +b.dataset.g, items: shuffle(g.items), i: 0, score: 0, lock: false, over: false });
+  go('sort', { view: 'sort', g, gi: +b.dataset.g, items: shuffle(g.items).slice(0, g.max || g.items.length), i: 0, score: 0, lock: false, over: false });
 };
 VIEWS.sort = () => {
   const c = ctx;
@@ -603,7 +675,7 @@ VIEWS.sort = () => {
   <section class="panel center">
     <div class="muted">${c.g.icon} ${c.g.en} · ${c.i + 1} / ${c.items.length} · ⭐ ${c.score}</div>
     <div class="bar"><i style="width:${c.i / c.items.length * 100}%"></i></div>
-    <div class="sortitem">${it[2] ? pic(it[2]) : ''}${it[0]}</div>
+    <div class="sortitem">${it[2] ? pic(it[2]) : ''}${esc(it[0])}</div>
     <div class="row bins">${c.g.bins.map(bn => `<button class="bin" data-act="bin" data-k="${bn.k}">${bn.label}<small class="ar">${bn.ar}</small></button>`).join('')}</div>
     <p id="feedback" aria-live="polite"></p>
   </section>
@@ -615,7 +687,7 @@ ACTIONS.bin = b => {
   const it = c.items[c.i], ok = b.dataset.k === it[1];
   if (ok) { c.score++; addStars(1); sfx.ok(); b.classList.add('good'); }
   else { sfx.no(); b.classList.add('bad'); $$('.bin').find(z => z.dataset.k === it[1]).classList.add('good'); }
-  $('#feedback').textContent = ok ? '🌟 Yes!' : '💪 Look at the green one.';
+  $('#feedback').textContent = ok ? T('🌟 Yes!', '🌟 صحيح!') : T('💪 Look at the green one.', '💪 انظر إلى الأخضر.');
   setTimeout(() => {
     if (ctx !== c) return;
     c.lock = false;
@@ -631,10 +703,118 @@ function finishGame(title, line, again, ratio = 1, g = 0) {
     <div class="emoji">${ratio === 1 ? '🏆' : ratio >= 0.8 ? '🌟' : '👍'}</div>
     <h2>${title}</h2>
     <div class="word">${line}</div>
-    <div class="row"><button data-go="games">🎮 Games</button><button class="primary" data-act="${again}" data-g="${g}">🔁 Play again</button></div>
+    <div class="row"><button data-go="games">🎮 ${T('Games', 'الألعاب')}</button><button class="primary" data-act="${again}" data-g="${g}">🔁 ${T('Play again', 'العب مرة أخرى')}</button></div>
   </section>`;
   if (ratio >= 0.8 && ctx && !ctx.celebrated) { ctx.celebrated = true; sfx.win(); confetti(); }
 }
+
+/* ---------- DAILY CHALLENGE (same five questions all day, +3 stars once) ---------- */
+function seeded(seed) { return n => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return Math.floor(seed / 4294967296 * n); }; }
+ACTIONS.daily = () => {
+  const rand = seeded(Progress.day().split('-').reduce((n, v) => n * 100 + +v, 0));
+  const pool = QUESTIONS.filter(q => !q.type && !q.note && !q.accepted?.length), list = [];
+  while (list.length < 5 && pool.length) list.push(pool.splice(rand(pool.length), 1)[0]);
+  startQuiz({ title: 'Daily challenge', list, daily: true, transient: true });
+};
+ACTIONS.resume = () => startQuiz({ title: 'Resume practice', list: (S.pending || []).map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean) });
+ACTIONS.export = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+  link.download = SUBJECT.id + '-progress.json'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+/* ---------- NEW QUESTIONS (made by practice.mjs from the same lessons; they never change mastery) ---------- */
+let Practice = null;
+const loadPractice = () => Practice ? Promise.resolve(Practice) : import('./practice.mjs').then(m => (Practice = m));
+const GEN_BANK = typeof SOURCE !== 'undefined' ? SOURCE : QUESTIONS.map(q => ({ subject: SUBJECT.id, lessonIndex: q.lesson, lesson: LESSONS[q.lesson].en }));
+const GEN_LESSONS = [...new Set(GEN_BANK.map(r => r.lesson))];
+function fromGenerated(g) {
+  const home = QUESTIONS.find(q => LESSONS[q.lesson].en === g.lesson);
+  if (!home || g.kind === 'open' || !g.options.length) return null;
+  const q = { id: g.id, sec: home.sec, lesson: home.lesson, s: g.text.replace(/_{2,}/g, '___'), a: g.answer, opts: g.options, e: g.explanation || '', ar: '', asset: g.asset || '', passage: g.passage || '', nomark: true };
+  if (g.kind === 'order') { q.type = 'order'; q.opts = marked(g.options); q.a = marked(g.answer.split(' ')); }
+  else if (q.opts.length === 2 && TF.every(t => q.opts.includes(t))) { q.opts = TF; q.fixed = true; }
+  return q;
+}
+function generatedList(count, lesson = -1) {
+  const names = LESSONS.map(l => l.en), list = [], seen = new Set();
+  for (let n = 0; n < 300 && list.length < count; n++) {
+    const name = names[lesson < 0 ? Math.floor(Math.random() * names.length) : lesson];
+    const q = fromGenerated(Practice.generate(GEN_BANK, GEN_LESSONS.indexOf(name), Math.floor(Math.random() * 4294967296), typeof SOURCE === 'undefined' ? WORDS : null));
+    if (q && !seen.has(q.s + '|' + [...q.opts].sort().join())) { seen.add(q.s + '|' + [...q.opts].sort().join()); list.push(q); }
+  }
+  return list;
+}
+ACTIONS.generated = () => loadPractice().then(() => startQuiz({ title: '🎲 New questions', list: generatedList(10), bestKey: 'generated', transient: true })).catch(() => {});
+ACTIONS.build = () => startQuiz({ title: '🧩 ' + SUBJECT.buildName[0], list: pick(BUILDS, 6), bestKey: 'build', transient: true });
+
+/* ---------- WRITING CORNER (writing tasks and items to check with an adult; never graded) ---------- */
+VIEWS.writing = () => {
+  if (!REVIEWS.length) return go('home');
+  if (!ctx || ctx.view !== 'writing') ctx = { view: 'writing', i: Math.max(0, REVIEWS.findIndex(r => !S.completed.includes(r.id))) };
+  ctx.i = (ctx.i + REVIEWS.length) % REVIEWS.length;
+  const r = REVIEWS[ctx.i], done = S.completed.includes(r.id);
+  app.innerHTML = `
+  <section class="panel">
+    <div class="muted">✍️ ${T('Writing corner', 'ركن الكتابة والمراجعة')} · ${ctx.i + 1} / ${REVIEWS.length} · ${esc(r.lesson)} ${done ? '✅' : ''}</div>
+    ${r.asset ? `<div class="scene"><img class="sheet" src="${esc(r.asset)}" alt=""></div>` : ''}
+    <h2 class="q">${esc(r.s)}</h2>
+    <button class="small" data-act="saywriting">🔊 ${T('Read', 'استمع')}</button>
+    <p class="hint">${r.open ? T('Write on paper or on the pad below, then show a grown-up.', 'اكتب في الورقة أو في المساحة بالأسفل ثم اعرضها على شخص كبير.') : T('Answer out loud, then check with a grown-up.', 'أجب بصوتك ثم راجع الإجابة مع شخص كبير.')}</p>
+    ${SUBJECT.pad ? `<div id="pad" ${r.open ? 'data-open="1"' : ''}></div>` : ''}
+    <details class="example"><summary>👀 ${T('Show an example answer', 'أظهر إجابة مقترحة')}</summary>
+      <p class="word">${esc(r.example)}</p><p class="muted">${esc(r.e)}</p>
+      ${r.note ? `<p class="note">ℹ️ ${esc(r.note)}</p>` : ''}
+    </details>
+    <div class="row">
+      <button data-act="wnav" data-d="-1">${T('← Back', 'السابق →')}</button>
+      <button class="primary" data-act="wdone">${done ? T('Next →', 'التالي ←') : T('I did it ✓', 'أنجزتها ✓')}</button>
+    </div>
+  </section>`;
+};
+ACTIONS.saywriting = () => speak(REVIEWS[ctx.i].s.replace(/^Copy:\s*/, ''));
+ACTIONS.wnav = b => { ctx.i += +b.dataset.d; render(); };
+ACTIONS.wdone = () => {
+  const r = REVIEWS[ctx.i];
+  if (!S.completed.includes(r.id)) { Progress.record(S, r.id, null); addStars(1); sfx.ok(); save(); }
+  ctx.i++; render();
+};
+
+/* ---------- WORKSHEETS (print on A4 from the parents page) ---------- */
+VIEWS.print = () => {
+  if (!ctx || ctx.view !== 'print') ctx = { view: 'print', lesson: -1, key: false, fresh: null };
+  const c = ctx, list = c.fresh || [...QUESTIONS.filter(q => q.type !== 'spot' && (c.lesson < 0 || q.lesson === c.lesson)), ...(c.lesson < 0 ? REVIEWS.filter(r => r.open) : [])];
+  const choices = q => q.pics ? `<div class="thumbs">${q.opts.map(o => `<span>${pic(o, '', true)}</span>`).join('')}</div>`
+    : q.opts && q.opts.length ? `<p class="choices">${(q.type === 'order' ? shuffle(q.opts) : q.opts).map(o => esc(strip(o))).join(' &nbsp;·&nbsp; ')}</p>` : '';
+  app.innerHTML = `
+  <section class="panel noprint">
+    <h2>🖨️ Worksheets <span class="ar">أوراق عمل</span></h2>
+    <div class="chips">
+      <button class="chip ${c.lesson < 0 && !c.fresh ? 'on' : ''}" data-act="plesson" data-l="-1">All</button>
+      ${LESSONS.map((l, j) => `<button class="chip ${c.lesson === j && !c.fresh ? 'on' : ''}" data-act="plesson" data-l="${j}" title="${esc(l.en)}">${l.icon} ${esc(l.en.split(' ')[0])}</button>`).join('')}
+    </div>
+    <div class="row">
+      <button data-act="pfresh" class="${c.fresh ? 'on' : ''}">🎲 New questions <small class="ar">أسئلة جديدة</small></button>
+      <button data-act="pkey" class="${c.key ? 'on' : ''}">🔑 Answer key <small class="ar">مع الإجابات</small></button>
+      <button class="primary" data-act="pprint">🖨️ Print A4 <small>${list.length} questions</small></button>
+    </div>
+  </section>
+  <section class="paper">
+    <h2>${SUBJECT.icon} ${esc(SUBJECT.title)} · ${c.fresh ? 'New questions' : c.lesson < 0 ? 'All lessons' : esc(LESSONS[c.lesson].en)}</h2>
+    <p class="nameline">Name: ____________________ &nbsp; Date: ____________</p>
+    ${list.map((q, n) => `<article class="task"><b>${n + 1}.</b> ${q.hint ? `<i>${esc(q.hint)}</i>` : ''}
+      ${q.passage && (n === 0 || list[n - 1].passage !== q.passage) ? `<div class="passage">${esc(q.passage)}</div>` : ''}
+      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
+      ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x, '', true)).join('')}</div>` : ''}
+      <p class="ptext">${q.example ? esc(q.s) : qHTML(q)}</p>
+      ${q.example ? '<div class="lines"></div>' : choices(q)}</article>`).join('')}
+    ${c.key ? `<section class="key"><h2>🔑 Answer key</h2>${list.map((q, n) => `<p>${n + 1}. <b>${esc(q.example || answerText(q))}</b></p>`).join('')}</section>` : ''}
+  </section>`;
+};
+ACTIONS.plesson = b => { ctx.lesson = +b.dataset.l; ctx.fresh = null; render(); };
+ACTIONS.pkey = () => { ctx.key = !ctx.key; render(); };
+ACTIONS.pfresh = () => { if (ctx.fresh) { ctx.fresh = null; return render(); } const c = ctx; loadPractice().then(() => { c.fresh = generatedList(12, c.lesson); if (ctx === c) render(); }).catch(() => {}); };
+ACTIONS.pprint = () => Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => window.print());
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

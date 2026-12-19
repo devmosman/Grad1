@@ -26,30 +26,31 @@
     <h2>Choose a subject 👇</h2>
     <p class="ar">اختر المادة</p>
   </section>
-  <!-- To add a subject: copy science.html, write data-<subject>.js, add a card here and the files to sw.js -->
+  <!-- To add a subject: write <subject>.json, copy math.html, add it to loader.js, add a card here and the files to sw.js -->
   <div class="subjects">
-    <a class="subject" href="study.html?subject=math" data-key="grad1-math" data-total="150">
-      <span class="big">1+2</span><b>Mathematics</b><small>الرياضيات</small>
+    <a class="subject" href="math.html" data-key="grad1-math" data-total="150">
+      <span class="big">🔢</span><b>Mathematics</b><small class="ar">الرياضيات</small>
       <div class="bar"><i></i></div><small class="muted"></small>
     </a>
-    <a class="subject" href="study.html?subject=english" data-key="grad1-english" data-total="110">
-      <span class="big">Aa</span><b>English</b><small>الإنجليزية</small>
+    <a class="subject" href="english.html" data-key="grad1-english" data-total="104">
+      <span class="big">🔤</span><b>English</b><small class="ar">اللغة الإنجليزية</small>
       <div class="bar"><i></i></div><small class="muted"></small>
     </a>
-    <a class="subject" href="study.html?subject=arabic" data-key="grad1-arabic" data-total="52">
-      <span class="big">أ ب</span><b>العربية</b><small>Arabic</small>
-      <div class="bar"><i></i></div><small class="muted"></small>
-    </a>
-    <a class="subject" href="citizenship.html" data-key="citizenship-g1-q2" data-total="46">
-      <span class="big">🌍</span><b>Citizenship</b><small class="ar">المواطنة</small>
+    <a class="subject" href="arabic.html" data-key="grad1-arabic" data-total="47">
+      <span class="big">📗</span><b class="ar">لغتي</b><small>Arabic</small>
       <div class="bar"><i></i></div><small class="muted"></small>
     </a>
     <a class="subject" href="science.html" data-key="science-g1-q2-v2" data-total="55">
       <span class="big">🔬</span><b>Science</b><small class="ar">العلوم</small>
       <div class="bar"><i></i></div><small class="muted"></small>
     </a>
+    <a class="subject" href="citizenship.html" data-key="citizenship-g1-q2" data-total="46">
+      <span class="big">🌍</span><b>Citizenship</b><small class="ar">المواطنة</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
   </div>
-  <section class="panel center"><a href="study.html?view=parent">Parent dashboard · ولي الأمر</a> · <a href="study.html?view=print">Worksheets · أوراق عمل</a></section>
+  <section class="panel center" id="totals" hidden></section>
+  <p class="muted center ar">ولي الأمر: صفحة المتابعة وأوراق العمل للطباعة موجودة داخل كل مادة ← Parents page</p>
   <button id="install" class="primary wide" hidden>📲 Install app <span class="ar">تثبيت التطبيق</span></button>
   <p id="installmsg" class="panel ar" hidden></p>
   <details id="installhelp" class="panel" hidden>
@@ -64,13 +65,16 @@
 <script>
 // progress of each subject, read from what its page saved on this device
 function paint() {
+  var stars = 0, streak = 0, done = 0, all = 0;
   document.querySelectorAll('.subject').forEach(function (a) {
-    const s = Progress.load(a.dataset.key);
-    const total = +a.dataset.total;
-    const done = s.completed.filter(id => !String(id).startsWith('g1-')).length;
-    a.querySelector('.bar i').style.width = Math.min(100, done / total * 100) + '%';
-    a.querySelector('.muted').textContent = done + ' / ' + total + ' done · ⭐ ' + s.stars;
+    var s = Progress.load(a.dataset.key), total = s.total || +a.dataset.total, n = s.mastered.length;
+    a.querySelector('.bar i').style.width = Math.min(100, n / total * 100) + '%';
+    a.querySelector('.muted').textContent = n + ' / ' + total + ' mastered · ⭐ ' + s.stars + (s.daily === Progress.day() ? ' · 🔥' : '');
+    stars += s.stars; streak = Math.max(streak, s.daily === Progress.day() || !s.daily ? s.streak : 0); done += n; all += total;
   });
+  var t = document.getElementById('totals');
+  t.hidden = !stars && !done;
+  t.textContent = '⭐ ' + stars + ' stars · ' + done + ' / ' + all + ' questions mastered' + (streak ? ' · 🔥 ' + streak + '-day streak' : '');
 }
 paint(); window.addEventListener('pageshow', paint);
 // ----- install -----
