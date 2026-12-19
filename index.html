@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
-<meta name="description" content="Grade 1 revision games for Quiz 2 – Citizenship and Science.">
+<meta name="description" content="Grade 1 revision games for five subjects.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grade 1">
@@ -18,7 +18,7 @@
 <header>
   <div class="grow">
     <h1>🎒 Grade 1 Revision</h1>
-    <div class="sub">Term 1 · Quiz 2 · <span class="ar">مراجعة الصف الأول</span></div>
+    <div class="sub">Term 1 · Final revision · <span class="ar">مراجعة الصف الأول</span></div>
   </div>
 </header>
 <main>
@@ -28,6 +28,18 @@
   </section>
   <!-- To add a subject: copy science.html, write data-<subject>.js, add a card here and the files to sw.js -->
   <div class="subjects">
+    <a class="subject" href="study.html?subject=math" data-key="grad1-math" data-total="150">
+      <span class="big">1+2</span><b>Mathematics</b><small>الرياضيات</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
+    <a class="subject" href="study.html?subject=english" data-key="grad1-english" data-total="110">
+      <span class="big">Aa</span><b>English</b><small>الإنجليزية</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
+    <a class="subject" href="study.html?subject=arabic" data-key="grad1-arabic" data-total="52">
+      <span class="big">أ ب</span><b>العربية</b><small>Arabic</small>
+      <div class="bar"><i></i></div><small class="muted"></small>
+    </a>
     <a class="subject" href="citizenship.html" data-key="citizenship-g1-q2" data-total="46">
       <span class="big">🌍</span><b>Citizenship</b><small class="ar">المواطنة</small>
       <div class="bar"><i></i></div><small class="muted"></small>
@@ -37,6 +49,7 @@
       <div class="bar"><i></i></div><small class="muted"></small>
     </a>
   </div>
+  <section class="panel center"><a href="study.html?view=parent">Parent dashboard · ولي الأمر</a> · <a href="study.html?view=print">Worksheets · أوراق عمل</a></section>
   <button id="install" class="primary wide" hidden>📲 Install app <span class="ar">تثبيت التطبيق</span></button>
   <p id="installmsg" class="panel ar" hidden></p>
   <details id="installhelp" class="panel" hidden>
@@ -53,9 +66,9 @@ function paint() {
   document.querySelectorAll('.subject').forEach(function (a) {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(a.dataset.key) || '{}'); } catch (e) {}
-    var total = s.total || +a.dataset.total, done = (s.mastered || []).length;
+    var total = +a.dataset.total, done = Array.isArray(s?.mastered) ? s.mastered.filter(id=>!String(id).startsWith('g1-')).length : 0;
     a.querySelector('.bar i').style.width = Math.min(100, done / total * 100) + '%';
-    a.querySelector('.muted').textContent = done + ' / ' + total + ' mastered · ⭐ ' + (s.stars || 0);
+    a.querySelector('.muted').textContent = done + ' / ' + total + ' mastered · ⭐ ' + (Number(s?.stars) || 0);
   });
 }
 paint(); window.addEventListener('pageshow', paint);

@@ -16,7 +16,7 @@ const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));
 let S = (() => {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return Object.assign(fresh(), JSON.parse(raw));
+    if (raw) return Object.assign(fresh(), Progress.load(KEY));
     const s = fresh();                                   // question bank changed: keep only the stars of the old version
     if (SUBJECT.oldKey) s.stars = (JSON.parse(localStorage.getItem(SUBJECT.oldKey) || '{}').stars) || 0;
     return s;
@@ -58,6 +58,7 @@ const spoken = q => q.s.includes('___') && !Array.isArray(q.a) ? q.s.replace('__
 
 function addStars(n) { if (n > 0) { S.stars += n; save(); $('#stars').textContent = S.stars; } }
 function markResult(q, ok) {
+  Progress.record(S,q.id,ok);
   if (ok) {
     if (!S.mastered.includes(q.id)) S.mastered.push(q.id);
     S.mistakes = S.mistakes.filter(x => x !== q.id);
@@ -159,6 +160,7 @@ VIEWS.home = () => {
     <p class="muted">${S.mastered.length} / ${QUESTIONS.length} questions mastered · ⭐ ${S.stars} stars</p>
     ${S.mistakes.length ? `<button class="warn wide" data-act="mistakes">🔁 Practice my ${S.mistakes.length} mistake${S.mistakes.length > 1 ? 's' : ''} <small class="ar">راجع أخطائي</small></button>` : ''}
   </section>
+  <a class="pill" href="study.html?subject=${SUBJECT.id}">Daily challenge · Worksheets · Progress</a>
   <h3>Lessons <span class="ar">الدروس</span></h3>
   <div class="grid">${LESSONS.map((l, j) => {
     const qs = QUESTIONS.filter(q => q.lesson === j), done = qs.filter(q => S.mastered.includes(q.id)).length;
@@ -209,7 +211,7 @@ VIEWS.parent = () => {
   </section>
   <section class="panel">
     <h3 dir="rtl">آخر النتائج</h3>
-    ${S.history.length ? S.history.map(h => `<div class="prow"><span>${h.exam ? '📝' : '🎯'} ${h.title}</span><b>${h.score}/${h.total}</b><span class="muted">${date(h.t)}</span></div>`).join('') : '<p class="ar">لم يكمل أي تدريب بعد.</p>'}
+    ${S.history.length ? S.history.map(h => `<div class="prow"><span>${h.exam ? '📝' : '🎯'} ${h.title.replace(/[<>&]/g,'')}</span><b>${h.score}/${h.total}</b><span class="muted">${date(h.t)}</span></div>`).join('') : '<p class="ar">لم يكمل أي تدريب بعد.</p>'}
   </section>
   <button data-act="reset" class="ghost wide">🗑️ Reset progress <span class="ar">حذف التقدم</span></button>`;
 };
