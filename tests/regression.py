@@ -1,8 +1,9 @@
-"""Run with python tests/regression.py after installing Playwright and Chromium."""
+"""Run python tests/regression.py with optional --offline after installing Playwright and Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
+import sys
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
@@ -58,6 +59,10 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base)
+            page.wait_for_function("navigator.serviceWorker.controller !== null")
+            page.context.set_offline("--offline" in sys.argv)
+            page.reload()
+            assert page.locator(".subject").count() >= 2
             for subject, count in [("science", 55), ("citizenship", 46)]:
                 check_subject(page, base, subject, count)
             assert not errors, errors
