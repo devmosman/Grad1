@@ -1,0 +1,2997 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "math-1",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 1,
+      "text": "6+2=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "3"
+      ],
+      "explanation": "Join 6 and 2 to make 8. 6+2=8",
+      "asset": "sheets/math-2-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+2"
+    },
+    {
+      "id": "math-2",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 2,
+      "text": "3+3=___",
+      "answer": "6",
+      "options": [
+        "4",
+        "6"
+      ],
+      "explanation": "Join 3 and 3 to make 6. 3+3=6",
+      "asset": "sheets/math-2-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+3"
+    },
+    {
+      "id": "math-3",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 3,
+      "text": "7+2=___",
+      "answer": "9",
+      "options": [
+        "3",
+        "9"
+      ],
+      "explanation": "Join 7 and 2 to make 9. 7+2=9",
+      "asset": "sheets/math-2-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+2"
+    },
+    {
+      "id": "math-4",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 4,
+      "text": "9+1=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "4"
+      ],
+      "explanation": "Join 9 and 1 to make 10. 9+1=10",
+      "asset": "sheets/math-2-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9+1"
+    },
+    {
+      "id": "math-5",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 5,
+      "text": "4+5=___",
+      "answer": "9",
+      "options": [
+        "6",
+        "9"
+      ],
+      "explanation": "Join 4 and 5 to make 9. 4+5=9",
+      "asset": "sheets/math-2-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+5"
+    },
+    {
+      "id": "math-6",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 6,
+      "text": "6+4=___",
+      "answer": "10",
+      "options": [
+        "8",
+        "10"
+      ],
+      "explanation": "Join 6 and 4 to make 10. 6+4=10",
+      "asset": "sheets/math-2-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+4"
+    },
+    {
+      "id": "math-7",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 7,
+      "text": "2+3=___",
+      "answer": "5",
+      "options": [
+        "5",
+        "7"
+      ],
+      "explanation": "Join 2 and 3 to make 5. 2+3=5",
+      "asset": "sheets/math-2-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+3"
+    },
+    {
+      "id": "math-8",
+      "subject": "math",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "2.1 Count on to Add",
+      "number": 8,
+      "text": "7+1=___",
+      "answer": "8",
+      "options": [
+        "2",
+        "8"
+      ],
+      "explanation": "Join 7 and 1 to make 8. 7+1=8",
+      "asset": "sheets/math-2-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+1"
+    },
+    {
+      "id": "math-9",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 9,
+      "text": "Write the sum for the doubles fact. 5+5=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "3"
+      ],
+      "explanation": "Join 5 and 5 to make 10. 5+5=10",
+      "asset": "sheets/math-3-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+5"
+    },
+    {
+      "id": "math-10",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 10,
+      "text": "1+1=___",
+      "answer": "2",
+      "options": [
+        "2",
+        "7"
+      ],
+      "explanation": "Join 1 and 1 to make 2. 1+1=2",
+      "asset": "sheets/math-3-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "1+1"
+    },
+    {
+      "id": "math-11",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 11,
+      "text": "4+4=___",
+      "answer": "8",
+      "options": [
+        "6",
+        "8"
+      ],
+      "explanation": "Join 4 and 4 to make 8. 4+4=8",
+      "asset": "sheets/math-3-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+4"
+    },
+    {
+      "id": "math-12",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 12,
+      "text": "0+0=___",
+      "answer": "0",
+      "options": [
+        "0",
+        "3"
+      ],
+      "explanation": "Join 0 and 0 to make 0. 0+0=0",
+      "asset": "sheets/math-3-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "0+0"
+    },
+    {
+      "id": "math-13",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 13,
+      "text": "3+3=___",
+      "answer": "6",
+      "options": [
+        "9",
+        "6"
+      ],
+      "explanation": "Join 3 and 3 to make 6. 3+3=6",
+      "asset": "sheets/math-3-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+3"
+    },
+    {
+      "id": "math-14",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 14,
+      "text": "1+1=___",
+      "answer": "2",
+      "options": [
+        "2",
+        "5"
+      ],
+      "explanation": "Join 1 and 1 to make 2. 1+1=2",
+      "asset": "sheets/math-3-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "1+1"
+    },
+    {
+      "id": "math-15",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 15,
+      "text": "2+2=___",
+      "answer": "4",
+      "options": [
+        "6",
+        "4"
+      ],
+      "explanation": "Join 2 and 2 to make 4. 2+2=4",
+      "asset": "sheets/math-3-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+2"
+    },
+    {
+      "id": "math-16",
+      "subject": "math",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "2.2 Doubles",
+      "number": 16,
+      "text": "5+5=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "6"
+      ],
+      "explanation": "Join 5 and 5 to make 10. 5+5=10",
+      "asset": "sheets/math-3-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+5"
+    },
+    {
+      "id": "math-17",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 17,
+      "text": "Find the near doubles fact. 2+3=___",
+      "answer": "5",
+      "options": [
+        "6",
+        "5"
+      ],
+      "explanation": "Join 2 and 3 to make 5. 2+3=5",
+      "asset": "sheets/math-4-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+3"
+    },
+    {
+      "id": "math-18",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 18,
+      "text": "4+5=___",
+      "answer": "9",
+      "options": [
+        "9",
+        "1"
+      ],
+      "explanation": "Join 4 and 5 to make 9. 4+5=9",
+      "asset": "sheets/math-4-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+5"
+    },
+    {
+      "id": "math-19",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 19,
+      "text": "1+2=___",
+      "answer": "3",
+      "options": [
+        "3",
+        "6"
+      ],
+      "explanation": "Join 1 and 2 to make 3. 1+2=3",
+      "asset": "sheets/math-4-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "1+2"
+    },
+    {
+      "id": "math-20",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 20,
+      "text": "3+4=___",
+      "answer": "7",
+      "options": [
+        "8",
+        "7"
+      ],
+      "explanation": "Join 3 and 4 to make 7. 3+4=7",
+      "asset": "sheets/math-4-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+4"
+    },
+    {
+      "id": "math-21",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 21,
+      "text": "3+5=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "4"
+      ],
+      "explanation": "Join 3 and 5 to make 8. 3+5=8",
+      "asset": "sheets/math-4-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+5"
+    },
+    {
+      "id": "math-22",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 22,
+      "text": "2+4=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "2"
+      ],
+      "explanation": "Join 2 and 4 to make 6. 2+4=6",
+      "asset": "sheets/math-4-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+4"
+    },
+    {
+      "id": "math-23",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 23,
+      "text": "4+6=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "3"
+      ],
+      "explanation": "Join 4 and 6 to make 10. 4+6=10",
+      "asset": "sheets/math-4-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+6"
+    },
+    {
+      "id": "math-24",
+      "subject": "math",
+      "source": "pdf",
+      "page": 4,
+      "lesson": "2.3 Near Doubles",
+      "number": 24,
+      "text": "3+2=___",
+      "answer": "5",
+      "options": [
+        "11",
+        "5"
+      ],
+      "explanation": "Join 3 and 2 to make 5. 3+2=5",
+      "asset": "sheets/math-4-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+2"
+    },
+    {
+      "id": "math-25",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 25,
+      "text": "5+3=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "2"
+      ],
+      "explanation": "Join 5 and 3 to make 8. 5+3=8",
+      "asset": "sheets/math-5-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+3"
+    },
+    {
+      "id": "math-26",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 26,
+      "text": "5+2=___",
+      "answer": "7",
+      "options": [
+        "4",
+        "7"
+      ],
+      "explanation": "Join 5 and 2 to make 7. 5+2=7",
+      "asset": "sheets/math-5-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+2"
+    },
+    {
+      "id": "math-27",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 27,
+      "text": "5+0=___",
+      "answer": "5",
+      "options": [
+        "5",
+        "1"
+      ],
+      "explanation": "Join 5 and 0 to make 5. 5+0=5",
+      "asset": "sheets/math-5-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+0"
+    },
+    {
+      "id": "math-28",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 28,
+      "text": "5+4=___",
+      "answer": "9",
+      "options": [
+        "9",
+        "4"
+      ],
+      "explanation": "Join 5 and 4 to make 9. 5+4=9",
+      "asset": "sheets/math-5-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+4"
+    },
+    {
+      "id": "math-29",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 29,
+      "text": "5+1=___",
+      "answer": "6",
+      "options": [
+        "7",
+        "6"
+      ],
+      "explanation": "Join 5 and 1 to make 6. 5+1=6",
+      "asset": "sheets/math-5-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+1"
+    },
+    {
+      "id": "math-30",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 30,
+      "text": "8+___=10",
+      "answer": "2",
+      "options": [
+        "2",
+        "8"
+      ],
+      "explanation": "Make both sides the same: 8+2=10",
+      "asset": "sheets/math-5-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+_=10"
+    },
+    {
+      "id": "math-31",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 31,
+      "text": "7+___=10",
+      "answer": "3",
+      "options": [
+        "3",
+        "1"
+      ],
+      "explanation": "Make both sides the same: 7+3=10",
+      "asset": "sheets/math-5-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+_=10"
+    },
+    {
+      "id": "math-32",
+      "subject": "math",
+      "source": "pdf",
+      "page": 5,
+      "lesson": "2.4 Facts with 5 on a Ten-Frame",
+      "number": 32,
+      "text": "A team has 5 balls. The coach brings 3 more balls. How many balls does the team have now? 5+3=___",
+      "answer": "8",
+      "options": [
+        "5",
+        "8"
+      ],
+      "explanation": "Join 5 and 3 to make 8. 5+3=8",
+      "asset": "sheets/math-5-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+3"
+    },
+    {
+      "id": "math-33",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 33,
+      "text": "Add in any order, then find the sum. 5+2=___, 2+5=___",
+      "answer": "7",
+      "options": [
+        "8",
+        "7"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 5 and 2 to make 7. 5+2=7",
+      "asset": "sheets/math-6-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+2"
+    },
+    {
+      "id": "math-34",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 34,
+      "text": "6+4=___, 4+6=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "7"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 6 and 4 to make 10. 6+4=10",
+      "asset": "sheets/math-6-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+4"
+    },
+    {
+      "id": "math-35",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 35,
+      "text": "3+6=___, 6+3=___",
+      "answer": "9",
+      "options": [
+        "7",
+        "9"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 3 and 6 to make 9. 3+6=9",
+      "asset": "sheets/math-6-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+6"
+    },
+    {
+      "id": "math-36",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 36,
+      "text": "2+3=___, 3+2=___",
+      "answer": "5",
+      "options": [
+        "5",
+        "4"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 2 and 3 to make 5. 2+3=5",
+      "asset": "sheets/math-6-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+3"
+    },
+    {
+      "id": "math-37",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 37,
+      "text": "2+4=___, 4+2=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "10"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 2 and 4 to make 6. 2+4=6",
+      "asset": "sheets/math-6-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+4"
+    },
+    {
+      "id": "math-38",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 38,
+      "text": "8+1=___, 1+8=___",
+      "answer": "9",
+      "options": [
+        "2",
+        "9"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 8 and 1 to make 9. 8+1=9",
+      "asset": "sheets/math-6-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+1"
+    },
+    {
+      "id": "math-39",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 39,
+      "text": "7+3=___, 3+7=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "12"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 7 and 3 to make 10. 7+3=10",
+      "asset": "sheets/math-6-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+3"
+    },
+    {
+      "id": "math-40",
+      "subject": "math",
+      "source": "pdf",
+      "page": 6,
+      "lesson": "2.5 Add in any order",
+      "number": 40,
+      "text": "4+1=___, 1+4=___",
+      "answer": "5",
+      "options": [
+        "7",
+        "5"
+      ],
+      "explanation": "Swap the parts. The total stays the same. Join 4 and 1 to make 5. 4+1=5",
+      "asset": "sheets/math-6-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+1"
+    },
+    {
+      "id": "math-41",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 41,
+      "text": "5-3=___",
+      "answer": "2",
+      "options": [
+        "2",
+        "1"
+      ],
+      "explanation": "Count back 3 from 5. 5-3=2",
+      "asset": "sheets/math-7-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5-3"
+    },
+    {
+      "id": "math-42",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 42,
+      "text": "8-4=___",
+      "answer": "4",
+      "options": [
+        "10",
+        "4"
+      ],
+      "explanation": "Count back 4 from 8. 8-4=4",
+      "asset": "sheets/math-7-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8-4"
+    },
+    {
+      "id": "math-43",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 43,
+      "text": "9-5=___",
+      "answer": "4",
+      "options": [
+        "4",
+        "3"
+      ],
+      "explanation": "Count back 5 from 9. 9-5=4",
+      "asset": "sheets/math-7-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9-5"
+    },
+    {
+      "id": "math-44",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 44,
+      "text": "3-1=___",
+      "answer": "2",
+      "options": [
+        "2",
+        "5"
+      ],
+      "explanation": "Count back 1 from 3. 3-1=2",
+      "asset": "sheets/math-7-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3-1"
+    },
+    {
+      "id": "math-45",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 45,
+      "text": "10-2=___",
+      "answer": "8",
+      "options": [
+        "1",
+        "8"
+      ],
+      "explanation": "Count back 2 from 10. 10-2=8",
+      "asset": "sheets/math-7-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10-2"
+    },
+    {
+      "id": "math-46",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 46,
+      "text": "7-0=___",
+      "answer": "7",
+      "options": [
+        "9",
+        "7"
+      ],
+      "explanation": "Count back 0 from 7. 7-0=7",
+      "asset": "sheets/math-7-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7-0"
+    },
+    {
+      "id": "math-47",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 47,
+      "text": "2-1=___",
+      "answer": "1",
+      "options": [
+        "1",
+        "8"
+      ],
+      "explanation": "Count back 1 from 2. 2-1=1",
+      "asset": "sheets/math-7-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2-1"
+    },
+    {
+      "id": "math-48",
+      "subject": "math",
+      "source": "pdf",
+      "page": 7,
+      "lesson": "2.6 Count back to Subtract",
+      "number": 48,
+      "text": "7-4=___",
+      "answer": "3",
+      "options": [
+        "3",
+        "5"
+      ],
+      "explanation": "Count back 4 from 7. 7-4=3",
+      "asset": "sheets/math-7-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7-4"
+    },
+    {
+      "id": "math-49",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 49,
+      "text": "3+___=6, 6-3=___",
+      "answer": "3",
+      "options": [
+        "3",
+        "10"
+      ],
+      "explanation": "3+3=6, so 6-3=3.",
+      "asset": "sheets/math-8-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6-3"
+    },
+    {
+      "id": "math-50",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 50,
+      "text": "3+___=4, 4-3=___",
+      "answer": "1",
+      "options": [
+        "1",
+        "9"
+      ],
+      "explanation": "3+1=4, so 4-3=1.",
+      "asset": "sheets/math-8-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4-3"
+    },
+    {
+      "id": "math-51",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 51,
+      "text": "4+___=7, 7-4=___",
+      "answer": "3",
+      "options": [
+        "1",
+        "3"
+      ],
+      "explanation": "4+3=7, so 7-4=3.",
+      "asset": "sheets/math-8-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7-4"
+    },
+    {
+      "id": "math-52",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 52,
+      "text": "5+___=6, 6-5=___",
+      "answer": "1",
+      "options": [
+        "4",
+        "1"
+      ],
+      "explanation": "5+1=6, so 6-5=1.",
+      "asset": "sheets/math-8-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6-5"
+    },
+    {
+      "id": "math-53",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 53,
+      "text": "6+___=8, 8-6=___",
+      "answer": "2",
+      "options": [
+        "2",
+        "5"
+      ],
+      "explanation": "6+2=8, so 8-6=2.",
+      "asset": "sheets/math-8-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8-6"
+    },
+    {
+      "id": "math-54",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 54,
+      "text": "4+___=8, 8-4=___",
+      "answer": "4",
+      "options": [
+        "10",
+        "4"
+      ],
+      "explanation": "4+4=8, so 8-4=4.",
+      "asset": "sheets/math-8-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8-4"
+    },
+    {
+      "id": "math-55",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 55,
+      "text": "7+___=9, 9-7=___",
+      "answer": "2",
+      "options": [
+        "8",
+        "2"
+      ],
+      "explanation": "7+2=9, so 9-7=2.",
+      "asset": "sheets/math-8-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9-7"
+    },
+    {
+      "id": "math-56",
+      "subject": "math",
+      "source": "pdf",
+      "page": 8,
+      "lesson": "2.7 Think Addition to Subtract",
+      "number": 56,
+      "text": "Draw the missing shape. ○ + △ = □. Then □ − ○ = ___",
+      "answer": "△",
+      "options": [
+        "△",
+        "▭"
+      ],
+      "explanation": "Take one part away from the whole to find the other part.",
+      "asset": "sheets/math-8-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "shape"
+    },
+    {
+      "id": "math-57",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 57,
+      "text": "8+2=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "9"
+      ],
+      "explanation": "Join 8 and 2 to make 10. 8+2=10",
+      "asset": "sheets/math-9-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+2"
+    },
+    {
+      "id": "math-58",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 58,
+      "text": "9+4=___",
+      "answer": "13",
+      "options": [
+        "13",
+        "15"
+      ],
+      "explanation": "Join 9 and 4 to make 13. 9+4=13",
+      "asset": "sheets/math-9-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9+4"
+    },
+    {
+      "id": "math-59",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 59,
+      "text": "7+3=___",
+      "answer": "10",
+      "options": [
+        "12",
+        "10"
+      ],
+      "explanation": "Join 7 and 3 to make 10. 7+3=10",
+      "asset": "sheets/math-9-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+3"
+    },
+    {
+      "id": "math-60",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 60,
+      "text": "8+8=___",
+      "answer": "16",
+      "options": [
+        "16",
+        "9"
+      ],
+      "explanation": "Join 8 and 8 to make 16. 8+8=16",
+      "asset": "sheets/math-9-4.webp",
+      "ambiguity": true,
+      "note": "The printed line stops at 15. Extend it one more step to 16.",
+      "kind": "choice",
+      "equation": "8+8"
+    },
+    {
+      "id": "math-61",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 61,
+      "text": "6+7=___",
+      "answer": "13",
+      "options": [
+        "13",
+        "15"
+      ],
+      "explanation": "Join 6 and 7 to make 13. 6+7=13",
+      "asset": "sheets/math-9-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+7"
+    },
+    {
+      "id": "math-62",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 62,
+      "text": "5+5=___",
+      "answer": "10",
+      "options": [
+        "12",
+        "10"
+      ],
+      "explanation": "Join 5 and 5 to make 10. 5+5=10",
+      "asset": "sheets/math-9-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+5"
+    },
+    {
+      "id": "math-63",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 63,
+      "text": "7+5=___",
+      "answer": "12",
+      "options": [
+        "12",
+        "16"
+      ],
+      "explanation": "Join 7 and 5 to make 12. 7+5=12",
+      "asset": "sheets/math-9-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+5"
+    },
+    {
+      "id": "math-64",
+      "subject": "math",
+      "source": "pdf",
+      "page": 9,
+      "lesson": "3.1 Count on to Add",
+      "number": 64,
+      "text": "8+3=___",
+      "answer": "11",
+      "options": [
+        "7",
+        "11"
+      ],
+      "explanation": "Join 8 and 3 to make 11. 8+3=11",
+      "asset": "sheets/math-9-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+3"
+    },
+    {
+      "id": "math-65",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 65,
+      "text": "Use the Doubles fact to help you solve the doubles-plus facts. 4+4=8. So, 4+5=___",
+      "answer": "9",
+      "options": [
+        "10",
+        "9"
+      ],
+      "explanation": "Double 4 and add one: 8+1=9.",
+      "asset": "sheets/math-10-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+5"
+    },
+    {
+      "id": "math-66",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 66,
+      "text": "6+6=12. So, 6+7=___",
+      "answer": "13",
+      "options": [
+        "16",
+        "13"
+      ],
+      "explanation": "Double 6 and add one: 12+1=13.",
+      "asset": "sheets/math-10-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+7"
+    },
+    {
+      "id": "math-67",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 67,
+      "text": "5+5=10. So, 5+6=___",
+      "answer": "11",
+      "options": [
+        "11",
+        "18"
+      ],
+      "explanation": "Double 5 and add one: 10+1=11.",
+      "asset": "sheets/math-10-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+6"
+    },
+    {
+      "id": "math-68",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 68,
+      "text": "8+8=16. So, 8+9=___",
+      "answer": "17",
+      "options": [
+        "13",
+        "17"
+      ],
+      "explanation": "Double 8 and add one: 16+1=17.",
+      "asset": "sheets/math-10-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+9"
+    },
+    {
+      "id": "math-69",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 69,
+      "text": "7+7=14. So, 7+8=___",
+      "answer": "15",
+      "options": [
+        "15",
+        "16"
+      ],
+      "explanation": "Double 7 and add one: 14+1=15.",
+      "asset": "sheets/math-10-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+8"
+    },
+    {
+      "id": "math-70",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 70,
+      "text": "9+9=18. So, 9+10=___",
+      "answer": "19",
+      "options": [
+        "19",
+        "12"
+      ],
+      "explanation": "Double 9 and add one: 18+1=19.",
+      "asset": "sheets/math-10-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9+10"
+    },
+    {
+      "id": "math-71",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 71,
+      "text": "Mira and tom each have 3 marbles. Then Tom buys 1 more. How many marbles do they have in all? 3+3+1=___",
+      "answer": "7",
+      "options": [
+        "4",
+        "7"
+      ],
+      "explanation": "Join 3 and 3 to make 6. Add 1 more. 3+3+1=7",
+      "asset": "sheets/math-10-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+3+1"
+    },
+    {
+      "id": "math-72",
+      "subject": "math",
+      "source": "pdf",
+      "page": 10,
+      "lesson": "3.4 Doubles plus",
+      "number": 72,
+      "text": "Hiba and Liba each pick 2 toys. Then Hiba picks 2 more. How many toys do they have in all? 2+2+2=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "5"
+      ],
+      "explanation": "Join 2 and 2 to make 4. Add 2 more. 2+2+2=6",
+      "asset": "sheets/math-10-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+2+2"
+    },
+    {
+      "id": "math-73",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 73,
+      "text": "Use the ten-frame to add. 7+8=___, 10+5=___",
+      "answer": "15",
+      "options": [
+        "15",
+        "2"
+      ],
+      "explanation": "Move 3 from 8 to 7. Now 10+5=15.",
+      "asset": "sheets/math-11-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+8"
+    },
+    {
+      "id": "math-74",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 74,
+      "text": "6+5=___, 10+1=___",
+      "answer": "11",
+      "options": [
+        "8",
+        "11"
+      ],
+      "explanation": "Move 4 from 5 to 6. Now 10+1=11.",
+      "asset": "sheets/math-11-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+5"
+    },
+    {
+      "id": "math-75",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 75,
+      "text": "9+6=___, 10+5=___",
+      "answer": "15",
+      "options": [
+        "7",
+        "15"
+      ],
+      "explanation": "Move 1 from 6 to 9. Now 10+5=15.",
+      "asset": "sheets/math-11-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9+6"
+    },
+    {
+      "id": "math-76",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 76,
+      "text": "7+7=___, 10+4=___",
+      "answer": "14",
+      "options": [
+        "14",
+        "9"
+      ],
+      "explanation": "Move 3 from 7 to 7. Now 10+4=14.",
+      "asset": "sheets/math-11-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+7"
+    },
+    {
+      "id": "math-77",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 77,
+      "text": "4+8=___, 10+2=___",
+      "answer": "12",
+      "options": [
+        "12",
+        "3"
+      ],
+      "explanation": "Move 6 from 8 to 4. Now 10+2=12.",
+      "asset": "sheets/math-11-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+8"
+    },
+    {
+      "id": "math-78",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 78,
+      "text": "9+5=___, 10+5=___",
+      "answer": "14",
+      "options": [
+        "14",
+        "15"
+      ],
+      "explanation": "Move 1 from 5 to 9. Now 10+4=14.",
+      "asset": "sheets/math-11-6.webp",
+      "ambiguity": true,
+      "note": "Sheet error. Use 9 + 5. The picture, second sum and printed choices do not match it.",
+      "kind": "choice",
+      "equation": "9+5",
+      "printedOptions": [
+        "2",
+        "15"
+      ]
+    },
+    {
+      "id": "math-79",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 79,
+      "text": "7+6=___, 10+3=___",
+      "answer": "13",
+      "options": [
+        "8",
+        "13"
+      ],
+      "explanation": "Move 3 from 6 to 7. Now 10+3=13.",
+      "asset": "sheets/math-11-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+6"
+    },
+    {
+      "id": "math-80",
+      "subject": "math",
+      "source": "pdf",
+      "page": 11,
+      "lesson": "3.5 Make 10 to Add",
+      "number": 80,
+      "text": "9+2=___, 10+1=___",
+      "answer": "11",
+      "options": [
+        "11",
+        "7"
+      ],
+      "explanation": "Move 1 from 2 to 9. Now 10+1=11.",
+      "asset": "sheets/math-11-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9+2"
+    },
+    {
+      "id": "math-81",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 81,
+      "text": "12-5=___",
+      "answer": "7",
+      "options": [
+        "9",
+        "7"
+      ],
+      "explanation": "Count back 5 from 12. 12-5=7",
+      "asset": "sheets/math-12-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "12-5"
+    },
+    {
+      "id": "math-82",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 82,
+      "text": "6-6=___",
+      "answer": "0",
+      "options": [
+        "0",
+        "7"
+      ],
+      "explanation": "Count back 6 from 6. 6-6=0",
+      "asset": "sheets/math-12-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6-6"
+    },
+    {
+      "id": "math-83",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 83,
+      "text": "11-6=___",
+      "answer": "5",
+      "options": [
+        "7",
+        "5"
+      ],
+      "explanation": "Count back 6 from 11. 11-6=5",
+      "asset": "sheets/math-12-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "11-6"
+    },
+    {
+      "id": "math-84",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 84,
+      "text": "15-2=___",
+      "answer": "13",
+      "options": [
+        "13",
+        "10"
+      ],
+      "explanation": "Count back 2 from 15. 15-2=13",
+      "asset": "sheets/math-12-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-2"
+    },
+    {
+      "id": "math-85",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 85,
+      "text": "10-4=___",
+      "answer": "6",
+      "options": [
+        "8",
+        "6"
+      ],
+      "explanation": "Count back 4 from 10. 10-4=6",
+      "asset": "sheets/math-12-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10-4"
+    },
+    {
+      "id": "math-86",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 86,
+      "text": "14-7=___",
+      "answer": "7",
+      "options": [
+        "4",
+        "7"
+      ],
+      "explanation": "Count back 7 from 14. 14-7=7",
+      "asset": "sheets/math-12-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "14-7"
+    },
+    {
+      "id": "math-87",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 87,
+      "text": "15-5=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "13"
+      ],
+      "explanation": "Count back 5 from 15. 15-5=10",
+      "asset": "sheets/math-12-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-5"
+    },
+    {
+      "id": "math-88",
+      "subject": "math",
+      "source": "pdf",
+      "page": 12,
+      "lesson": "4.1 Count to Subtract",
+      "number": 88,
+      "text": "13-8=___",
+      "answer": "5",
+      "options": [
+        "5",
+        "13"
+      ],
+      "explanation": "Count back 8 from 13. 13-8=5",
+      "asset": "sheets/math-12-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "13-8"
+    },
+    {
+      "id": "math-89",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 89,
+      "text": "Fact family: 8, 4, 12. Write two additions and two subtractions.",
+      "answer": "8+4=12, 4+8=12, 12-8=4, 12-4=8",
+      "options": [],
+      "explanation": "Swap the parts to add. Start with the whole to subtract.",
+      "asset": "sheets/math-13-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "family",
+      "equation": "8+4"
+    },
+    {
+      "id": "math-90",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 90,
+      "text": "Fact family: 6, 5, 11. Write two additions and two subtractions.",
+      "answer": "6+5=11, 5+6=11, 11-6=5, 11-5=6",
+      "options": [],
+      "explanation": "Swap the parts to add. Start with the whole to subtract.",
+      "asset": "sheets/math-13-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "family",
+      "equation": "6+5"
+    },
+    {
+      "id": "math-91",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 91,
+      "text": "Fact family: 8, 2, 10. Write two additions and two subtractions.",
+      "answer": "8+2=10, 2+8=10, 10-8=2, 10-2=8",
+      "options": [],
+      "explanation": "Swap the parts to add. Start with the whole to subtract.",
+      "asset": "sheets/math-13-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "family",
+      "equation": "8+2"
+    },
+    {
+      "id": "math-92",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 92,
+      "text": "Fact family: 9, 3, 12. Write two additions and two subtractions.",
+      "answer": "9+3=12, 3+9=12, 12-9=3, 12-3=9",
+      "options": [],
+      "explanation": "Swap the parts to add. Start with the whole to subtract.",
+      "asset": "sheets/math-13-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "family",
+      "equation": "9+3"
+    },
+    {
+      "id": "math-93",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 93,
+      "text": "Which number is missing from this fact family? 7+___=10, 10−3=7",
+      "answer": "3",
+      "options": [
+        "3",
+        "5"
+      ],
+      "explanation": "Count back 7 from 10. 10-7=3",
+      "asset": "sheets/math-13-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10-7"
+    },
+    {
+      "id": "math-94",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.4 Fact Families",
+      "number": 94,
+      "text": "Which number is missing from this fact family? 9+6=15, 15−___=9",
+      "answer": "6",
+      "options": [
+        "6",
+        "3"
+      ],
+      "explanation": "Count back 9 from 15. 15-9=6",
+      "asset": "sheets/math-13-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-9"
+    },
+    {
+      "id": "math-95",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 95,
+      "text": "7+___=15, 15-7=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "2"
+      ],
+      "explanation": "7+8=15, so 15-7=8.",
+      "asset": "sheets/math-13-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-7"
+    },
+    {
+      "id": "math-96",
+      "subject": "math",
+      "source": "pdf",
+      "page": 13,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 96,
+      "text": "9+___=13, 13-9=___",
+      "answer": "4",
+      "options": [
+        "4",
+        "6"
+      ],
+      "explanation": "9+4=13, so 13-9=4.",
+      "asset": "sheets/math-13-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "13-9"
+    },
+    {
+      "id": "math-97",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 97,
+      "text": "10+___=17, 17-10=___",
+      "answer": "7",
+      "options": [
+        "7",
+        "5"
+      ],
+      "explanation": "10+7=17, so 17-10=7.",
+      "asset": "sheets/math-14-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "17-10"
+    },
+    {
+      "id": "math-98",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 98,
+      "text": "7+___=16, 16-7=___",
+      "answer": "9",
+      "options": [
+        "3",
+        "9"
+      ],
+      "explanation": "7+9=16, so 16-7=9.",
+      "asset": "sheets/math-14-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "16-7"
+    },
+    {
+      "id": "math-99",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 99,
+      "text": "10+___=20, 20-10=___",
+      "answer": "10",
+      "options": [
+        "8",
+        "10"
+      ],
+      "explanation": "10+10=20, so 20-10=10.",
+      "asset": "sheets/math-14-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "20-10"
+    },
+    {
+      "id": "math-100",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 100,
+      "text": "8+___=14, 14-8=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "11"
+      ],
+      "explanation": "8+6=14, so 14-8=6.",
+      "asset": "sheets/math-14-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "14-8"
+    },
+    {
+      "id": "math-101",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 101,
+      "text": "Draw the missing shape. ▭ − ▯ − ▯. ___ + ▯ = ▭",
+      "answer": "▯",
+      "options": [
+        "▯",
+        "○"
+      ],
+      "explanation": "Take one part away from the whole to find the other part.",
+      "asset": "sheets/math-14-5.webp",
+      "ambiguity": true,
+      "note": "The top line prints a dash in place of an equals sign. Use the matching addition below.",
+      "kind": "choice",
+      "equation": "shape"
+    },
+    {
+      "id": "math-102",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.5 Use Addition to Subtract",
+      "number": 102,
+      "text": "Adam invites 10 friends to his party. 3 cannot come. How many friends will be at Adam’s party? ___+3=10, 10-3=___",
+      "answer": "7",
+      "options": [
+        "7",
+        "9"
+      ],
+      "explanation": "Count back 3 from 10. 10-3=7",
+      "asset": "sheets/math-14-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10-3"
+    },
+    {
+      "id": "math-103",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 103,
+      "text": "Use addition to subtract. 7+___=11, 11-7=___",
+      "answer": "4",
+      "options": [
+        "4",
+        "2"
+      ],
+      "explanation": "7+4=11, so 11-7=4.",
+      "asset": "sheets/math-14-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "11-7"
+    },
+    {
+      "id": "math-104",
+      "subject": "math",
+      "source": "pdf",
+      "page": 14,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 104,
+      "text": "8+___=13, 13-8=___",
+      "answer": "5",
+      "options": [
+        "3",
+        "5"
+      ],
+      "explanation": "8+5=13, so 13-8=5.",
+      "asset": "sheets/math-14-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "13-8"
+    },
+    {
+      "id": "math-105",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 105,
+      "text": "11-2=___",
+      "answer": "9",
+      "options": [
+        "9",
+        "3"
+      ],
+      "explanation": "Count back 2 from 11. 11-2=9",
+      "asset": "sheets/math-15-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "11-2"
+    },
+    {
+      "id": "math-106",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 106,
+      "text": "14-8=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "2"
+      ],
+      "explanation": "Count back 8 from 14. 14-8=6",
+      "asset": "sheets/math-15-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "14-8"
+    },
+    {
+      "id": "math-107",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 107,
+      "text": "18-9=___",
+      "answer": "9",
+      "options": [
+        "7",
+        "9"
+      ],
+      "explanation": "Count back 9 from 18. 18-9=9",
+      "asset": "sheets/math-15-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "18-9"
+    },
+    {
+      "id": "math-108",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 108,
+      "text": "17-7=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "5"
+      ],
+      "explanation": "Count back 7 from 17. 17-7=10",
+      "asset": "sheets/math-15-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "17-7"
+    },
+    {
+      "id": "math-109",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 109,
+      "text": "12-4=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "2"
+      ],
+      "explanation": "Count back 4 from 12. 12-4=8",
+      "asset": "sheets/math-15-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "12-4"
+    },
+    {
+      "id": "math-110",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "4.6 Continue to Use Addition to Subtract",
+      "number": 110,
+      "text": "13-7=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "1"
+      ],
+      "explanation": "Count back 7 from 13. 13-7=6",
+      "asset": "sheets/math-15-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "13-7"
+    },
+    {
+      "id": "math-111",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 111,
+      "text": "Choose the missing number. 15-___=10",
+      "answer": "5",
+      "options": [
+        "5",
+        "2"
+      ],
+      "explanation": "Make both sides the same: 15-5=10",
+      "asset": "sheets/math-15-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-_=10"
+    },
+    {
+      "id": "math-112",
+      "subject": "math",
+      "source": "pdf",
+      "page": 15,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 112,
+      "text": "14-___=7",
+      "answer": "7",
+      "options": [
+        "7",
+        "3"
+      ],
+      "explanation": "Make both sides the same: 14-7=7",
+      "asset": "sheets/math-15-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "14-_=7"
+    },
+    {
+      "id": "math-113",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 113,
+      "text": "8+___=15",
+      "answer": "7",
+      "options": [
+        "8",
+        "7"
+      ],
+      "explanation": "Make both sides the same: 8+7=15",
+      "asset": "sheets/math-16-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+_=15"
+    },
+    {
+      "id": "math-114",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 114,
+      "text": "7+___=12",
+      "answer": "5",
+      "options": [
+        "9",
+        "5"
+      ],
+      "explanation": "Make both sides the same: 7+5=12",
+      "asset": "sheets/math-16-2.webp",
+      "ambiguity": true,
+      "note": "The equals sign before 12 is missing.",
+      "kind": "choice",
+      "equation": "7+_=12"
+    },
+    {
+      "id": "math-115",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 115,
+      "text": "___+6=12",
+      "answer": "6",
+      "options": [
+        "4",
+        "6"
+      ],
+      "explanation": "Make both sides the same: 6+6=12",
+      "asset": "sheets/math-16-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "_+6=12"
+    },
+    {
+      "id": "math-116",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 116,
+      "text": "___=11-8",
+      "answer": "3",
+      "options": [
+        "3",
+        "10"
+      ],
+      "explanation": "Make both sides the same: 3=11-8",
+      "asset": "sheets/math-16-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "_=11-8"
+    },
+    {
+      "id": "math-117",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 117,
+      "text": "Adam wants to visit 13 states on a road trip. He has visited 7 states so far. How many states does Adam have left to visit? 7+___=13",
+      "answer": "6",
+      "options": [
+        "6",
+        "10"
+      ],
+      "explanation": "Make both sides the same: 7+6=13",
+      "asset": "sheets/math-16-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+_=13"
+    },
+    {
+      "id": "math-118",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.1 Find the Unknown Numbers",
+      "number": 118,
+      "text": "Chelsea needs to make 11 costumes in all for her dance class. She has 4 costumes left to make. How many costumes did Chelsea already make? 11=4+___",
+      "answer": "7",
+      "options": [
+        "9",
+        "7"
+      ],
+      "explanation": "Make both sides the same: 11=4+7",
+      "asset": "sheets/math-16-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "11=4+_"
+    },
+    {
+      "id": "math-119",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.2 True or False Equations",
+      "number": 119,
+      "text": "Tell if the equation is True or False: 7+7=12-8",
+      "answer": "False",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 14 and 4",
+      "asset": "sheets/math-16-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+7=12-8"
+    },
+    {
+      "id": "math-120",
+      "subject": "math",
+      "source": "pdf",
+      "page": 16,
+      "lesson": "5.2 True or False Equations",
+      "number": 120,
+      "text": "7-4=9-6",
+      "answer": "True",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 3 and 3",
+      "asset": "sheets/math-16-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7-4=9-6"
+    },
+    {
+      "id": "math-121",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 121,
+      "text": "5+2=9-3",
+      "answer": "False",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 7 and 6",
+      "asset": "sheets/math-17-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+2=9-3"
+    },
+    {
+      "id": "math-122",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 122,
+      "text": "7=8-1",
+      "answer": "True",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 7 and 7",
+      "asset": "sheets/math-17-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7=8-1"
+    },
+    {
+      "id": "math-123",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 123,
+      "text": "5+5=6+4",
+      "answer": "True",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 10 and 10",
+      "asset": "sheets/math-17-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+5=6+4"
+    },
+    {
+      "id": "math-124",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 124,
+      "text": "9=9-1",
+      "answer": "False",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 9 and 8",
+      "asset": "sheets/math-17-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9=9-1"
+    },
+    {
+      "id": "math-125",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 125,
+      "text": "6+8=8+6",
+      "answer": "True",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 14 and 14",
+      "asset": "sheets/math-17-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "6+8=8+6"
+    },
+    {
+      "id": "math-126",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.2 True or False Equations",
+      "number": 126,
+      "text": "10+8=9+9",
+      "answer": "True",
+      "options": [
+        "True",
+        "False"
+      ],
+      "explanation": "Compare the two sides: 18 and 18",
+      "asset": "sheets/math-17-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10+8=9+9"
+    },
+    {
+      "id": "math-127",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.3 Make True Equations",
+      "number": 127,
+      "text": "Make the equation True: 14-7=10-___",
+      "answer": "3",
+      "options": [
+        "19",
+        "3"
+      ],
+      "explanation": "Make both sides the same: 14-7=10-3",
+      "asset": "sheets/math-17-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "14-7=10-_"
+    },
+    {
+      "id": "math-128",
+      "subject": "math",
+      "source": "pdf",
+      "page": 17,
+      "lesson": "5.3 Make True Equations",
+      "number": 128,
+      "text": "8+___=9+5",
+      "answer": "6",
+      "options": [
+        "6",
+        "12"
+      ],
+      "explanation": "Make both sides the same: 8+6=9+5",
+      "asset": "sheets/math-17-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+_=9+5"
+    },
+    {
+      "id": "math-129",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.3 Make True Equations",
+      "number": 129,
+      "text": "10+___=5+7",
+      "answer": "2",
+      "options": [
+        "9",
+        "2"
+      ],
+      "explanation": "Make both sides the same: 10+2=5+7",
+      "asset": "sheets/math-18-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10+_=5+7"
+    },
+    {
+      "id": "math-130",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.3 Make True Equations",
+      "number": 130,
+      "text": "___+6=4+9",
+      "answer": "7",
+      "options": [
+        "4",
+        "7"
+      ],
+      "explanation": "Make both sides the same: 7+6=4+9",
+      "asset": "sheets/math-18-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "_+6=4+9"
+    },
+    {
+      "id": "math-131",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.3 Make True Equations",
+      "number": 131,
+      "text": "10-___=7-3",
+      "answer": "6",
+      "options": [
+        "6",
+        "3"
+      ],
+      "explanation": "Make both sides the same: 10-6=7-3",
+      "asset": "sheets/math-18-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "10-_=7-3"
+    },
+    {
+      "id": "math-132",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.3 Make True Equations",
+      "number": 132,
+      "text": "9-5=6-___",
+      "answer": "2",
+      "options": [
+        "7",
+        "2"
+      ],
+      "explanation": "Make both sides the same: 9-5=6-2",
+      "asset": "sheets/math-18-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "9-5=6-_"
+    },
+    {
+      "id": "math-133",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 133,
+      "text": "Add: 7+3+3=___",
+      "answer": "13",
+      "options": [
+        "13",
+        "16"
+      ],
+      "explanation": "Join 7 and 3 to make 10. Add 3 more. 7+3+3=13",
+      "asset": "sheets/math-18-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+3+3"
+    },
+    {
+      "id": "math-134",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 134,
+      "text": "Add: 5+2+5=___",
+      "answer": "12",
+      "options": [
+        "16",
+        "12"
+      ],
+      "explanation": "Join 5 and 2 to make 7. Add 5 more. 5+2+5=12",
+      "asset": "sheets/math-18-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+2+5"
+    },
+    {
+      "id": "math-135",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 135,
+      "text": "2+4+4=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "3"
+      ],
+      "explanation": "Join 2 and 4 to make 6. Add 4 more. 2+4+4=10",
+      "asset": "sheets/math-18-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+4+4"
+    },
+    {
+      "id": "math-136",
+      "subject": "math",
+      "source": "pdf",
+      "page": 18,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 136,
+      "text": "8+2+2=___",
+      "answer": "12",
+      "options": [
+        "8",
+        "12"
+      ],
+      "explanation": "Join 8 and 2 to make 10. Add 2 more. 8+2+2=12",
+      "asset": "sheets/math-18-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+2+2"
+    },
+    {
+      "id": "math-137",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 137,
+      "text": "4+2+1=___",
+      "answer": "7",
+      "options": [
+        "9",
+        "7"
+      ],
+      "explanation": "Join 4 and 2 to make 6. Add 1 more. 4+2+1=7",
+      "asset": "sheets/math-19-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+2+1"
+    },
+    {
+      "id": "math-138",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 138,
+      "text": "5+2+3=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "17"
+      ],
+      "explanation": "Join 5 and 2 to make 7. Add 3 more. 5+2+3=10",
+      "asset": "sheets/math-19-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+2+3"
+    },
+    {
+      "id": "math-139",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 139,
+      "text": "2+2+4=___",
+      "answer": "8",
+      "options": [
+        "8",
+        "5"
+      ],
+      "explanation": "Join 2 and 2 to make 4. Add 4 more. 2+2+4=8",
+      "asset": "sheets/math-19-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+2+4"
+    },
+    {
+      "id": "math-140",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.4 Add Three Numbers",
+      "number": 140,
+      "text": "5+5+4=___",
+      "answer": "14",
+      "options": [
+        "14",
+        "19"
+      ],
+      "explanation": "Join 5 and 5 to make 10. Add 4 more. 5+5+4=14",
+      "asset": "sheets/math-19-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "5+5+4"
+    },
+    {
+      "id": "math-141",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 141,
+      "text": "Hiba sees some birds. She sees 4 red birds, 2 blue birds and 6 black birds. How many birds does Hiba see in all? 4+2+6=___",
+      "answer": "12",
+      "options": [
+        "8",
+        "12"
+      ],
+      "explanation": "Join 4 and 2 to make 6. Add 6 more. 4+2+6=12",
+      "asset": "sheets/math-19-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "4+2+6"
+    },
+    {
+      "id": "math-142",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 142,
+      "text": "Bob has sports cards. He has 8 football cards, 2 baseball cards and 4 basketball cards. How many cards does Bob have in all? 8+2+4=___",
+      "answer": "14",
+      "options": [
+        "14",
+        "6"
+      ],
+      "explanation": "Join 8 and 2 to make 10. Add 4 more. 8+2+4=14",
+      "asset": "sheets/math-19-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+2+4"
+    },
+    {
+      "id": "math-143",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 143,
+      "text": "Alia finds some shells on the beach. She finds 7 pink shells, 3 black shells and 4 white shells. How many shells does Alia find in all? 7+3+4=___",
+      "answer": "14",
+      "options": [
+        "10",
+        "14"
+      ],
+      "explanation": "Join 7 and 3 to make 10. Add 4 more. 7+3+4=14",
+      "asset": "sheets/math-19-7.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+3+4"
+    },
+    {
+      "id": "math-144",
+      "subject": "math",
+      "source": "pdf",
+      "page": 19,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 144,
+      "text": "Zain plants seeds. He plants 2 brown seeds, 6 white seeds and 8 black seeds. How many seeds does Zain plant in all? 2+6+8=___",
+      "answer": "16",
+      "options": [
+        "16",
+        "9"
+      ],
+      "explanation": "Join 2 and 6 to make 8. Add 8 more. 2+6+8=16",
+      "asset": "sheets/math-19-8.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "2+6+8"
+    },
+    {
+      "id": "math-145",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 145,
+      "text": "Reem plays with some blocks. She has 3 red blocks, 3 yellow blocks and 6 blue blocks. How many blocks is Reem playing with in all? 3+3+6=___",
+      "answer": "12",
+      "options": [
+        "7",
+        "12"
+      ],
+      "explanation": "Join 3 and 3 to make 6. Add 6 more. 3+3+6=12",
+      "asset": "sheets/math-20-1.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+3+6"
+    },
+    {
+      "id": "math-146",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.5 Word problems with Three Addends",
+      "number": 146,
+      "text": "Emma has 7 green beads, 3 yellow beads and 8 red beads. How many beads does Emma have in all? 7+3+8=___",
+      "answer": "18",
+      "options": [
+        "18",
+        "6"
+      ],
+      "explanation": "Join 7 and 3 to make 10. Add 8 more. 7+3+8=18",
+      "asset": "sheets/math-20-2.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "7+3+8"
+    },
+    {
+      "id": "math-147",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.6 Solve Addition and Subtraction Word Problems",
+      "number": 147,
+      "text": "Mona picks up 3 toys. Then she picks up 7 more toys. How many toys did Mona pick up in all? 3+7=___",
+      "answer": "10",
+      "options": [
+        "5",
+        "10"
+      ],
+      "explanation": "Join 3 and 7 to make 10. 3+7=10",
+      "asset": "sheets/math-20-3.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "3+7"
+    },
+    {
+      "id": "math-148",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.6 Solve Addition and Subtraction Word Problems",
+      "number": 148,
+      "text": "Lucy and Tim find 15 bottle caps together. Tim finds 5 of the bottle caps. How many of the bottle caps does Lucy find? 15-5=___",
+      "answer": "10",
+      "options": [
+        "10",
+        "7"
+      ],
+      "explanation": "Count back 5 from 15. 15-5=10",
+      "asset": "sheets/math-20-4.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "15-5"
+    },
+    {
+      "id": "math-149",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.6 Solve Addition and Subtraction Word Problems",
+      "number": 149,
+      "text": "Ted has 8 more books than Alan. Ted has 15 books. How many books does Alan have? 8+___=15",
+      "answer": "7",
+      "options": [
+        "4",
+        "7"
+      ],
+      "explanation": "Make both sides the same: 8+7=15",
+      "asset": "sheets/math-20-5.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "8+_=15"
+    },
+    {
+      "id": "math-150",
+      "subject": "math",
+      "source": "pdf",
+      "page": 20,
+      "lesson": "5.6 Solve Addition and Subtraction Word Problems",
+      "number": 150,
+      "text": "Jack makes 5 fewer fruit cups than Sandi. Sandi makes 11 fruit cups. How many fruit cups did Jack make? 11-5=___",
+      "answer": "6",
+      "options": [
+        "6",
+        "3"
+      ],
+      "explanation": "Count back 5 from 11. 11-5=6",
+      "asset": "sheets/math-20-6.webp",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "equation": "11-5"
+    }
+  ]
+}
