@@ -60,15 +60,16 @@
     <p class="ar"><b>إذا بقي إشعار «Installing…» طويلًا ثم اختفى:</b> اتصل بشبكة Wi-Fi وأعد المحاولة، أو اختر من نفس القائمة «إنشاء اختصار» بدل «تثبيت».</p>
   </details>
 </main>
+<script src="progress.js"></script>
 <script>
 // progress of each subject, read from what its page saved on this device
 function paint() {
   document.querySelectorAll('.subject').forEach(function (a) {
-    var s = {};
-    try { s = JSON.parse(localStorage.getItem(a.dataset.key) || '{}'); } catch (e) {}
-    var total = +a.dataset.total, done = Array.isArray(s?.mastered) ? s.mastered.filter(id=>!String(id).startsWith('g1-')).length : 0;
+    const s = Progress.load(a.dataset.key);
+    const total = +a.dataset.total;
+    const done = s.completed.filter(id => !String(id).startsWith('g1-')).length;
     a.querySelector('.bar i').style.width = Math.min(100, done / total * 100) + '%';
-    a.querySelector('.muted').textContent = done + ' / ' + total + ' mastered · ⭐ ' + (Number(s?.stars) || 0);
+    a.querySelector('.muted').textContent = done + ' / ' + total + ' done · ⭐ ' + s.stars;
   });
 }
 paint(); window.addEventListener('pageshow', paint);

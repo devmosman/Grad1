@@ -35,3 +35,15 @@ canvas{display:block;width:100%;aspect-ratio:1.6;touch-action:none;background:re
   .key{break-before:page}
   .key p{break-inside:avoid}
 }
+#tools .row button{flex:1 1 0;font-size:clamp(14px,3.6vw,18px);padding-inline:5px}
+#inputs .pick{flex-basis:145px}
+#submit:disabled{background:#e2edff;border-color:var(--line)}
+#study .answer{overflow-wrap:anywhere}
+#study .task img{max-width:100%}
+@media(max-width:460px){
+ #study.panel,.panel{padding:14px}
+ #study .passage{font-size:17px;padding:12px}
+ header{padding-inline:10px}
+ .starbox{padding-inline:9px}
+}
+#inputs .pick{padding-inline:8px;font-size:18px;overflow-wrap:normal}

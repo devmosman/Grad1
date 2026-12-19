@@ -1199,7 +1199,8 @@
       "ambiguity": true,
       "note": "The printed line stops at 15. Extend it one more step to 16.",
       "kind": "choice",
-      "equation": "8+8"
+      "equation": "8+8",
+      "notice": "The printed line stops early. Keep counting beyond 15."
     },
     {
       "id": "math-61",
@@ -1563,7 +1564,9 @@
       "printedOptions": [
         "2",
         "15"
-      ]
+      ],
+      "notice": "The second sum and dots are misprinted. Solve the first sum.",
+      "corrected": "9 + 5 = ___, 10 + 4 = ___"
     },
     {
       "id": "math-79",
@@ -2011,7 +2014,8 @@
       "ambiguity": true,
       "note": "The top line prints a dash in place of an equals sign. Use the matching addition below.",
       "kind": "choice",
-      "equation": "shape"
+      "equation": "shape",
+      "corrected": "Draw the missing shape. ▭ − ▯ = ▯. ___ + ▯ = ▭"
     },
     {
       "id": "math-102",
@@ -2260,7 +2264,7 @@
       "page": 16,
       "lesson": "5.1 Find the Unknown Numbers",
       "number": 114,
-      "text": "7+___=12",
+      "text": "7 + ___ 12",
       "answer": "5",
       "options": [
         "9",
@@ -2271,7 +2275,8 @@
       "ambiguity": true,
       "note": "The equals sign before 12 is missing.",
       "kind": "choice",
-      "equation": "7+_=12"
+      "equation": "7+_=12",
+      "corrected": "7 + ___ = 12"
     },
     {
       "id": "math-115",

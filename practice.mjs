@@ -50,7 +50,14 @@ function language(q, rand, words) {
     return ['Which word means “'+ar+'”?',word,meaning,words.map(w=>w[1])];
   }
   if (q.subject==='arabic') {
-    if (q.kind==='order') return [q.lesson,q.answer,q.explanation,q.options,'order'];
+    if (q.kind==='order') {
+      const sounds=q.lesson.includes('مقاطع');
+      const pairs=sounds?['كِ تَا بٌ','دَفْ تَ رٌ','تُو تٌ','حُو تٌ','نُو رَ ةُ']:['أَنَا أُحِبُّ الْقِرَاءَةَ','هَذَا قَلَمٌ جَمِيلٌ','هَذِهِ زَهْرَةٌ حَمْرَاءُ','أَنَا أَرْسُمُ شَجَرَةً'];
+      const answer=pairs[rand(pairs.length)];
+      const parts=answer.split(' ');
+      const hint=sounds?parts.join(''):'ابدأ بـ '+parts[0];
+      return [q.lesson+' · '+hint,answer,q.explanation,parts,'order'];
+    }
     if (q.lesson.includes('النشيد')) return ['ما الكلمة التي تكمل «'+q.text+'» في النشيد؟',q.answer,q.explanation,q.options];
     if (q.lesson.includes('صواب')) {
       const v = rand(9)+1, good = !!rand(2);
@@ -59,10 +66,16 @@ function language(q, rand, words) {
     const [name,a] = [['كِتَاب','هَذَا'],['سَيَّارَة','هَذِهِ'],['بَيْت','هَذَا'],['حَدِيقَة','هَذِهِ'],['قَلَم','هَذَا']][rand(5)];
     return ['اختر اسم الإشارة: ___ '+name,a,'هذا للمذكّر وهذه للمؤنّث.',['هَذَا','هَذِهِ']];
   }
+  if(q.lesson==='Handwriting') {
+    const t='I like to '+['read','sing','play','swim'][rand(4)]+'.';
+    return ['Copy: '+t,t,q.explanation,[],'open'];
+  }
   if(q.kind==='open') return ['Write a new sentence with “'+['sun','bird','tree','book','dog'][rand(5)]+'”.','Your own sentence',q.explanation,[],'open'];
-  if(q.lesson.startsWith('Vocabulary') || q.lesson.startsWith('Phonics')) {
-    const word=q.focus.toLowerCase(), i=rand(word.length);
-    return ['Spell “'+word+'”: '+word.slice(0,i)+'_'+word.slice(i+1), word[i], 'Sound out '+word+'.',Array.from('abcdefghijklmnopqrstuvwxyz')];
+  if(q.lesson.startsWith('Vocabulary')) return ['Choose the word. '+q.explanation.replace(new RegExp(q.focus,'i'),'___'),q.focus,q.explanation,['flag','warm','order','change','capture','traffic light','ripe']];
+  if(q.lesson==='Phonics A')return ['Which word means “'+q.answer+'”?',q.focus,q.explanation,['plan','black','shop','big','pull']];
+  if(q.lesson==='Phonics B') {
+    const word=q.focus.toLowerCase(), positions=[...word].map((x,i)=>x===' '?-1:i).filter(i=>i>=0), i=positions[rand(positions.length)];
+    return ['Complete the word: '+word.slice(0,i)+'_'+word.slice(i+1), word[i], 'Sound out '+word+'.',Array.from('xzq').filter(x=>x!==word[i])];
   }
   if(q.passage) {
     const line=q.passage.split(/[.!]/).filter(s=>s.trim().length>8);
@@ -86,5 +99,5 @@ export function generate(bank,index,seed,words) {
   const [text,a,explanation,choices,kind='choice']=subject==='math'?math(lesson,rand):language(q,rand,words?.filter(w=>w[0]===q.lessonIndex));
   const answer=String(a);
   const options=kind==='order'?mix(choices,rand):kind==='open'?[]:mix([answer,...mix([...new Set((choices||[a-1,a+1,a+2]).map(String))].filter(v=>v!==answer),rand).slice(0,2)],rand);
-  return {id:'g1-'+index+'-'+seed,lesson,subject,source:'generated',kind,text,answer,options,explanation,passage:q?.passage};
+  return {id:'g1-'+index+'-'+seed,lesson,subject,source:'generated',kind,text,answer,options,explanation,passage:q?.passage,asset:q?.kind==='letter'||q?.lesson==='Picture writing'?q.asset:'',alt:q?.alt};
 }

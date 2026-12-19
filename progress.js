@@ -11,8 +11,12 @@ const Progress = (() => {
     for(const k of ['wrong','best','days']) s[k]=Object.fromEntries(Object.entries(s[k]||{}).filter(([,v])=>valid(v)));
     s.stats=Object.fromEntries(Object.entries(s.stats||{}).filter(([,v])=>valid(v?.tries)&&valid(v?.hits)&&valid(v?.last)));
     s.history=Array.isArray(s.history)?s.history.filter(h=>valid(h?.score)&&valid(h.total)&&valid(h.t)&&typeof h.title==='string'):[];
+    s.generatedMisses=Array.isArray(s.generatedMisses)?s.generatedMisses.filter(id):[];
     if(!valid(s.stars)) s.stars=0;
     if(!valid(s.streak)) s.streak=0;
+    if(key==='science-g1-q2-v2' && !s.version && !s.stars && !s.total && !s.mastered.length) {
+      try { if (!localStorage.getItem(key)) s.stars=load('science-g1-q2').stars; } catch {}
+    }
     if(!s.version) s.completed=[...new Set([...s.mastered,...s.mistakes])];
     s.version=1;
     return s;

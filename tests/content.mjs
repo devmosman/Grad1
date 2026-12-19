@@ -86,3 +86,22 @@ for(const file of assets){
 }
 assert.equal(hashes.size,assets.size);
 console.log(ids.size,'source IDs,',assets.size,'unique images,',generated,'generated checks');
+
+const progress=vm.runInNewContext(fs.readFileSync('progress.js','utf8')+';Progress',{
+ localStorage:{getItem:k=>k==='science-g1-q2'?'{"stars":7}':null}
+});
+const s=progress.load('science-g1-q2-v2');
+assert.equal(s.stars,7);
+progress.daily(s);progress.daily(s);
+assert.equal(s.stars,10);
+const yesterday=new Date();
+yesterday.setDate(yesterday.getDate()-1);
+s.daily=progress.day(yesterday);
+progress.daily(s);
+assert.equal(s.streak,2);
+s.daily='2020-1-1';
+progress.daily(s);
+assert.equal(s.streak,1);
+assert.equal(s.longest,2);
+assert.equal(s.stars,16);
+console.log('Migration, rewards, streak and missed-day retention OK');

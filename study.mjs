@@ -88,28 +88,29 @@ const mastered=q=>state.mastered.includes(q.id);
 function home(){
   route('lessons');
   const list=selected(), done=list.filter(completed).length;
-  const mistakes=[...state.mistakes,...(Array.isArray(state.generatedMisses)?state.generatedMisses:[])].map(find).filter(q=>q&&(lesson<0||q.lesson===lessons[lesson]));
-  const resume=find(state.resume);
+  const mistakes=[...(legacy?[]:state.mistakes),...state.generatedMisses].map(find).filter(q=>q&&(lesson<0||q.lesson===lessons[lesson]));
+  const pending=Array.isArray(state.pending)&&!legacy?state.pending.map(find).filter(Boolean):[];
+  const resume=pending[0];
   page(`<section class="panel">${picker()}
     <div class="bar"><i style="width:${100*done/list.length}%"></i></div>
     <p>${done} / ${list.length} ${tr('completed','مكتمل')} · ${list.filter(mastered).length} ${tr('mastered','متقن')}</p>
-    ${legacy?`<a href="${sub}.html">Learn · Practice · Games · Exam ↗</a>`:''}
+    ${legacy?`<a href="${sub}.html">Learn · Practice · Games · Exam · My mistakes ↗</a>`:''}
     ${resume?button('resume',tr('Resume practice','متابعة التدريب')+' · '+escape(resume.lesson),'wide warn'):''}
     ${legacy?'':'<div class="row">'+button('original',tr('Original questions','أسئلة الورقة'),'primary')+button('cards',tr('Flashcards','بطاقات'))+button('exam',tr('Exam','اختبار'))+'</div>'}
     <div class="row">${button('variable',tr('Generated practice','تدريب مولّد'),'on')}${mistakes.length?button('misses',tr('My mistakes','أخطائي')+' · '+mistakes.length,'warn'):''}</div>
     <div class="row">${button('daily',tr('Daily challenge','تحدّي اليوم')+(state.daily===Progress.day()?' ✓':' · +3 ★'),'primary')}
-    ${button('game',tr('Word scramble','لعبة الترتيب'))}</div>
+    ${button('game',tr(sub==='math'?'Equation puzzle':'Word scramble','لعبة الترتيب'))}</div>
     <p class="muted">${tr('Day streak','أيام متتالية')} ${state.streak} · ${tr('Best','الأفضل')} ${Number(state.longest)||0}</p>
     <div id="lab"></div><div id="workspace"></div></section>`);
   $('#lesson').onchange=e=>{lesson=+e.target.value;home();};
   click('original',()=>start(list,'source'));
   click('cards',()=>start(list,'cards'));
   click('exam',()=>start(list,'exam'));
-  click('resume',()=>start(bank.slice(bank.indexOf(resume)).filter(q=>q.lesson===resume.lesson),'source'));
+  click('resume',()=>start(pending,'source'));
   click('variable',()=>start(practice(),'generated'));
   click('misses',()=>start(mistakes,'review'));
   click('daily',()=>{
-    const n=Number(Progress.day().replaceAll('-',''));
+    const n=Progress.day().split('-').reduce((n,v)=>n*100+Number(v),0);
     const pool=bank.filter(q=>!review(q)&&!q.ambiguity&&q.kind==='choice');
     start(mix(pool,random(n)).slice(0,5),'daily');
   });
@@ -117,8 +118,8 @@ function home(){
     const pool=ar?bank.filter(q=>q.kind==='order'&&!q.review):sub==='math'?bank.filter(q=>/^\d+\+\d+$/.test(q.equation)):legacy?WORDS.map(w=>({focus:w[1],explanation:w[3]})):bank.filter(q=>q.focus&&!q.focus.includes(' '));
     start(mix(pool,random(seed())).slice(0,5).map(q=>{
       const word=sub==='math'?q.equation+'='+q.answer:q.focus;
-      const parts=ar?q.options:sub==='math'?word.match(/\d+|[+=]/g):[...word];
-      return {...q,kind:'order',options:parts,answer:ar?q.answer:parts.join(' '),text:ar?q.text:word,source:'game',asset:null,focus:null};
+      const parts=ar?q.options:sub==='math'?word.match(/\d+|[+=]/g):[...word.replaceAll(' ','')];
+      return {...q,kind:'order',options:parts,answer:ar?q.answer:parts.join(' '),text:ar?q.text:'Rebuild: '+word,source:'game',asset:null,focus:null};
     }),'game');
   });
   work();
@@ -142,15 +143,20 @@ const oldPic=x=>picture(SUBJECT.imgDir+x.toLowerCase()+'.webp',x,'scenePic');
 const option=(q,x)=>q.pics?oldPic(x):escape(x);
 function prompt(q,print=false) {
   const focus=q.focus&&['Common or proper','Phonics A'].includes(q.lesson);
-  const text=escape(q.text);
+  const text=escape(q.corrected||q.text);
   const hint={'Phonics A':'Choose the meaning of the underlined word.','Phonics B':'Supply the missing letter.',Verbs:'Circle the verb.', 'Common or proper':'Is the underlined noun common or proper?'}[q.lesson];
   return (q.passage?'<p class="passage">'+escape(q.passage)+'</p>':'')+
     (q.asset?picture(q.asset,q.alt||'Original worksheet: '+q.text):'')+
     (q.scene||[]).map(oldPic).join('')+(q.spot?oldPic(q.spot.img):'')+
     (hint&&q.source==='pdf'?'<strong>'+hint+'</strong>':'')+
     '<h2>'+(focus?text.replace(escape(q.focus),'<u>'+escape(q.focus)+'</u>'):text)+'</h2>'+
-    (q.ambiguity?'<p class="note">'+(q.subject==='math'?escape(q.note):tr('More than one interpretation · review','للمراجعة مع المعلّم'))+'</p>':'')+
+    (q.ambiguity?'<p class="note">'+(q.subject==='math'?escape(q.notice||q.note):tr('Review with an adult','للمراجعة مع المعلّم'))+'</p>':'')+
     (print&&q.kind!=='order'?q.options.map(o=>option(q,o)).join('　'):'');
+}
+function printOrder(q) {
+  if(q.kind!=='order')return '';
+  if(q.pics)return mix(q.options,random(77+q.number)).map(oldPic).join('');
+  return q.source==='generated'?q.options.map(escape).join(' – '):'';
 }
 function solution(q) {
   return (review(q)?tr('Example for review','مثال للمراجعة')+' · ':'')+
@@ -171,7 +177,6 @@ function record(q,result,mode){
   if(result!==null){
     const source=q.source==='pdf';
     const field=source?'mistakes':'generatedMisses';
-    if(!Array.isArray(state[field]))state[field]=[];
     state[field]=state[field].filter(id=>id!==q.id);
     if(!result) {
       state[field].push(q.id);state.wrong[q.id]=(state.wrong[q.id]||0)+1;
@@ -189,7 +194,7 @@ function start(list,mode) {
   const results=[];
   function show(){
     const q=list[i];
-    if(mode==='source'){state.resume=q.id;save();}
+    if(mode==='source'){state.pending=list.slice(i).map(item=>item.id);save();}
     const order=q.kind==='order';
     const options=order?mix(q.options,random(seed())):q.options;
     if(order&&options.join(' ')===q.answer) options.push(options.shift());
@@ -214,7 +219,7 @@ function start(list,mode) {
     if(!exam)work();
     else dispose=workspace($('#workspace'),ar);
     if(q.kind==='open')$('#workspace details').open=true;
-    click('say',()=>speak([q.passage,q.text,cards?q.focus:''].filter(Boolean).join(' ')));
+    click('say',()=>speak([q.passage,q.corrected||q.text,cards?q.focus:''].filter(Boolean).join(' ')));
     const picks=[...document.querySelectorAll('.pick')];
     const entries=[...document.querySelectorAll('.entry')];
     const value=()=>entries.length?entries.map(b=>b.value).join(','):picked.map(j=>options[j]).join(' ');
@@ -249,7 +254,7 @@ function start(list,mode) {
     const score=results.filter(Boolean).length, total=results.filter(v=>v!==null).length;
     if(exam)list.forEach((q,j)=>record(q,results[j],mode));
     if(mode==='daily')Progress.daily(state);
-    if(mode==='source')delete state.resume;
+    if(mode==='source')delete state.pending;
     if(exam||mode==='daily'){
       state.history.unshift({title:mode,score,total,exam,t:Date.now()});
       state.history=state.history.slice(0,30);
@@ -311,7 +316,7 @@ function worksheets(){
   function preview(){
     $('#paperBody').innerHTML='<h2>'+names[sub]+' · '+($('#generated').checked?tr('Generated','مولّد'):tr('Original','الورقة'))+'</h2>'+
       list.map((q,j)=>`<article class="task"><b>${j+1} · ${escape(q.lesson)}</b>
-        ${prompt(q,true)}${q.kind==='order'?(q.pics?q.options.map(oldPic).join(''):q.source==='generated'?q.options.map(escape).join(' – '):''):''}
+        ${prompt(q,true)}${printOrder(q)}
         <div class="lines"></div></article>`).join('')+
       ($('#answers').checked?'<section class="key"><h2>'+tr('Answer key','الإجابات')+'</h2>'+list.map((q,i)=>'<p>'+(i+1)+' · '+solution(q)+'</p>').join('')+'</section>':'');
   }
