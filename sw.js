@@ -1,6 +1,8 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
-const VERSION = 'grad1-v10';
+const PREFIX = 'grad1:' + self.registration.scope + ':';
+const VERSION = PREFIX + 'v11';
 const ASSETS = [
+  'study.html', 'study.css', 'study.mjs', 'practice.mjs', 'workspace.mjs', 'progress.js',
   './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
   'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',
   'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
@@ -20,30 +22,42 @@ const ASSETS = [
   'img/sci/help/desert.svg', 'img/sci/help/forest.svg', 'img/sci/help/meadow.svg', 'img/sci/help/ocean.svg', 'img/sci/help/tapir-1.svg', 'img/sci/help/tapir-2.svg', 'img/sci/help/tapir-3.svg', 'img/sci/help/wetland.svg'
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && /^(cit-g1-|grad1-)/.test(k)).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-/* Stale-while-revalidate: answer from the cache at once, refresh it in the background. */
+// Install one consistent release. A failed download leaves the current worker active.
+async function install() {
+  const cache = await caches.open(VERSION);
+  const paths = new Set(ASSETS);
+  for (const subject of ['math','english','arabic']) {
+    const path = subject + '.json';
+    const response = await fetch(path, {cache:'reload'});
+    if (!response.ok) throw Error(path);
+    const {questions} = await response.clone().json();
+    for (const q of questions) if (q.asset) paths.add(q.asset);
+    await cache.put(path,response);
+  }
+  const files = [...paths];
+  for (let i = 0; i < files.length; i += 20) {
+    await cache.addAll(files.slice(i,i+20).map(path => new Request(path,{cache:'reload'})));
+  }
+  await self.skipWaiting();
+}
+self.addEventListener('install', e => e.waitUntil(install()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const name of await caches.keys()) {
+    if (name.startsWith(PREFIX) && name !== VERSION) await caches.delete(name);
+    if (name === 'grad1-v10' && await (await caches.open(name)).match('science.html')) {
+      await caches.delete(name);
+    }
+  }
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    caches.open(VERSION).then(async cache => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      const fresh = fetch(req).then(res => {
-        if (res && res.ok) cache.put(req, res.clone());
-        return res;
-      }).catch(() => cached || (req.mode === 'navigate' ? cache.match('index.html') : Response.error()));
-      return cached || fresh;
-    })
-  );
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(req,{ignoreSearch:true});
+    if (hit) return hit;
+    try { return await fetch(req); }
+    catch { return req.mode === 'navigate' ? cache.match('index.html') : Response.error(); }
+  })());
 });

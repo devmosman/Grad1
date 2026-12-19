@@ -160,6 +160,7 @@ VIEWS.home = () => {
     <p class="muted">${S.mastered.length} / ${QUESTIONS.length} questions mastered · ⭐ ${S.stars} stars</p>
     ${S.mistakes.length ? `<button class="warn wide" data-act="mistakes">🔁 Practice my ${S.mistakes.length} mistake${S.mistakes.length > 1 ? 's' : ''} <small class="ar">راجع أخطائي</small></button>` : ''}
   </section>
+  ${QUESTIONS.some(q=>q.id===S.resume)?'<button class="wide warn" data-act="resume">Resume practice · متابعة التدريب</button>':''}
   <a class="pill" href="study.html?subject=${SUBJECT.id}">Daily challenge · Worksheets · Progress</a>
   <h3>Lessons <span class="ar">الدروس</span></h3>
   <div class="grid">${LESSONS.map((l, j) => {
@@ -184,6 +185,7 @@ VIEWS.home = () => {
 };
 ACTIONS.toggle = b => { S[b.dataset.k] = !S[b.dataset.k]; save(); sfx.tap(); render(); };
 ACTIONS.lesson = b => go('learn', { view: 'learn', lesson: +b.dataset.l, i: 0 });
+ACTIONS.resume = () => startQuiz({title:'Resume practice',list:QUESTIONS.slice(QUESTIONS.findIndex(q=>q.id===S.resume))});
 ACTIONS.section = b => startQuiz({ title: `${b.dataset.s} – ${SECTIONS[b.dataset.s].en}`, list: shuffle(QUESTIONS.filter(q => q.sec === b.dataset.s)) });
 ACTIONS.mistakes = () => startQuiz({ title: 'My mistakes', list: shuffle(QUESTIONS.filter(q => S.mistakes.includes(q.id))) });
 
@@ -266,6 +268,7 @@ function optionsFor(q, exam) {
 }
 VIEWS.quiz = () => {
   const c = ctx, q = c.list[c.i];
+  if (!c.exam) { S.resume=q.id; save(); }
   if (!c.opts) c.opts = optionsFor(q, c.exam);
   if (!c.sel) c.sel = c.exam && Array.isArray(c.answers[c.i]) ? [...c.answers[c.i]] : [];
   const multi = isMulti(q), tf = q.opts === TF, last = c.i + 1 === c.list.length;
@@ -374,6 +377,7 @@ ACTIONS.nextq = () => {
     c.list.forEach((q, j) => { const ok = isRight(q, c.answers[j]); if (ok) c.score++; markResult(q, ok); });
     addStars(c.score);
   }
+  if (!c.exam) delete S.resume;
   if (c.bestKey) S.best[c.bestKey] = Math.max(S.best[c.bestKey] || 0, c.score);
   if (c.exam || c.list.length >= 5) S.history = [{ t: Date.now(), title: c.title, score: c.score, total: c.list.length, exam: c.exam }, ...S.history].slice(0, 12);
   save();
