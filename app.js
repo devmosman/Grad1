@@ -166,6 +166,7 @@ function go(v, c) {
   if (location.hash !== '#' + v) { location.hash = v; } else render();
 }
 function render() {
+  if (SUBJECT.id === 'english') English.stopReading();
   const v = (location.hash || '#home').slice(1);
   view = VIEWS[v] ? v : 'home';
   if (NEEDS_CTX.includes(view) && (!ctx || ctx.view !== view)) { view = 'home'; history.replaceState(null, '', '#home'); }
@@ -186,7 +187,7 @@ document.addEventListener('click', e => {
   if (b.dataset.go) return go(b.dataset.go);
   const fn = ACTIONS[b.dataset.act]; if (fn) fn(b, e);
 });
-const examRunning = () => view === 'quiz' && ctx && ctx.exam;
+const examRunning = () => (view === 'quiz' || view === 'school') && ctx && ctx.exam;
 ACTIONS.hub = () => { if (!examRunning() || confirm('Stop the exam?\nهل تريد إيقاف الاختبار؟')) location.href = './'; };
 
 /* ---------- HOME ---------- */
@@ -335,8 +336,8 @@ VIEWS.quiz = () => {
     <div class="muted">${c.exam ? '📝 Exam' : c.title} · ${SECTIONS[q.sec].icon} ${secShort(q.sec)} · ${c.i + 1} / ${c.list.length}${c.exam ? '' : ` · ⭐ ${c.score}`}</div>
     <div class="bar"><i style="width:${c.i / c.list.length * 100}%"></i></div>
     ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}
-    ${q.passage ? `<div class="passage">${esc(q.passage)}</div>` : ''}
-    ${q.asset ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
+    ${q.passage ? English.passage(q) : ''}
+    ${q.asset && !q.passage ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
     <h2 class="q ${q.letter ? 'bigword' : ''}">${qHTML(q)}</h2>
     ${q.note ? `<p class="note">ℹ️ ${esc(q.note)}</p>` : ''}
     ${S.showAr && q.ar ? `<p class="ar">${q.ar}</p>` : ''}
@@ -364,7 +365,7 @@ VIEWS.quiz = () => {
     else if (a !== undefined) $$('.opt').forEach((b, j) => b.classList.toggle('sel', c.opts[j] === a));
     if (a !== undefined) $('#next').hidden = false;
   }
-  if (S.autoRead && c.spokenI !== c.i) { c.spokenI = c.i; speak(q.say || q.s); }
+  if (S.autoRead && !q.passage && c.spokenI !== c.i) { c.spokenI = c.i; speak(q.say || q.s); }
 };
 function paintSel() {                             // multi / order: show what is picked without redrawing the question
   const c = ctx, q = c.list[c.i];
@@ -428,8 +429,10 @@ function grade(ans) {                             // practice: show right / wron
   });
   if ($('#check')) $('#check').hidden = true;
   $('#feedback').innerHTML = `<b>${ok ? T('🌟 Great job!', '🌟 أحسنت!') : T('💪 Good try!', '💪 محاولة جيدة!')}</b> ${ok || q.type === 'spot' ? '' : `${T('Answer', 'الإجابة')}: <b>${esc(answerText(q))}</b>. `}${esc(q.e)}`;
+  if (q.passage) $('#feedback').insertAdjacentHTML('beforeend', English.evidence(q));
   if (!ok && (q.alt || []).includes(ans)) $('#feedback').innerHTML += `<br><span class="muted">🤔 “${esc(ans)}” can be an action too, but the sheet answer is “${esc(q.a)}”.</span>`;
   $('#next').hidden = false; $('#next').focus({ preventScroll: true });
+  if (q.passage) English.stopReading();
   if (S.autoRead) speak(spoken(q));
 }
 ACTIONS.prevq = () => { const c = ctx; c.optsHist[c.i] = c.opts; c.i--; c.opts = c.optsHist[c.i]; c.sel = null; render(); };
@@ -438,6 +441,9 @@ ACTIONS.nextq = () => {
   c.optsHist[c.i] = c.opts;
   c.i++; c.opts = c.optsHist[c.i] || null; c.sel = null; c.done = false;
   if (c.i < c.list.length) return render();
+  finishQuiz(c);
+};
+function finishQuiz(c) {
   if (c.exam) {
     c.score = 0;
     c.list.forEach((q, j) => { const ok = isRight(q, c.answers[j]); if (ok) c.score++; markResult(q, ok); });
@@ -469,6 +475,7 @@ VIEWS.result = () => {
     <p class="muted">${T(`${pct}% correct`, `${pct}% إجابات صحيحة`)}</p>
     ${c.daily ? `<p class="pill">🔥 ${S.streak} day${S.streak > 1 ? 's' : ''} in a row${c.dailyFirst ? ' · +3 ⭐' : ''}</p>` : ''}
     <p>${bySec}</p>
+    ${c.school ? '<p>Writing · 6 tasks for adult review</p><button data-go="writing">Review writing</button>' : ''}
     <div class="row">
       <button data-go="home">🏠 ${T('Home', 'الرئيسية')}</button>
       ${wrong.length ? `<button class="primary" data-act="retry">🔁 ${T('Practice mistakes', 'راجع الأخطاء')}</button>` : ''}
@@ -482,6 +489,7 @@ VIEWS.result = () => {
       ${answerPics(q)}
       <p>✅ ${esc(answerText(q))}${a && !q.pics && q.type !== 'spot' ? ` &nbsp; <span class="x">✗ ${esc([].concat(a).map(strip).join(' '))}</span>` : ''}</p>
       <p class="muted">${esc(q.e)}</p>
+      ${q.passage ? English.evidence(q) : ''}
       ${q.ar ? `<p class="ar">${q.ar.replace('___', arOf(q.a) || '___')}</p>` : ''}
     </section>`).join('')}`;
   if (!c.celebrated) { c.celebrated = true; if (pct >= 80) { sfx.win(); confetti(); } }
@@ -815,6 +823,8 @@ ACTIONS.plesson = b => { ctx.lesson = +b.dataset.l; ctx.fresh = null; render(); 
 ACTIONS.pkey = () => { ctx.key = !ctx.key; render(); };
 ACTIONS.pfresh = () => { if (ctx.fresh) { ctx.fresh = null; return render(); } const c = ctx; loadPractice().then(() => { c.fresh = generatedList(12, c.lesson); if (ctx === c) render(); }).catch(() => {}); };
 ACTIONS.pprint = () => Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => window.print());
+
+if (SUBJECT.id === 'english') English.install();
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

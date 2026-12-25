@@ -66,3 +66,19 @@ body.rtl #app .badge{left:auto;right:6px}
   .paper .lines{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .key{break-before:page}
 }
+
+/* English school paper and answer review */
+.spell{display:block;width:100%;padding:12px;font:inherit;border:2px solid var(--line);border-radius:14px;color:var(--ink);background:white;margin:8px 0}
+#schoolLetter{font-size:36px;text-align:center;max-width:110px;margin:auto}
+#keyList summary{line-height:1.6}
+.keyAnswer{color:#12663d;font-size:22px;font-weight:700}
+button.primary:disabled{background:#e0eafe;color:#526784;border-color:var(--line)}
+.reader .sentence{display:inline;font:inherit;min-height:0;padding:0;text-align:start;background:none;border:0;border-radius:4px}
+.reader .sentence:hover,.reader .activeLine,.reader [aria-pressed=true]{background:#ffe199;color:#172d53}
+.reader .row button{flex:1 1 85px;padding:5px;font-size:15px}
+.reader .expand{display:block;max-width:100%;margin:auto;padding:4px 10px;color:var(--blue)}
+.expand img{display:block;max-width:100%;max-height:120px;margin:auto}
+.expand.enlarged img{width:100%;max-height:none}
+.expand.enlarged{width:100%}
+.clue{margin:12px 0;background:#ecf8ed;border-inline-start:5px solid #168057;padding:12px;border-radius:8px}
+@media print{.task .passage{max-height:none;overflow:visible}}

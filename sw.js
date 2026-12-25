@@ -2,7 +2,7 @@
 const PREFIX = 'grad1:' + self.registration.scope + ':';
 const VERSION = PREFIX + 'v13';
 const ASSETS = [
-  'math.html', 'english.html', 'arabic.html', 'study.html', 'loader.js', 'tools.css', 'practice.mjs', 'workspace.mjs', 'progress.js',
+  'math.html', 'english.html', 'english.js', 'arabic.html', 'study.html', 'loader.js', 'tools.css', 'practice.mjs', 'workspace.mjs', 'progress.js',
   './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
   'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',
   'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
