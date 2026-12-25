@@ -1,0 +1,1073 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "arabic-1",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 1,
+      "text": "غَيْمٌ ___",
+      "answer": "مَطَرٌ",
+      "options": [
+        "مَطَرٌ",
+        "ماءٌ",
+        "شَجَرٌ"
+      ],
+      "explanation": "ينزل المطر من الغيم.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-2",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 2,
+      "text": "عُشْبٌ ___",
+      "answer": "شَجَرٌ",
+      "options": [
+        "مَطَرٌ",
+        "ماءٌ",
+        "شَجَرٌ"
+      ],
+      "explanation": "العشب والشجر نباتان.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-3",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 3,
+      "text": "أَرْضُ ___",
+      "answer": "بلادي",
+      "options": [
+        "جيراني",
+        "بلادي",
+        "وادي"
+      ],
+      "explanation": "النشيد عن أرض الوطن.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-4",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 4,
+      "text": "زَهْرٌ ___",
+      "answer": "عِطْرٌ",
+      "options": [
+        "مَطَرٌ",
+        "عِطْرٌ",
+        "شَجَرٌ"
+      ],
+      "explanation": "للزهر رائحة عطرة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-5",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 5,
+      "text": "يَا وَطَنِي ___",
+      "answer": "الْمِعْطَاءُ",
+      "options": [
+        "الْكَبِيرُ",
+        "الْعَزِيزُ",
+        "الْمِعْطَاءُ"
+      ],
+      "explanation": "المعطاء كثير العطاء.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "إكمال مقترح. راجع نص النشيد مع المعلّم.",
+      "kind": "choice",
+      "review": true
+    },
+    {
+      "id": "arabic-6",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 6,
+      "text": "يَا خَيْرًا وَ ___",
+      "answer": "صَفَاءً",
+      "options": [
+        "عَطَاءً",
+        "صَفَاءً",
+        "شَقَاءً"
+      ],
+      "explanation": "الصفاء هو النقاء.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "إكمال مقترح. راجع نص النشيد مع المعلّم.",
+      "kind": "choice",
+      "review": true
+    },
+    {
+      "id": "arabic-7",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 7,
+      "text": "وَجْهُكَ ___",
+      "answer": "وَجْهِي",
+      "options": [
+        "صَوْتِي",
+        "وَجْهِي",
+        "رَأْسِي"
+      ],
+      "explanation": "قابل كلمة وجهك بكلمة وجهي.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-8",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 8,
+      "text": "صَوْتُكَ ___",
+      "answer": "صَوْتِي",
+      "options": [
+        "صَوْتِي",
+        "وَجْهِي",
+        "رَأْسِي"
+      ],
+      "explanation": "قابل كلمة صوتك بكلمة صوتي.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-9",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 9,
+      "text": "وغدًا نمضي ___",
+      "answer": "للعلياء",
+      "options": [
+        "للسماء",
+        "للبقاء",
+        "للعلياء"
+      ],
+      "explanation": "العلياء هي الرفعة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-10",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "أكمل النشيد",
+      "number": 10,
+      "text": "نحمل صوت الحق ___",
+      "answer": "ضياء",
+      "options": [
+        "ضياء",
+        "ظلام",
+        "ثقيل"
+      ],
+      "explanation": "الضياء هو النور.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-11",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 1,
+      "text": "كَلِمَةٌ تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ",
+      "answer": "سَلَّة",
+      "options": [
+        "سَلَّة",
+        "وَجْه",
+        "بَيْت"
+      ],
+      "explanation": "التاء المربوطة لها نقطتان: ة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-12",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 2,
+      "text": "كَلِمَةٌ تَحْوِي مَدَّ أَلِفٍ",
+      "answer": "حُسَام",
+      "options": [
+        "الْحَكَم",
+        "حُسَام",
+        "نُورَة"
+      ],
+      "explanation": "نمدّ صوت السين في سَا.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-13",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 3,
+      "text": "كَلِمَةٌ مَبْدُوءَةٌ بِـ (ال) قَمَرِيَّةٍ",
+      "answer": "الْكُرَة",
+      "options": [
+        "الشَّمْس",
+        "الْكُرَة",
+        "السُّور"
+      ],
+      "explanation": "ننطق اللام قبل الكاف.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-14",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 4,
+      "text": "كَلِمَةٌ مَبْدُوءَةٌ بِـ (ال) شَمْسِيَّةٍ",
+      "answer": "السَّلَّة",
+      "options": [
+        "السَّلَّة",
+        "الْمَدْرَسَة",
+        "الْفُصُول"
+      ],
+      "explanation": "لا ننطق اللام ونشدّد السين.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-15",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 5,
+      "text": "كَلِمَةٌ تَحْوِي مَدَّ وَاوٍ",
+      "answer": "رُسُوم",
+      "options": [
+        "رُسُوم",
+        "فَوَّاز",
+        "بَيْن"
+      ],
+      "explanation": "الواو بعد السين المضمومة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-16",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 6,
+      "text": "كَلِمَةٌ تَحْوِي مَدَّ يَاءٍ",
+      "answer": "فِيل",
+      "options": [
+        "نُورَة",
+        "يَاسِر",
+        "فِيل"
+      ],
+      "explanation": "الياء بعد الفاء المكسورة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-17",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 7,
+      "text": "عَلَى سُورِ مَدْرَسَةِ فَوَّازٍ",
+      "answer": "رُسُومٌ جَمِيلَةٌ",
+      "options": [
+        "رُسُومٌ جَمِيلَةٌ",
+        "كُتُبٌ جَدِيدَةٌ",
+        "أَقْلَامٌ"
+      ],
+      "explanation": "تزيّن الرسوم سور المدرسة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-18",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 8,
+      "text": "كَلِمَةٌ تَنْتَهِي بِتَاءٍ مَفْتُوحَةٍ",
+      "answer": "بِنْت",
+      "options": [
+        "حَدِيقَة",
+        "بِنْت",
+        "شَجَرَة"
+      ],
+      "explanation": "التاء المفتوحة تكتب ت.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-19",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 1,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 9,
+      "text": "كَلِمَةٌ تَحْوِي مَقْطَعًا سَاكِنًا",
+      "answer": "مَسْجِد",
+      "options": [
+        "مَسْجِد",
+        "قَلَم",
+        "كَتَبَ"
+      ],
+      "explanation": "في مَسْ سكون على السين.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-20",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 10,
+      "text": "كَلِمَةٌ تَحْوِي تَنْوِينَ فَتْحٍ",
+      "answer": "تُفَّاحًا",
+      "options": [
+        "كِتَابٌ",
+        "قَلَمٌ",
+        "تُفَّاحًا"
+      ],
+      "explanation": "نرى فتحتين فوق الحرف.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-21",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 11,
+      "text": "اسْمُ الإِشَارَةِ الْمُنَاسِبُ لِكَلِمَةِ (مَدْرَسَة)",
+      "answer": "هَذِهِ",
+      "options": [
+        "هَذَا",
+        "هَذِهِ",
+        "أَنَا"
+      ],
+      "explanation": "المدرسة مؤنّثة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-22",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 12,
+      "text": "اسْمُ الإِشَارَةِ الْمُنَاسِبُ لِكَلِمَةِ (قِطَار)",
+      "answer": "هَذَا",
+      "options": [
+        "هَذَا",
+        "هَذِهِ",
+        "أَنَا"
+      ],
+      "explanation": "القطار مذكّر.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-23",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 13,
+      "text": "كَلِمَةٌ تَنْتَهِي بِهَاءٍ مَرْبُوطَةٍ",
+      "answer": "وَجْهٌ",
+      "options": [
+        "حَدِيقَةٌ",
+        "بِنْتٌ",
+        "وَجْهٌ"
+      ],
+      "explanation": "الهاء بلا نقطتين.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-24",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "اختر الإجابة الصحيحة",
+      "number": 14,
+      "text": "أي جملة مما يلي أسلوب نهي",
+      "answer": "لا تلعب بالنار",
+      "options": [
+        "لا تلعب بالنار",
+        "أذاكر دروسي",
+        "نذهب إلى المدرسة"
+      ],
+      "explanation": "لا الناهية تطلب ترك الفعل.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice"
+    },
+    {
+      "id": "arabic-25",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 1,
+      "text": "هَذَا سَيَّارَةٌ جَمِيلَةٌ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "هذه للمؤنث.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-26",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 2,
+      "text": "تُلَوِّنُ نُورَةُ سَلَّةَ فَاكِهَةٍ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "تلوّن نورة السلة.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "راجع نص الدرس الأصلي مع المعلّم.",
+      "kind": "choice",
+      "review": true
+    },
+    {
+      "id": "arabic-27",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 3,
+      "text": "أَنَا وَصَدِيقِي نُحِبُّ الْقِرَاءَةَ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نحن نحبّ القراءة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-28",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 4,
+      "text": "لَا نَسْمَعُ الْقِصَصَ الْمُفِيدَةَ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نستمع إلى القصص المفيدة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-29",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 5,
+      "text": "أَنْتَ بِنْتٌ مُهَذَّبَةٌ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "للبنت نقول أنتِ.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-30",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 6,
+      "text": "الْمَقْطَعُ السَّاكِنُ فِي كَلِمَةِ (عُشْبٍ) هُوَ (شْب).",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "المقطع هو عُشْ.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-31",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 7,
+      "text": "التَّحْلِيلُ الصَّوْتِيُّ لِكَلِمَةِ (غَيْمٌ) هُوَ (غَيْـ – مٌ).",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نضمّ الياء الساكنة إلى الغين.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-32",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 8,
+      "text": "فَرِحَ الْفَرِيقُ بِالْفَوْزِ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "الفوز يسعد الفريق.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-33",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 9,
+      "text": "كَلِمَةُ (مَدْرَسَة) تَنْتَهِي بِهَاءٍ مَرْبُوطَةٍ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "آخرها تاء مربوطة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-34",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 10,
+      "text": "قَالَ فَوَّازٌ: الْقِرَاءَةُ تُنِيرُ الْعُقُولَ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "القراءة تعلّمنا.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "راجع نص الدرس الأصلي مع المعلّم.",
+      "kind": "choice",
+      "review": true
+    },
+    {
+      "id": "arabic-35",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 11,
+      "text": "فُصُولُ مَدْرَسَةِ فَوَّازٍ ضَيِّقَةٌ وَصَغِيرَةٌ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "الفصول واسعة.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "راجع نص الدرس الأصلي مع المعلّم.",
+      "kind": "choice",
+      "review": true
+    },
+    {
+      "id": "arabic-36",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 12,
+      "text": "أَنَا أُحِبُّ مَدْرَسَتِي.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نتعلّم في المدرسة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-37",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 13,
+      "text": "الْحَرْفُ الْمَمْدُودُ فِي كَلِمَةِ (حِصَانٌ) هُوَ حَرْفُ (الصَّادِ).",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نمدّ الصاد بالألف.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-38",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 14,
+      "text": "نَحْنُ نُحِبُّ وَطَنَنَا السَّعُودِيَّةَ وَنَفْتَخِرُ بِهِ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نفتخر بوطننا.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-39",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 15,
+      "text": "كَلِمَةُ (حُوتٌ) تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ.",
+      "answer": "خطأ",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "تنتهي بتاء مفتوحة.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-40",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 16,
+      "text": "يَزْرَعُ أَهْلُ بِلَادِي الْأَرْضَ بِالْحُبِّ وَالْخَيْرِ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "نزرع بالحب والخير.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-41",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 2,
+      "lesson": "صواب أم خطأ",
+      "number": 17,
+      "text": "كَلِمَةُ (قَلَمٌ) تَحْتَوِي عَلَى تَنْوِينِ ضَمٍّ.",
+      "answer": "صواب",
+      "options": [
+        "صواب",
+        "خطأ"
+      ],
+      "explanation": "علامة تنوين الضم هي ٌ.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "choice",
+      "review": false
+    },
+    {
+      "id": "arabic-42",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "حلّل إلى مقاطع صوتية",
+      "number": 1,
+      "text": "أَفْنَانُ",
+      "answer": "أَفْ نَا نُ",
+      "options": [
+        "أَفْ",
+        "نَا",
+        "نُ"
+      ],
+      "explanation": "نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "تحليل صوتي بحسب الحركات المكتوبة. راجع طريقة المدرسة.",
+      "kind": "order",
+      "review": false
+    },
+    {
+      "id": "arabic-43",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "حلّل إلى مقاطع صوتية",
+      "number": 2,
+      "text": "فُصُولُ",
+      "answer": "فُ صُو لُ",
+      "options": [
+        "فُ",
+        "صُو",
+        "لُ"
+      ],
+      "explanation": "نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "تحليل صوتي بحسب الحركات المكتوبة. راجع طريقة المدرسة.",
+      "kind": "order",
+      "review": false
+    },
+    {
+      "id": "arabic-44",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "حلّل إلى مقاطع صوتية",
+      "number": 3,
+      "text": "لَيْمُونُ",
+      "answer": "لَيْ مُو نُ",
+      "options": [
+        "لَيْ",
+        "مُو",
+        "نُ"
+      ],
+      "explanation": "نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "تحليل صوتي بحسب الحركات المكتوبة. راجع طريقة المدرسة.",
+      "kind": "order",
+      "review": false
+    },
+    {
+      "id": "arabic-45",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "حلّل إلى مقاطع صوتية",
+      "number": 4,
+      "text": "مَدْرَسَةُ",
+      "answer": "مَدْ رَ سَ ةُ",
+      "options": [
+        "مَدْ",
+        "رَ",
+        "سَ",
+        "ةُ"
+      ],
+      "explanation": "نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "في الورقة ثلاث خانات. هذا تحليل مقترح بأربعة مقاطع، راجعه مع المعلّم.",
+      "kind": "order",
+      "review": true
+    },
+    {
+      "id": "arabic-46",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "حلّل إلى مقاطع صوتية",
+      "number": 5,
+      "text": "عُصْفُورُ",
+      "answer": "عُصْ فُو رُ",
+      "options": [
+        "عُصْ",
+        "فُو",
+        "رُ"
+      ],
+      "explanation": "نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.",
+      "asset": "",
+      "ambiguity": true,
+      "note": "تحليل صوتي بحسب الحركات المكتوبة. راجع طريقة المدرسة.",
+      "kind": "order",
+      "review": false
+    },
+    {
+      "id": "arabic-47",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 1,
+      "text": "مَدْرَسَتِي – أَنَا – أُحِبُّ",
+      "answer": "أَنَا أُحِبُّ مَدْرَسَتِي",
+      "options": [
+        "مَدْرَسَتِي",
+        "أَنَا",
+        "أُحِبُّ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": []
+    },
+    {
+      "id": "arabic-48",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 2,
+      "text": "نُورَةَ – فَصْلُ – مُرَتَّبٌ",
+      "answer": "فَصْلُ نُورَةَ مُرَتَّبٌ",
+      "options": [
+        "نُورَةَ",
+        "فَصْلُ",
+        "مُرَتَّبٌ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": []
+    },
+    {
+      "id": "arabic-49",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 3,
+      "text": "نُورَةُ – أَلْوَانَهَا – تُرَتِّبُ",
+      "answer": "تُرَتِّبُ نُورَةُ أَلْوَانَهَا",
+      "options": [
+        "نُورَةُ",
+        "أَلْوَانَهَا",
+        "تُرَتِّبُ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": [
+        "نُورَةُ تُرَتِّبُ أَلْوَانَهَا"
+      ]
+    },
+    {
+      "id": "arabic-50",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 4,
+      "text": "الْمَرْمَى – حُسَامٌ – حَارِسُ",
+      "answer": "حُسَامٌ حَارِسُ الْمَرْمَى",
+      "options": [
+        "الْمَرْمَى",
+        "حُسَامٌ",
+        "حَارِسُ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": []
+    },
+    {
+      "id": "arabic-51",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 5,
+      "text": "السُّعُودِيَّةَ – بِلَادِي – أُحِبُّ – أَرْضَ",
+      "answer": "أُحِبُّ أَرْضَ بِلَادِي السُّعُودِيَّةَ",
+      "options": [
+        "السُّعُودِيَّةَ",
+        "بِلَادِي",
+        "أُحِبُّ",
+        "أَرْضَ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": []
+    },
+    {
+      "id": "arabic-52",
+      "subject": "arabic",
+      "source": "pdf",
+      "page": 3,
+      "lesson": "رتّب الكلمات",
+      "number": 6,
+      "text": "اللَّذِيذَ – الْعَسَلَ – النَّحْلَةُ – تَصْنَعُ",
+      "answer": "تَصْنَعُ النَّحْلَةُ الْعَسَلَ اللَّذِيذَ",
+      "options": [
+        "اللَّذِيذَ",
+        "الْعَسَلَ",
+        "النَّحْلَةُ",
+        "تَصْنَعُ"
+      ],
+      "explanation": "اقرأ الجملة وحدّد من يقوم بالفعل أو من تتحدث عنه.",
+      "asset": "",
+      "ambiguity": false,
+      "note": "",
+      "kind": "order",
+      "accepted": [
+        "النَّحْلَةُ تَصْنَعُ الْعَسَلَ اللَّذِيذَ"
+      ]
+    }
+  ]
+}

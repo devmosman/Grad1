@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 1 Revision</title>
+<script>
+// study.html was replaced by one page per subject; old links and bookmarks land on the right one
+var p = new URLSearchParams(location.search), s = p.get('subject'), v = p.get('view');
+var ok = ['math', 'english', 'arabic', 'science', 'citizenship'];
+location.replace(ok.indexOf(s) < 0 ? './' : s + '.html' + (v === 'parent' ? '#parent' : v === 'print' ? '#print' : ''));
+</script>
+</head>
+<body><a href="./">Grade 1 Revision</a></body>
+</html>
