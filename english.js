@@ -38,9 +38,9 @@ const English = (() => {
     if (!resume && S.school && !confirm('Restart this school exam? ستُستبدل الإجابات المحفوظة.')) return;
     const answers = QUESTIONS.map((q,j)=>{
       const a = saved?.answers?.[j];
-      return valid(q,a) ? a : null;
+      return valid(q,a) || (q.type==='multi' && Array.isArray(a) && a.length===1 && q.opts.includes(a[0])) ? a : null;
     });
-    const first = answers.indexOf(null);
+    const first = answers.findIndex((a,j)=>!valid(QUESTIONS[j],a));
     let i = Number.isInteger(saved?.i) ? Math.max(0,Math.min(saved.i,count()-1)) : 0;
     if (first !== -1) i = Math.min(first,i);
     go('school',{view:'school',title:'School exam',exam:true,school:true,bestKey:'school',
@@ -84,6 +84,7 @@ const English = (() => {
     const i=ctx.i, q=QUESTIONS[i], value=q.opts[+b.dataset.j];
     if(q.type==='multi') {
       const active=ctx.answers[i]||[];
+      if(active.length===2 && !active.includes(value))return;
       ctx.answers[i]=active.includes(value)?active.filter(x=>x!==value):[...active,value];
     } else ctx.answers[i]=value;
     const selected=[].concat(ctx.answers[i]);
@@ -152,7 +153,7 @@ const English = (() => {
   }
   function play(b,single=false) {
     const reader=b.closest('.reader'), lines=$$('.sentence',reader), status=$('[role=status]',reader);
-    const rate=$('[data-act=slowText]',reader).getAttribute('aria-pressed')==='true'?.55:.85;
+    const rate=$('[data-act=slowText]',reader).getAttribute('aria-pressed')==='true' ? 0.55 : 0.85;
     stopReading();
     const run=playback;
     const unavailable=()=>{status.textContent='No audio on this device · الصوت غير متاح على الجهاز';};
@@ -193,7 +194,7 @@ const English = (() => {
   }
   const spellingWords = () => QUESTIONS.filter(q=>q.letter);
   function mistakes() {
-    return spellingWords().filter(q=>S.spelling?.[q.id]?.missed || S.mistakes.includes(q.id));
+    return spellingWords().filter(q=>S.spelling?.[q.id]?.missed ?? S.mistakes.includes(q.id));
   }
   function phonicsMenu() {
     const pending=mistakes().length;

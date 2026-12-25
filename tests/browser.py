@@ -238,7 +238,7 @@ async def main():
         try: browser = await p.chromium.launch()
         except Exception: browser = await p.chromium.launch(executable_path=which('chromium') or which('google-chrome'), args=['--no-sandbox'])
         ctx = await browser.new_context(viewport={'width': 390, 'height': 800}, device_scale_factor=2, accept_downloads=True)
-        for sub in ONLY or ['math', 'english', 'arabic', 'science', 'citizenship']:
+        for sub in [] if '--hub-only' in sys.argv else ONLY or ['math', 'english', 'arabic', 'science', 'citizenship']:
             await subject(ctx, base, sub)
         if not ONLY:
             pg = await ctx.new_page(); pg.on('pageerror', lambda e: errors.append(f'hub: PAGEERR {e}'))

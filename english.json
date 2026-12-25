@@ -916,11 +916,11 @@
       "explanation": "Spell it: w · i · t · h",
       "asset": "sheets/english-7-12.webp",
       "ambiguity": true,
-      "note": "Other words fit. The paired word list suggests with.",
+      "note": "The school key says with. Wish also fits the blank but is a different word.",
       "kind": "letter",
       "focus": "with",
       "alt": "Child and dog",
-      "accepted": [
+      "excludeDistractors": [
         "s"
       ]
     },

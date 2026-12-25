@@ -141,7 +141,7 @@
       if (['Common or proper', 'Phonics A'].includes(r.lesson)) q.u = r.focus;                   // underline this word
     }
     if (r.kind === 'letter') {                                                                  // missing letter → four letter buttons
-      const vowels = 'aeiou', pool = [...(vowels.includes(q.a) ? vowels : 'bcdfghklmnprst')].filter(c => c !== q.a && !q.accepted.includes(c));
+      const vowels = 'aeiou', pool = [...(vowels.includes(q.a) ? vowels : 'bcdfghklmnprst')].filter(c => c !== q.a && !(r.excludeDistractors || q.accepted).includes(c));
       q.opts = [q.a, ...pickSeeded(pool, 3, r.number * 7 + 3)];
       q.s = r.text; q.letter = true; q.say = r.focus;
     }

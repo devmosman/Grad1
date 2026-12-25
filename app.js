@@ -279,6 +279,29 @@ ACTIONS.reset = () => { if (confirm('Delete all stars and progress?\nهل تري
 VIEWS.learn = () => {
   if (!ctx || ctx.view !== 'learn') ctx = { view: 'learn', lesson: -1, i: 0 };
   const list = WORDS.filter(w => ctx.lesson < 0 || w[0] === ctx.lesson);
+  // A lesson with no dedicated word cards still has examples from the school sheet.
+  if (!list.length) {
+    const examples = QUESTIONS.filter(q => q.lesson === ctx.lesson);
+    if (!examples.length) return go('home', null);
+    ctx.i = (ctx.i + examples.length) % examples.length;
+    const q = examples[ctx.i];
+    ctx.say = (q.passage || q.s) + '. ' + answerText(q);
+    app.innerHTML = `<section class="panel card">
+      <p>${esc(LESSONS[q.lesson].en)} · ${ctx.i+1}/${examples.length}</p>
+      ${q.passage ? English.passage(q) : q.asset ? `<img class="photo" src="${esc(q.asset)}" alt="${esc(q.altText)}">` : ''}
+      <h2>${qHTML(q)}</h2>
+      <p class="keyAnswer">${esc(answerText(q))}</p>
+      <p>${esc(q.e)}</p>
+      <button data-act="say">🔊 ${T('Listen','استمع')}</button>
+      <div class="row">
+        <button data-act="cardnav" data-d="-1">${T('Back','السابق')}</button>
+        <button data-act="cardnav" data-d="1">${T('Next','التالي')}</button>
+      </div>
+      <button class="wide primary" data-act="lessonquiz">${T('Practice this lesson','تدرّب على هذا الدرس')}</button>
+      <button class="wide" data-go="home">${T('All lessons','كل الدروس')}</button>
+    </section>`;
+    return;
+  }
   ctx.i = (ctx.i + list.length) % list.length;
   const w = list[ctx.i], L = LESSONS[w[0]], p = WORD_PICS[w[1]];
   app.innerHTML = `
@@ -496,7 +519,7 @@ VIEWS.result = () => {
 };
 ACTIONS.retry = () => {
   const c = ctx;
-  startQuiz({ title: 'My mistakes', list: shuffle(c.list.filter((q, j) => !isRight(q, c.answers[j]))) });
+  startQuiz({ title: 'My mistakes', list: shuffle(c.list.filter((q, j) => !isRight(q, c.answers[j]))), transient: c.transient });
 };
 
 /* ---------- EXAM ---------- */
