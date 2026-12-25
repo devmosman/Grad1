@@ -13,6 +13,15 @@ Installable, offline web app for **Mathematics, English, Arabic (لغتي), Scie
 | Science | 55 | `data-science.js` – Quiz 2 sheet, parts I–XI |
 | Citizenship | 46 | `data-citizenship.js` – Quiz 2 sheet, parts A–D |
 
+## V13 · English
+
+[Arabic change report and verification](V13-IMPLEMENTATION-AR.md)
+
+- Open **Exam → School exam** for the original school sequence. Resume on the same device. Submit after 104 scored and six adult-reviewed tasks. Drawings and typed sentences are temporary.
+- Choose **Answer key** to study by lesson, **Reading Lab** for narrated passages, and **Phonics Lab** for picking, dragging, or typing. Device voices determine playback.
+- Use **Writing corner** for dotted tracing and parent review. See **Parents page** for skill accuracy and writing criteria.
+- The two additional games are **Listen & find** and **Sentence builder**.
+
 ## One app, one engine
 Every subject opens in the same child-friendly shell: **Home · Learn · Games · Exam**.
 
@@ -27,6 +36,7 @@ Every subject opens in the same child-friendly shell: **Home · Learn · Games �
 
 ## Files
 - `app.js` – the engine for all five subjects · `style.css`, `tools.css`
+- `english.js` – school exam, answer review, literacy labs, games and skills
 - `loader.js` – turns `math.json` / `english.json` / `arabic.json` into the engine's data (lessons, cards, games)
 - `data-science.js`, `data-citizenship.js` – the two Quiz 2 subjects in the engine's own format
 - `practice.mjs` – seeded generator of new questions · `workspace.mjs` – math lab and drawing pad · `progress.js` – saved progress
@@ -43,10 +53,19 @@ Needs Node 22+, Python 3 and Playwright (`python -m pip install playwright`, `py
 
 ```sh
 node tests/content.mjs        # sources: ids, pictures, arithmetic, 100 seeds per lesson for new questions
+python -B tests/reports.py    # saved progress, malformed storage and parent reports
+python -B tests/v13.py        # independent English key, labs, offline direct entry under /Grad1/
 python -B tests/browser.py    # every question right and wrong, every game, parents page, worksheets, offline
 ```
 
 `tests/browser.py math` runs one subject; `--shots DIR` saves screenshots.
+Use `python -B tests/browser.py --hub-only` to check the hub, redirects and offline routes separately.
+To repeat the source comparison, install PyMuPDF and Pillow and supply local copies of the three PDFs.
+
+```sh
+python -B tests/english_source.py "G 1 Final English .pdf" "1g eng exam question .pdf" "1g eng exam.pdf"
+```
+
 Bump `VERSION` in `sw.js` on every release so installed copies update. Keep paths relative and ids stable (saved progress uses them).
 
 ## Not covered by the tests

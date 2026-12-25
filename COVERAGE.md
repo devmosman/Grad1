@@ -23,7 +23,9 @@ Each group through 4.1 has eight questions in order from 1 to 88 (2.1–2.7, 3.1
 
 Vocabulary A/B 8 each, Phonics A/B 15 each, Colors in Nature, Animals on the Farm and Sounds Around Us 5 each, regular plurals 12, common/proper nouns 10, irregular plurals 10, verbs 11, three picture prompts and three copy sentences. The 37 images cover 16 vocabulary items, 15 missing-letter items, three passages and three scenes.
 
-The first vocabulary prompt expects hare among the choices, although rabbits and hares are different animals. B4 omits the article before burger. Phonics B12 and B15 admit alternate letters. Several verb sets allow other action readings, especially read/book/run. The manifest records accepted alternatives and flags. The six writing tasks use examples and adult review with no exact scoring.
+The 16 pages of `1g eng exam question .pdf` matched the earlier paper in text and rendered pixels. All 37 school pictures matched decoded pixels on their source pages. The marked copy `1g eng exam.pdf` supplies the independent test fixture in `tests/english-key.json`. Extra answer spans are grouped in school order. The last verb item has two marks, **read** and **run**, counted as one question. The six responses marked “Answers will vary” are for adult review.
+
+Phonics B12 now uses **sing**, while Phonics A6 keeps **sang**. Phonics B15 uses **with**. The first vocabulary prompt expects hare among the choices, although rabbits and hares are different animals. B4 omits the article before burger. The source records preserve those notes. The school exam uses original choice order and asks for a typed letter on the 15 missing-letter items.
 
 ## العربية
 
@@ -38,15 +40,12 @@ Generated tasks use separate IDs with version, lesson index and seed in each sub
 ## How the app uses these records
 
 - 300 of the 312 new records are graded questions. The other 12 never count for mastery and sit in the **Writing corner**: six English writing tasks, and six Arabic items whose answer the school has to confirm (poem lines 5–6, true/false 2, 10, 11, and the four-part split of مَدْرَسَةُ).
-- Fact-family houses (math 89–92) became "tap the four true facts"; missing letters (English Phonics B) became four letter buttons; Arabic syllables and word order are tapped in order.
-- English verbs: only the sheet's answer is marked right. If the child picks another word that can also be an action, the app says so kindly.
-- Math notes 60, 78, 101 and 114 are shown under the question; all notes are listed on the parents page.
-- The three reading illustrations are kept in `sheets/` but not shown, so the question stays next to the text.
+- Fact-family houses 89–92 use four true facts. Arabic syllables and word order use selectable tiles.
+- The school exam keeps answer order and saves graded answers locally. Writing stays temporary. The three reading illustrations can be enlarged and print once per passage.
+- Parents can review skill accuracy and record three writing criteria per task. These checks never add points to an exam.
 
-## Checked at this revision
+## Verification
 
-`node tests/content.mjs` and `python -B tests/browser.py` pass: every sheet question of the five subjects is answered correctly (whole-sheet exam) and wrongly, with the expected answers taken from the JSON sources (math re-computed) and, for Science and Citizenship, from a key typed from the sheets. The run also plays every game, the daily challenge twice, the writing corner, worksheets with answer key, export, and reopens all pages offline.
-
-The Mathematics, English and Arabic PDFs were not available for this review; their records were checked for arithmetic and internal consistency and read through, not compared with the printed pages.
+See the [V13 Arabic implementation report](V13-IMPLEMENTATION-AR.md) and [test commands](README.md). Math arithmetic is checked independently. The English tests compare the engine with the separate marked key. Science and Citizenship use transcribed answer keys. Arabic tests check internal consistency and cannot resolve the six teacher-review items.
 
 [Subjects](docs/subjects.png) · [Math lab](docs/house.png) · [Reading](docs/reading.png) · [Arabic syllables](docs/syllables.png)
