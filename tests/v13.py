@@ -62,6 +62,9 @@ def exam(page):
           }
         }
         document.querySelector('[data-act=schoolNext]').click()
+        const rest=document.querySelector('[data-act=schoolContinue]');
+        if(rest!==null !== [16,46,61,104].includes(n+1))throw Error('rest screen '+n);
+        rest?.click()
       }
     }""",KEY)
     assert page.evaluate('ctx.i===104 && !S.history.length')
@@ -173,6 +176,65 @@ def labs(page):
     print('Reading audio stub, evidence, spelling levels, drag, keyboard, rubric and games passed')
 
 
+def fixes(page):
+    """Faults found in review: silent word cards, visible answers, a letter that could not be replaced, unspoken minus."""
+    page.add_init_script("""window.heard=[];
+      Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+        speak:u=>heard.push(u.text),cancel:()=>heard.push(null),getVoices:()=>[]}})""")
+    for game,target in [('memory','.mcard'),('match','.mword')]:
+        page.goto(BASE+'english.html#games')
+        page.reload()
+        page.click(f'[data-act={game}]')
+        page.wait_for_selector(target)
+        j=page.evaluate('ctx.cards ? ctx.cards.findIndex(k=>k.text) : 0')
+        page.locator(target).nth(j).click()
+        assert page.evaluate('heard.at(-1)'),game+' word is cut off'
+    page.goto(BASE+'english.html#games')
+    page.reload()
+    page.click('[data-act=sentenceGame]')
+    page.wait_for_selector('.quiz')
+    assert page.evaluate("!document.querySelector('.quiz').textContent.includes(ctx.list[0].say)")
+    page.goto(BASE+'english.html#games')
+    page.reload()
+    page.click('[data-act=listenGame]')
+    page.wait_for_selector('.quiz')
+    assert page.locator('.quiz img').count()==0
+    page.locator('.opt').first.click()
+    assert page.locator('#feedback img').count()==1
+    page.goto(BASE+'english.html')
+    page.reload()
+    page.wait_for_selector('.labs')
+    assert page.locator('[data-go=key]').count()==0
+    page.click('nav [data-go=exam]')
+    page.wait_for_selector('[data-act=schoolStart]')
+    assert page.locator('[data-go=key]').count()==0
+    page.evaluate("S.school={version:1,i:31,answers:QUESTIONS.map((q,j)=>j<31?q.a:null)};save();render()")
+    page.click('[data-act=schoolResume]')
+    page.focus('#schoolLetter')
+    page.keyboard.type('a')
+    page.keyboard.type('i')
+    assert page.input_value('#schoolLetter')=='i' and page.evaluate("ctx.answers[31]==='i'")
+    page.keyboard.press('Backspace')
+    assert page.evaluate('ctx.answers[31]===null') and page.locator('[data-act=schoolNext]').is_disabled()
+    page.evaluate("delete S.school;save()")
+    page.set_viewport_size({'width':390,'height':800})
+    for n in range(3):
+        page.goto(BASE+'english.html#reading')
+        page.locator('[data-act=readSet]').nth(n).click()
+        for k in range(5):
+            page.wait_for_selector('.reader')
+            page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
+            low=page.evaluate("[...document.querySelectorAll('.opt')].at(-1).getBoundingClientRect().bottom-document.querySelector('nav').getBoundingClientRect().top")
+            assert low<=0,('answers hidden below the menu',n,k,low)
+            page.locator('.opt').first.click()
+            page.click('#next')
+    page.goto(BASE+'math.html')
+    page.wait_for_selector('.tile')
+    page.evaluate("speak('3 − 1 = ___');speak('13-9=4')")
+    assert page.evaluate("heard.filter(t=>t?.includes('minus')).length")==2
+    print('Review fixes: word audio, hidden answers, letter replacement, one-screen reading, spoken minus')
+
+
 def print_check(page):
     page.goto(BASE+'english.html#print')
     page.click('[data-act=pkey]')
@@ -203,7 +265,7 @@ def direct(browser,sub):
     if sub=='english':
         assert page.evaluate('''async()=>{
             const names=await caches.keys(), prefix='grad1:'+location.origin;
-            return names.includes(prefix+'/Grad1/:v13.2') && names.includes(prefix+'/other/:v12')
+            return names.includes(prefix+'/Grad1/:v13.3') && names.includes(prefix+'/other/:v12')
                 && !names.includes(prefix+'/Grad1/:v12');
         }''')
     page.context.set_offline(True)
@@ -253,6 +315,9 @@ if __name__=='__main__':
         BASE=f'http://127.0.0.1:{server.server_port}/Grad1/'
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=which('chromium'))
+            page=browser.new_page(viewport={'width':390,'height':800},service_workers='block')
+            fixes(page)
+            page.close()
             for sub in ['english','math','arabic','science','citizenship']:
                 direct(browser,sub)
             browser.close()

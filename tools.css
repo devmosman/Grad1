@@ -93,3 +93,22 @@ button.primary:disabled{background:#e0eafe;color:#526784;border-color:var(--line
 .copybook svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .copybook text{visibility:hidden}
 .trace .copybook text{visibility:visible}
+
+/* English home: three small lab buttons in one row */
+.labs button{flex:1 1 90px;padding:8px 4px}
+.labs small{font-size:13px}
+/* phones: passage, question and answers share one screen */
+@media screen and (max-width:600px){
+  .quiz:has(.reader)>.hint{display:none}
+  .quiz .reader:not(:has(.enlarged)){display:grid;grid-template-columns:96px 1fr;gap:6px 10px;align-items:center;margin-top:8px}
+  .quiz .reader:not(:has(.enlarged)) .expand{min-height:0;padding:3px}
+  .quiz .reader:not(:has(.enlarged)) .expand img{max-height:52px}
+  .quiz .reader .expand small{font-size:11px}
+  .quiz .reader:not(:has(.enlarged)) .row{grid-column:2;grid-row:1;margin:0;gap:6px}
+  .quiz .reader .row button{flex:1 1 60px;font-size:13px;min-height:48px}
+  .quiz .reader .passage{grid-column:1/-1;max-height:25vh;margin:0;padding:10px 12px;font-size:17px;line-height:1.55}
+  .quiz .reader [role=status]{grid-column:1/-1;font-size:12px}
+  .quiz:has(.reader) .q{font-size:21px;line-height:1.3;margin:8px 0}
+  .quiz:has(.reader) .opts{margin-top:8px}
+  .quiz:has(.reader) .opt{padding:8px;font-size:19px}
+}

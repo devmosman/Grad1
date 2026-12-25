@@ -10,14 +10,25 @@ const English = (() => {
   const answer = q => q.example ? 'Answers will vary · Example answer — ' + esc(q.example) : esc(answerText(q));
   const count = () => QUESTIONS.length + REVIEWS.length;
 
+  // The paper is taken in parts, with a rest screen between them. Marks still come once, at the end.
+  const parts=()=>{
+    const list=Object.keys(SECTIONS).map(sec=>{
+      const at=QUESTIONS.flatMap((q,i)=>q.sec===sec?[i]:[]);
+      return {name:sec,ar:SECTIONS[sec].ar,icon:SECTIONS[sec].icon,from:at[0],size:at.length};
+    });
+    return [...list,{name:'Writing',ar:'الكتابة',icon:'✍️',from:QUESTIONS.length,size:REVIEWS.length}];
+  };
+  const partOf=i=>parts().findLastIndex(p=>p.from<=i);
+
   function examMenu() {
+    const at=S.school?partOf(S.school.i):-1;
     return `<section class="panel">
       <h2>School exam</h2>
-      <p>104 scored questions + 6 writing tasks. Follow the school paper in order. Check answers after finishing.</p>
+      <p>The school paper in 5 parts. Rest after any part and come back later. Answers are checked at the end.</p>
+      <p>${parts().map((p,j)=>`<span class="pill">${j<at?'✓':p.icon} ${p.name} · ${p.size}</span>`).join('')}</p>
       <p class="ar">تُحفظ الإجابات والموضع على الجهاز. اعرض الكتابة على ولي الأمر قبل الانتقال، فهي لا تُحفظ.</p>
       ${S.school ? button('schoolResume','Resume · متابعة الامتحان','wide primary') : ''}
       ${button('schoolStart',S.school?'Start over · ابدأ من جديد':'Start school exam · امتحان المدرسة','wide')}
-      <button class="wide" data-go="key">Study the answer key · مراجعة الحلول</button>
     </section>`;
   }
 
@@ -47,14 +58,26 @@ const English = (() => {
       list:QUESTIONS, i,answers,score:0});
   }
 
+  function rest() {
+    const all=parts(), j=partOf(ctx.i);
+    app.innerHTML=`<section class="panel center"><div class="emoji">🎉</div>
+      <h2>Part ${j} of ${all.length} done!</h2>
+      <p class="ar">أحسنت! انتهى جزء ${all[j-1].ar}. التالي: ${all[j].ar} (${all[j].size}).</p>
+      ${button('schoolContinue','Next part · '+all[j].icon+' '+all[j].name+' →','wide primary')}
+      ${button('schoolPause','Rest now · أكمل لاحقًا','wide')}
+    </section>`;
+    checkpoint();
+  }
   function showSchool() {
+    if(ctx.rest)return rest();
+    const all=parts(), part=partOf(ctx.i), here=all[part], n=ctx.i-here.from+1;
     const {i,answers} = ctx, q=QUESTIONS[i], a=answers[i], r=REVIEWS[i-QUESTIONS.length];
     const source=SOURCE[i];
     const prompt = q ? `
       <p class="hint">${esc(q.hint)}</p>
       ${q.passage ? passage(q) : picture(q)}
       <h2 class="q ${q.letter?'bigword':''}">${qHTML(q)}</h2>
-      ${q.letter ? `<input id="schoolLetter" class="spell" maxlength="1" autocomplete="off" autocapitalize="none" aria-label="Missing letter" value="${esc(a)}">`
+      ${q.letter ? `<input id="schoolLetter" class="spell" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" aria-label="Missing letter" value="${esc(a)}">`
         : `<div class="opts">${q.opts.map((o,j)=>{
           const on = Array.isArray(a) ? a.includes(o) : o === a;
           return button('schoolPick',esc(o),'opt'+(on?' sel':''),`data-j="${j}" aria-pressed="${on}"`);
@@ -63,8 +86,8 @@ const English = (() => {
         <p>Write on paper or here. Show a grown-up before moving on. Your drawing and typing are temporary.</p>
         <div id="pad" data-open="1"></div>`;
     app.innerHTML=`<section class="panel quiz">
-      <div class="muted">School exam · ${i+1} / ${count()}</div>
-      <div class="bar"><i style="width:${100*(i+1)/count()}%"></i></div>
+      <div class="muted">School exam · Part ${part+1} of ${all.length} · ${here.icon} ${here.name} · ${n} / ${here.size}</div>
+      <div class="bar"><i style="width:${100*n/here.size}%"></i></div>
       <b>${taskNumber(source)}</b>${prompt}
       <p id="checkpoint" class="muted" role="status">Progress saved on this device</p>
       <div class="row">${i?button('schoolBack','← Back'):''}
@@ -74,7 +97,10 @@ const English = (() => {
     const next=$('[data-act=schoolNext]');
     next.disabled=!!q && !valid(q,a);
     if(q?.letter) $('#schoolLetter').oninput=e=>{
-      const value=e.target.value.toLowerCase();
+      // Typing again replaces the letter, so a child never has to delete first.
+      const letter=t=>(t||'').toLowerCase().replace(/[^a-z]/g,'').slice(-1);
+      const value=letter(e.data)||(e.data?answers[i]||'':letter(e.target.value));
+      e.target.value=value;
       answers[i]=valid(q,value)?value:null;
       next.disabled=!answers[i];checkpoint();
     };
@@ -98,7 +124,12 @@ const English = (() => {
   function schoolNext() {
     const q=QUESTIONS[ctx.i];
     if(q && !valid(q,ctx.answers[ctx.i])) return;
-    if(ctx.i<count()-1){ctx.i++;render();return;}
+    if(ctx.i<count()-1){
+      const before=partOf(ctx.i);
+      ctx.i++;
+      ctx.rest=partOf(ctx.i)!==before;
+      render();return;
+    }
     // Commit only on final submission, once for the entire paper.
     if(!S.school)return;
     delete S.school;
@@ -294,7 +325,7 @@ const English = (() => {
     const words=spellingWords();
     const list=pick(words,8).map(q=>({
       id:'listen-'+q.id,sec:'Phonics',nomark:true,s:'Which word did you hear?',
-      say:q.say,a:q.say,asset:q.asset,altText:q.altText,
+      say:q.say,a:q.say,reveal:q.asset,altText:q.altText,      // the picture would give the word away
       opts:[q.say,...pick(words.filter(w=>w!==q),2).map(w=>w.say)],e:q.e
     }));
     startQuiz({title:'Listen & find',list,transient:true,bestKey:'listen'});
@@ -302,8 +333,9 @@ const English = (() => {
   function sentenceGame() {
     const list=shuffle(REVIEWS).map(q=>{
       const parts=marked(q.example.split(' '));
-      return {id:'sentence-'+q.id,sec:'Grammar',nomark:true,type:'order',s:'Build this sentence.',
-        hint:q.example,asset:q.asset,altText:q.altText,say:q.example,a:parts,opts:parts,e:q.example};
+      return {id:'sentence-'+q.id,sec:'Grammar',nomark:true,type:'order',s:'Listen, then build the sentence.',
+        hint:'speechSynthesis' in window ? 'Start with the capital letter. End with the full stop.' : q.example,
+        asset:q.asset,altText:q.altText,say:q.example,a:parts,opts:parts,e:q.example};
     });
     startQuiz({title:'Sentence builder',list,transient:true,bestKey:'sentences'});
   }
@@ -389,6 +421,7 @@ const English = (() => {
     return `<section class="panel" dir="rtl"><h2>مهارات الإنجليزية</h2>
       <p class="muted">الدقة من إجابات الورقة المسجّلة. تقييم الكتابة يدوي ومستقل.</p>
       ${rows}
+      ${link('key','🔑 Answer key','مفتاح إجابات الورقة لولي الأمر')}
       <h3>كلمات للمراجعة</h3><p>${words.join(' · ')||'لا توجد كلمات معلّقة'}</p>
       ${link('phonics','Phonics Lab','تدريب الحروف')}
       <h3>الكتابة · قيّم ولي الأمر ${ratings.length} من 6</h3>
@@ -404,10 +437,11 @@ const English = (() => {
     const menu=VIEWS.home;
     VIEWS.home=()=>{
       menu();
-      $('.hero').insertAdjacentHTML('afterend',`<div class="row">
-        ${link('phonics','Phonics Lab','الحروف والتهجئة')}
-        ${link('reading','Reading Lab','القراءة والاستماع')}
-        ${link('key','Answer key','مراجعة الحلول')}
+      $('[data-go=writing]')?.remove();
+      $('.daily').insertAdjacentHTML('afterend',`<div class="row labs">
+        ${link('phonics','🔡<br>Phonics','الحروف')}
+        ${link('reading','📖<br>Reading','القراءة')}
+        ${link('writing','✍️<br>Writing','الكتابة')}
       </div>`);
     };
     NEEDS_CTX.push('school');
@@ -415,6 +449,7 @@ const English = (() => {
     Object.assign(ACTIONS,{
       schoolStart:()=>begin(false),schoolResume:()=>begin(true),schoolPick,schoolNext,
       schoolBack:()=>{if(ctx.i>0){ctx.i--;render();}},
+      schoolContinue:()=>{ctx.rest=false;render();},
       schoolPause:()=>{checkpoint();go('exam',null);}
     });
     const exam=VIEWS.exam;

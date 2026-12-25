@@ -18,7 +18,7 @@ Installable, offline web app for **Mathematics, English, Arabic (لغتي), Scie
 [Arabic change report and verification](V13-IMPLEMENTATION-AR.md)
 
 - Open **Exam → School exam** for the original school sequence. Resume on the same device. Submit after 104 scored and six adult-reviewed tasks. Drawings and typed sentences are temporary.
-- Choose **Answer key** to study by lesson, **Reading Lab** for narrated passages, and **Phonics Lab** for picking, dragging, or typing. Device voices determine playback.
+- The **Answer key** opens from the Parents page only. Use **Reading Lab** for narrated passages, and **Phonics Lab** for picking, dragging, or typing. Device voices determine playback.
 - Use **Writing corner** for dotted tracing and parent review. See **Parents page** for skill accuracy and writing criteria.
 - The two additional games are **Listen & find** and **Sentence builder**.
 

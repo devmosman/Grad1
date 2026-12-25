@@ -107,7 +107,7 @@ function speak(text) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const clean = RTL ? text.replace(/_+/g, ' فراغ ').replace(/[\u200b→·–]/g, ' ')
-    : text.replace(/_{2,}/g, ' blank ').replace(/_/g, ' ').replace(/→/g, ', then ').replace(/[^\x20-\x7E’]/g, ' ');
+    : text.replace(/−|(?<=\d)\s*[-–]\s*(?=[\d_])/g, ' minus ').replace(/_{2,}/g, ' blank ').replace(/_/g, ' ').replace(/→/g, ', then ').replace(/[^\x20-\x7E’]/g, ' ');
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = SUBJECT.lang || 'en-US'; u.rate = 0.8; if (voice) u.voice = voice;
   speechSynthesis.speak(u);
@@ -166,7 +166,7 @@ function go(v, c) {
   if (location.hash !== '#' + v) { location.hash = v; } else render();
 }
 function render() {
-  if (SUBJECT.id === 'english') English.stopReading();
+  if ($('.reader')) English.stopReading();            // leaving a reading passage; other screens keep their word audio
   const v = (location.hash || '#home').slice(1);
   view = VIEWS[v] ? v : 'home';
   if (NEEDS_CTX.includes(view) && (!ctx || ctx.view !== view)) { view = 'home'; history.replaceState(null, '', '#home'); }
@@ -468,6 +468,7 @@ function grade(ans) {                             // practice: show right / wron
   });
   if ($('#check')) $('#check').hidden = true;
   $('#feedback').innerHTML = `<b>${ok ? T('🌟 Great job!', '🌟 أحسنت!') : T('💪 Good try!', '💪 محاولة جيدة!')}</b> ${ok || q.type === 'spot' ? '' : `${T('Answer', 'الإجابة')}: <b>${esc(answerText(q))}</b>. `}${esc(q.e)}`;
+  if (q.reveal) $('#feedback').insertAdjacentHTML('afterbegin', `<div class="scene sm"><img class="sheet" src="${esc(q.reveal)}" alt="${esc(q.altText)}"></div>`);
   if (q.passage) $('#feedback').insertAdjacentHTML('beforeend', English.evidence(q));
   if (!ok && (q.alt || []).includes(ans)) $('#feedback').innerHTML += `<br><span class="muted">🤔 “${esc(ans)}” can be an action too, but the sheet answer is “${esc(q.a)}”.</span>`;
   $('#next').hidden = false; $('#next').focus({ preventScroll: true });
