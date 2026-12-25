@@ -203,7 +203,7 @@ def direct(browser,sub):
     if sub=='english':
         assert page.evaluate('''async()=>{
             const names=await caches.keys(), prefix='grad1:'+location.origin;
-            return names.includes(prefix+'/Grad1/:v13.1') && names.includes(prefix+'/other/:v12')
+            return names.includes(prefix+'/Grad1/:v13.2') && names.includes(prefix+'/other/:v12')
                 && !names.includes(prefix+'/Grad1/:v12');
         }''')
     page.context.set_offline(True)
@@ -211,6 +211,9 @@ def direct(browser,sub):
     page.wait_for_selector('.tile')
     n=all_lessons(page)
     print(sub,'offline direct link OK, lessons',n)
+    page.goto(BASE+sub+'.html#parent')
+    page.wait_for_selector('.lessonStats',state='attached')
+    assert page.locator('.lessonStats').count()==n
     if sub=='english':
         assert page.evaluate("""async()=>{
           const paths=[...new Set(SOURCE.map(q=>q.asset).filter(Boolean))];
@@ -224,6 +227,15 @@ def direct(browser,sub):
         page.goto(BASE+sub+'.html#print')
         page.wait_for_selector('.paper .task')
         page.evaluate('Promise.all([...document.images].map(i=>i.decode()))')
+        assert page.locator('.task').count()==page.evaluate('QUESTIONS.length+REVIEWS.length')
+        original=page.locator('.task').all_text_contents()
+        page.click('[data-act=pkey]')
+        assert original==page.locator('.task').all_text_contents()
+        if sub=='arabic':
+            assert page.inner_text('.key').count('للمراجعة مع المعلّم')==6
+        if sub=='science':
+            assert page.locator('.task:has-text("Circle the offspring") img').count()==3
+        page.click('[data-act=pkey]')
         assert page.pdf(prefer_css_page_size=True,path=f'/tmp/Grad1-{sub}.pdf').startswith(b'%PDF')
         page.click('[data-act=pfresh]')
         page.wait_for_selector('[data-act=pfresh].on')

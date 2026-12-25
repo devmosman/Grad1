@@ -238,12 +238,27 @@ VIEWS.parent = () => {
   const missed = Object.entries(S.wrong).map(([id, n]) => ({ q: byId[id], n })).filter(x => x.q).sort((a, b) => b.n - a.n).slice(0, 6);
   const tries = Object.values(S.stats).reduce((n, v) => n + v.tries, 0), hits = Object.values(S.stats).reduce((n, v) => n + v.hits, 0);
   const acc = tries ? Math.round(100 * hits / tries) : null;
+  const recent = QUESTIONS.filter(q => S.stats[q.id]?.missed)
+    .sort((a,b) => S.stats[b.id].missed-S.stats[a.id].missed).slice(0,5);
+  const lessons = LESSONS.map((l,j) => {
+    const qs = QUESTIONS.filter(q => q.lesson === j);
+    const attempted = qs.filter(q => S.completed.includes(q.id)).length;
+    const mastered = qs.filter(q => S.mastered.includes(q.id)).length;
+    const tries = qs.reduce((n,q) => n+(S.stats[q.id]?.tries || 0),0);
+    const hits = qs.reduce((n,q) => n+(S.stats[q.id]?.hits || 0),0);
+    return `<p class="lessonStats"><bdi>${esc(l.en)}</bdi><br>
+      المنجز ${attempted}/${qs.length} · الإتقان ${mastered}/${qs.length} · المحاولات ${tries}
+      · الدقة ${tries ? Math.round(hits*100/tries)+'%' : '—'}</p>`;
+  });
   const notes = [...QUESTIONS.filter(q => q.note), ...REVIEWS.filter(r => r.note)];   // things the sheet leaves unclear
   const date = t => { try { return new Date(t).toLocaleDateString('ar', { day: 'numeric', month: 'short' }); } catch { return ''; } };
   app.innerHTML = `
   <section class="panel" dir="rtl">
     <h2>👨‍👩‍👦 صفحة ولي الأمر</h2>
     <p>أتقن <b>${S.mastered.length}</b> من <b>${QUESTIONS.length}</b> سؤالًا · ⭐ ${S.stars} نجمة · ${S.mistakes.length} سؤال يحتاج مراجعة</p>
+    <p>أنجز ${QUESTIONS.filter(q=>S.completed.includes(q.id)).length} من ${QUESTIONS.length} سؤالًا للتصحيح الآلي.</p>
+    ${REVIEWS.length ? `<p>أنشطة المراجعة اليدوية المنجزة ${REVIEWS.filter(q=>S.completed.includes(q.id)).length}/${REVIEWS.length}</p>` : ''}
+    <details><summary>التقدّم حسب الدرس</summary>${lessons.join('')}</details>
     <h3>الإتقان حسب أجزاء الورقة</h3>
     ${Object.entries(SECTIONS).map(([k, s]) => {
       const qs = QUESTIONS.filter(q => q.sec === k), done = qs.filter(q => S.mastered.includes(q.id)).length;
@@ -252,8 +267,9 @@ VIEWS.parent = () => {
   </section>
   <section class="panel" dir="rtl">
     <h3>النشاط</h3>
+    ${recent.length ? `<details><summary>أحدث الأخطاء</summary>${recent.map(q=>`<p>${date(S.stats[q.id].missed)} · <bdi>${esc(q.s)}</bdi> · ✅ <bdi>${esc(answerText(q))}</bdi></p>`).join('')}</details>` : ''}
     <p>${acc === null ? 'لا توجد محاولات مسجّلة بعد.' : `الدقة <b>${acc}%</b> في ${tries} محاولة`} · 🔥 تحدّي اليوم: ${S.streak || 0} يوم متتالٍ (الأفضل ${S.longest || 0})</p>
-    <p>${Object.entries(S.days).slice(-7).reverse().map(([d, n]) => `<span class="pill">${d.split('-').slice(1).reverse().join('/')} · ${n}</span>`).join('') || ''}</p>
+    <p>${Object.entries(S.days).slice(-7).reverse().map(([d, n]) => `<span class="pill">${esc(d.split('-').slice(1).reverse().join('/'))} · ${n}</span>`).join('') || ''}</p>
     ${notes.length ? `<details><summary>⚠️ ${notes.length} ملاحظة تحتاج مراجعة مع المعلّم</summary>${notes.map(n => `<p><b>${esc(n.s)}</b><br><span class="muted">${esc(n.note)}</span></p>`).join('')}</details>` : ''}
   </section>
   <section class="panel">
@@ -762,7 +778,7 @@ const GEN_LESSONS = [...new Set(GEN_BANK.map(r => r.lesson))];
 function fromGenerated(g) {
   const home = QUESTIONS.find(q => LESSONS[q.lesson].en === g.lesson);
   if (!home || g.kind === 'open' || !g.options.length) return null;
-  const q = { id: g.id, sec: home.sec, lesson: home.lesson, s: g.text.replace(/_{2,}/g, '___'), a: g.answer, opts: g.options, e: g.explanation || '', ar: '', asset: g.asset || '', passage: g.passage || '', nomark: true };
+  const q = { id: g.id, sec: home.sec, lesson: home.lesson, s: g.text.replace(/_{2,}/g, '___'), a: g.answer, opts: g.options, e: g.explanation || '', ar: '', asset: g.asset || '', altText:g.alt || '', passage: g.passage || '', nomark: true };
   if (g.kind === 'order') { q.type = 'order'; q.opts = marked(g.options); q.a = marked(g.answer.split(' ')); }
   else if (q.opts.length === 2 && TF.every(t => q.opts.includes(t))) { q.opts = TF; q.fixed = true; }
   return q;
@@ -814,9 +830,23 @@ ACTIONS.wdone = () => {
 /* ---------- WORKSHEETS (print on A4 from the parents page) ---------- */
 VIEWS.print = () => {
   if (!ctx || ctx.view !== 'print') ctx = { view: 'print', lesson: -1, key: false, fresh: null };
-  const c = ctx, list = c.fresh || [...QUESTIONS.filter(q => q.type !== 'spot' && (c.lesson < 0 || q.lesson === c.lesson)), ...(c.lesson < 0 ? REVIEWS.filter(r => r.open) : [])];
+  const c = ctx;
+  const selected = QUESTIONS.filter(q => c.lesson < 0 || q.lesson === c.lesson);
+  const review = REVIEWS.filter(r=>c.lesson<0 || r.lesson===LESSONS[c.lesson].en);
+  const list = c.fresh || [...selected,...review];
+  // Keep the same order on the student paper and its key.
+  c.orders ??= new Map();
+  function printedOptions(q) {
+    if(q.type!=='order')return q.opts;
+    if(!c.orders.has(q))c.orders.set(q,optionsFor(q,false));
+    return c.orders.get(q);
+  }
+  function printAnswer(q) {
+    if(!q.example)return esc(answerText(q));
+    return q.open ? 'Answers will vary · Example answer — '+esc(q.example) : 'للمراجعة مع المعلّم';
+  }
   const choices = q => q.pics ? `<div class="thumbs">${q.opts.map(o => `<span>${pic(o, '', true)}</span>`).join('')}</div>`
-    : q.opts && q.opts.length ? `<p class="choices">${(q.type === 'order' ? shuffle(q.opts) : q.opts).map(o => esc(strip(o))).join(' &nbsp;·&nbsp; ')}</p>` : '';
+    : q.opts && q.opts.length ? `<p class="choices">${printedOptions(q).map(o => esc(strip(o))).join(' &nbsp;·&nbsp; ')}</p>` : '';
   app.innerHTML = `
   <section class="panel noprint">
     <h2>🖨️ Worksheets <span class="ar">أوراق عمل</span></h2>
@@ -837,14 +867,16 @@ VIEWS.print = () => {
       ${q.passage && (n === 0 || list[n - 1].passage !== q.passage) ? `<div class="passage">${esc(q.passage)}</div>` : ''}
       ${q.asset && (!q.passage || !n || list[n - 1].passage !== q.passage) ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x, '', true)).join('')}</div>` : ''}
-      <p class="ptext">${q.example ? esc(q.s) : qHTML(q)}</p>
+      ${q.spot ? `<div class="scene">${pic(q.spot.img,'',true)}</div>` : ''}
+      <p class="ptext">${q.spot ? 'Circle the offspring (the young).' : q.example ? esc(q.s) : qHTML(q)}</p>
+      ${q.example && !q.open ? '<small>للمراجعة مع المعلّم</small>' : ''}
       ${q.example ? '<div class="lines"></div>' : choices(q)}</article>`).join('')}
-    ${c.key ? `<section class="key"><h2>🔑 Answer key</h2>${list.map((q, n) => `<p>${n + 1}. <b>${q.example ? 'Answers will vary · Example answer — ' + esc(q.example) : esc(answerText(q))}</b></p>`).join('')}</section>` : ''}
+    ${c.key ? `<section class="key"><h2>🔑 Answer key</h2>${list.map((q, n) => `<p>${n + 1}. <b>${printAnswer(q)}</b></p>`).join('')}</section>` : ''}
   </section>`;
 };
-ACTIONS.plesson = b => { ctx.lesson = +b.dataset.l; ctx.fresh = null; render(); };
+ACTIONS.plesson = b => { ctx.orders = null; ctx.lesson = +b.dataset.l; ctx.fresh = null; render(); };
 ACTIONS.pkey = () => { ctx.key = !ctx.key; render(); };
-ACTIONS.pfresh = () => { if (ctx.fresh) { ctx.fresh = null; return render(); } const c = ctx; loadPractice().then(() => { c.fresh = generatedList(12, c.lesson); if (ctx === c) render(); }).catch(() => {}); };
+ACTIONS.pfresh = () => { ctx.orders = null; if (ctx.fresh) { ctx.fresh = null; return render(); } const c = ctx; loadPractice().then(() => { c.fresh = generatedList(12, c.lesson); if (ctx === c) render(); }).catch(() => {}); };
 ACTIONS.pprint = () => Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => window.print());
 
 if (SUBJECT.id === 'english') English.install();
