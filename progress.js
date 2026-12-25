@@ -12,6 +12,10 @@ const Progress = (() => {
     s.stats=Object.fromEntries(Object.entries(s.stats||{}).filter(([,v])=>valid(v?.tries)&&valid(v?.hits)&&valid(v?.last)));
     s.history=Array.isArray(s.history)?s.history.filter(h=>valid(h?.score)&&valid(h.total)&&valid(h.t)&&typeof h.title==='string'):[];
     s.generatedMisses=Array.isArray(s.generatedMisses)?s.generatedMisses.filter(id):[];
+    for(const k of ['spelling','rubric']) {
+      if(!s[k] || typeof s[k]!=='object' || Array.isArray(s[k])) s[k]={};
+    }
+    s.spelling=Object.fromEntries(Object.entries(s.spelling).filter(([k,v])=>id(k)&&valid(v?.tries)&&valid(v?.hits)));
     if(!valid(s.stars)) s.stars=0;
     if(!valid(s.streak)) s.streak=0;
     if(key==='science-g1-q2-v2' && !s.version && !s.stars && !s.total && !s.mastered.length) {

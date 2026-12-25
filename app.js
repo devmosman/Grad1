@@ -769,7 +769,7 @@ VIEWS.writing = () => {
     <h2 class="q">${esc(r.s)}</h2>
     <button class="small" data-act="saywriting">🔊 ${T('Read', 'استمع')}</button>
     <p class="hint">${r.open ? T('Write on paper or on the pad below, then show a grown-up.', 'اكتب في الورقة أو في المساحة بالأسفل ثم اعرضها على شخص كبير.') : T('Answer out loud, then check with a grown-up.', 'أجب بصوتك ثم راجع الإجابة مع شخص كبير.')}</p>
-    ${SUBJECT.pad ? `<div id="pad" ${r.open ? 'data-open="1"' : ''}></div>` : ''}
+    ${r.open && SUBJECT.id==='english' ? English.writingTools(r) : SUBJECT.pad ? `<div id="pad" ${r.open ? 'data-open="1"' : ''}></div>` : ''}
     <details class="example"><summary>👀 ${T('Show an example answer', 'أظهر إجابة مقترحة')}</summary>
       ${r.open ? '<p>Answers will vary · Example answer</p>' : ''}<p class="word">${esc(r.example)}</p><p class="muted">${esc(r.e)}</p>
       ${r.note ? `<p class="note">ℹ️ ${esc(r.note)}</p>` : ''}

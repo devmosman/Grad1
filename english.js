@@ -191,12 +191,220 @@ const English = (() => {
       zoom:b=>{b.setAttribute('aria-expanded',b.classList.toggle('enlarged'));}
     });
   }
+  const spellingWords = () => QUESTIONS.filter(q=>q.letter);
+  function mistakes() {
+    return spellingWords().filter(q=>S.spelling?.[q.id]?.missed || S.mistakes.includes(q.id));
+  }
+  function phonicsMenu() {
+    const pending=mistakes().length;
+    app.innerHTML=`<section class="panel"><h2>Phonics Lab · الحروف</h2>
+      <p>Listen, fill the gap, then spell the word.</p>
+      ${['1 · Pick a letter · اختر','2 · Drag or tap · اسحب أو اضغط','3 · Type the word · اكتب الكلمة'].map((label,j)=>
+        button('spellStart',label,'wide','data-level="'+j+'"')).join('')}
+      ${pending?button('spellStart','Try missed words · راجع أخطاءك ('+pending+')','wide warn','data-level="0" data-missed="1"'):''}
+    </section>`;
+  }
+  function startSpelling(b) {
+    const list=b.dataset.missed?mistakes():spellingWords();
+    if(!list.length)return phonicsMenu();
+    go('spell',{view:'spell',level:+b.dataset.level,list:shuffle(list),i:0,score:0});
+  }
+  function spellRound() {
+    const c=ctx,q=c.list[c.i];
+    if(!q) {
+      app.innerHTML=`<section class="panel center"><h2>Phonics · ${c.score} / ${c.list.length} first try</h2>
+        ${link('phonics','Choose a level','اختر المستوى')}
+        ${mistakes().length?button('spellStart','Try missed words','wide warn','data-level="0" data-missed="1"'):''}</section>`;
+      return;
+    }
+    const typing=c.level===2, drag=c.level===1;
+    const [before,after]=q.s.split('_');
+    app.innerHTML=`<section class="panel center">
+      <div class="muted">Phonics · Level ${c.level+1} · ${c.i+1} / ${c.list.length}</div>
+      ${picture(q)}
+      ${button('spellListen','🔊 Listen · استمع','small')}
+      <p class="hint">${typing?'Type the whole word.':drag?'Drag a letter to the box or tap it.':'Pick the missing letter.'}</p>
+      ${typing ? '<form id="typeWord"><input class="spell" aria-label="Type the word" autocapitalize="none" spellcheck="false" autocomplete="off"><button class="primary">Check ✓</button></form>' :
+        `<div class="word">${esc(before)}<span id="dropLetter">_</span>${esc(after)}</div>
+        <div class="row letters">${shuffle(q.opts).map(o=>button('spellLetter',esc(o),'tile',`data-value="${esc(o)}"`)).join('')}</div>`}
+      <p id="spellResult" role="status"></p>
+      <button class="primary wide" data-act="spellNext" hidden>Next →</button>
+      <button class="ghost wide" data-go="phonics">Levels · المستويات</button></section>`;
+    if(typing) {
+      $('#typeWord').onsubmit=e=>{e.preventDefault();checkWord($('#typeWord input').value);};
+      $('#typeWord input').focus({preventScroll:true});
+    }
+    if(drag)$$('[data-act=spellLetter]').forEach(bindDrag);
+    if(S.autoRead)speak(q.say);
+  }
+  function bindDrag(b) {
+    let start;
+    b.style.touchAction='none';
+    b.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      start=[e.clientX,e.clientY];
+      b.setPointerCapture(e.pointerId);
+    };
+    b.onpointermove=e=>{
+      if(!start||!e.isPrimary)return;
+      b.style.transform=`translate(${e.clientX-start[0]}px,${e.clientY-start[1]}px)`;
+    };
+    const reset=()=>{start=null;b.style.transform='';};
+    b.onpointercancel=reset;
+    b.onpointerup=e=>{
+      if(!start||!e.isPrimary)return;
+      const moved=Math.hypot(e.clientX-start[0],e.clientY-start[1])>8;
+      reset();
+      if(!moved)return;
+      // Ignore the click synthesized by the browser after a drag, even on a missed drop.
+      const skip=event=>event.stopPropagation();
+      b.addEventListener('click',skip,{once:true});
+      setTimeout(()=>b.removeEventListener('click',skip),400);
+      const r=$('#dropLetter').getBoundingClientRect();
+      if(e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom)checkWord(b.dataset.value);
+    };
+  }
+  function checkWord(input) {
+    const c=ctx,q=c.list[c.i], value=input.trim().toLowerCase();
+    if(!value||c.done)return;
+    const ok=value===(c.level===2?q.say:q.a);
+    S.spelling??={};
+    const stat=S.spelling[q.id]??={tries:0,hits:0};
+    stat.tries++;stat.hits+=Number(ok);stat.missed=!ok;
+    if(!ok){
+      c.retry=true;sfx.no();
+      $('#spellResult').textContent='Try again · Listen for the sounds.';
+      if($('#typeWord input'))$('#typeWord input').select();
+    }else{
+      c.done=true;
+      if(!c.retry){c.score++;addStars(1);}
+      sfx.ok();speak(q.say);
+      $('#spellResult').textContent='✓ '+q.say+' · '+q.e;
+      if($('#dropLetter'))$('#dropLetter').textContent=q.a;
+      $$('.letters button,#typeWord input,#typeWord button').forEach(el=>el.disabled=true);
+      $('[data-act=spellNext]').hidden=false;
+      $('[data-act=spellNext]').focus();
+    }
+    save();
+  }
+
+  // Practice games use transient quizzes. They cannot change school mastery.
+  function listenGame() {
+    const words=spellingWords();
+    const list=pick(words,8).map(q=>({
+      id:'listen-'+q.id,sec:'Phonics',nomark:true,s:'Which word did you hear?',
+      say:q.say,a:q.say,asset:q.asset,altText:q.altText,
+      opts:[q.say,...pick(words.filter(w=>w!==q),2).map(w=>w.say)],e:q.e
+    }));
+    startQuiz({title:'Listen & find',list,transient:true,bestKey:'listen'});
+  }
+  function sentenceGame() {
+    const list=shuffle(REVIEWS).map(q=>{
+      const parts=marked(q.example.split(' '));
+      return {id:'sentence-'+q.id,sec:'Grammar',nomark:true,type:'order',s:'Build this sentence.',
+        hint:q.example,asset:q.asset,altText:q.altText,say:q.example,a:parts,opts:parts,e:q.example};
+    });
+    startQuiz({title:'Sentence builder',list,transient:true,bestKey:'sentences'});
+  }
+  function labActions() {
+    NEEDS_CTX.push('spell');
+    Object.assign(VIEWS,{phonics:phonicsMenu,spell:spellRound});
+    Object.assign(ACTIONS,{
+      spellStart:startSpelling,spellLetter:b=>checkWord(b.dataset.value),
+      spellListen:()=>speak(ctx.list[ctx.i].say),
+      spellNext:()=>{ctx.i++;ctx.retry=ctx.done=false;render();},
+      listenGame,sentenceGame
+    });
+    const games=VIEWS.games;
+    VIEWS.games=()=>{
+      games();
+      $('.grid').insertAdjacentHTML('beforeend',`
+        ${button('listenGame','🔊 Listen & find<small class="ar">اسمع واختر</small>','tile')}
+        ${button('sentenceGame','🔠 Sentence builder<small class="ar">رتّب الجملة</small>','tile')}
+        ${link('phonics','Phonics Lab','تدريب الحروف')}`);
+    };
+  }
+
+  const rubric=['Capital letter · حرف كبير','Word spacing · المسافات','Full stop · النقطة'];
+  function writingTools(r) {
+    const saved=S.rubric?.[r.id];
+    return `<details class="example"><summary>Arrange an example sentence · ترتيب جملة</summary>
+      <div id="draft" class="picked" role="status"></div>
+      <div class="row">${shuffle(r.example.split(' ')).map(w=>button('draftWord',esc(w),'small')).join('')}</div>
+      ${button('draftReset','Reset','small')}
+    </details>
+    <button class="wide" data-act="trace" aria-pressed="false">Trace dotted letters · تتبّع الحروف</button>
+    <small>Type below or draw on the lines. Show an adult before moving on.</small>
+    <div id="pad" data-open="1" data-guide="${esc(r.example)}"></div>
+    <details class="example"><summary>Adult review · تقييم ولي الأمر</summary>
+      ${rubric.map((text,i)=>`<label class="criterion"><input type="checkbox" ${saved?.[i]===true?'checked':''}> ${text}</label>`).join('')}
+      ${button('rate','Save review · حفظ التقييم','wide')}
+      <div role="status" id="rated"></div>
+    </details>`;
+  }
+  function writingActions() {
+    ACTIONS.draftWord=b=>{
+      b.disabled=true;
+      const draft=$('#draft');
+      draft.textContent=(draft.textContent+' '+b.textContent).trim();
+      if(!$('[data-act=draftWord]:enabled')) {
+        draft.classList.add(draft.textContent===REVIEWS[ctx.i].example?'good':'bad');
+      }
+    };
+    ACTIONS.draftReset=()=>{
+      $('#draft').textContent='';$('#draft').className='picked';
+      $$('[data-act=draftWord]').forEach(b=>b.disabled=false);
+    };
+    ACTIONS.trace=b=>{
+      const pad=$('#pad');
+      b.setAttribute('aria-pressed',pad.classList.toggle('trace'));
+      if($('details',pad))$('details',pad).open=true;
+      pad.scrollIntoView({block:'nearest'});
+    };
+    ACTIONS.rate=()=>{
+      S.rubric??={};
+      S.rubric[REVIEWS[ctx.i].id]=$$('.criterion input').map(el=>el.checked);
+      save();$('#rated').textContent='✓ تم حفظ التقييم';
+    };
+  }
+
+  function skills() {
+    const sections=Object.keys(SECTIONS);
+    const rows=sections.map(sec=>{
+      const qs=QUESTIONS.filter(q=>q.sec===sec);
+      const totals=qs.reduce((v,q)=>{
+        const stat=S.stats[q.id];
+        if(stat){v.tries+=stat.tries;v.hits+=stat.hits;}
+        return v;
+      },{tries:0,hits:0});
+      const accuracy=totals.tries?Math.round(100*totals.hits/totals.tries):null;
+      const suggestion=accuracy===null?'ابدأ التدريب':accuracy<70?'يحتاج تدريبًا':accuracy<90?'راجع الأخطاء':'ممتاز';
+      return `<div class="skill"><b>${SECTIONS[sec].ar} · ${sec}</b>
+        <p>${accuracy===null?'—':accuracy+'%'} · ${totals.tries} محاولة · ${suggestion}</p>
+        <button class="small" data-act="section" data-s="${sec}">تدريب</button></div>`;
+    }).join('');
+    const ratings=REVIEWS.map(r=>S.rubric?.[r.id]).filter(a=>Array.isArray(a)&&a.length===3);
+    const words=mistakes().map(q=>esc(q.say));
+    return `<section class="panel" dir="rtl"><h2>مهارات الإنجليزية</h2>
+      <p class="muted">الدقة من إجابات الورقة المسجّلة. تقييم الكتابة يدوي ومستقل.</p>
+      ${rows}
+      <h3>كلمات للمراجعة</h3><p>${words.join(' · ')||'لا توجد كلمات معلّقة'}</p>
+      ${link('phonics','Phonics Lab','تدريب الحروف')}
+      <h3>الكتابة · قيّم ولي الأمر ${ratings.length} من 6</h3>
+      ${ratings.length?rubric.map((label,j)=>`<p>${label} · ${ratings.filter(r=>r[j]===true).length}/${ratings.length}</p>`).join(''):''}
+      ${link('writing','Writing corner','التقييم والتدريب')}</section>`;
+  }
   function install() {
+    labActions();
+    writingActions();
+    const parentPage=VIEWS.parent;
+    VIEWS.parent=()=>{parentPage();$('.panel').insertAdjacentHTML('afterend',skills());};
     readingActions();
     const menu=VIEWS.home;
     VIEWS.home=()=>{
       menu();
       $('.hero').insertAdjacentHTML('afterend',`<div class="row">
+        ${link('phonics','Phonics Lab','الحروف والتهجئة')}
         ${link('reading','Reading Lab','القراءة والاستماع')}
         ${link('key','Answer key','مراجعة الحلول')}
       </div>`);
@@ -211,5 +419,5 @@ const English = (() => {
     const exam=VIEWS.exam;
     VIEWS.exam=()=>{exam();app.insertAdjacentHTML('afterbegin',examMenu());};
   }
-  return {install,passage,evidence,stopReading};
+  return {install,writingTools,passage,evidence,stopReading};
 })();

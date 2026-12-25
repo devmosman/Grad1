@@ -1,9 +1,45 @@
+// Keep the tracing model under the transparent ink. An eraser never removes the guide.
+function copybook(canvas, sentence) {
+  const frame=document.createElement('div');
+  frame.className='copybook';
+  canvas.replaceWith(frame);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 640 400');
+  svg.setAttribute('aria-hidden','true');
+  const measure=document.createElement('canvas').getContext('2d');
+  measure.font='58px sans-serif';
+  const lines=[''];
+  for(const word of sentence.split(' ')) {
+    const next=(lines.at(-1)+' '+word).trim();
+    if(measure.measureText(next).width>590) lines.push(word);
+    else lines[lines.length-1]=next;
+  }
+  for(let i=0;i<4;i++) {
+    const y=72+i*96;
+    for(const offset of [-45,-23,0,16]) {
+      const rule=document.createElementNS(svg.namespaceURI,'path');
+      rule.setAttribute('d','M 8 '+(y+offset)+' H 632');
+      rule.setAttribute('stroke',offset===0?'#83a7cf':'#c5d8ea');
+      if(offset===-23)rule.setAttribute('stroke-dasharray','6 6');
+      svg.append(rule);
+    }
+    if(!lines[i])continue;
+    const text=document.createElementNS(svg.namespaceURI,'text');
+    text.setAttribute('x',16);text.setAttribute('y',y);
+    text.setAttribute('style','font:58px sans-serif;fill:none;stroke:#57718b;stroke-width:2;stroke-linecap:round;stroke-dasharray:0.5 5');
+    text.textContent=lines[i];
+    svg.append(text);
+  }
+  frame.append(svg,canvas);
+}
+
 export function workspace(host,ar) {
   host.innerHTML=`<details><summary>${ar?'مساحة الكتابة':'Write or draw'}</summary>
   <div class="row">${(ar?['قلم','ممحاة','تراجع','مسح']:['Pen','Eraser','Undo','Clear']).map(x=>'<button type="button">'+x+'</button>').join('')}</div>
   <canvas aria-label="${ar?'مساحة الرسم':'Drawing area'}"></canvas>
   <textarea placeholder="${ar?'أو اكتب هنا':'Or type your working here'}" aria-label="${ar?'ملاحظات':'Notes'}"></textarea></details>`;
   const canvas=host.querySelector('canvas'), ctx=canvas.getContext('2d');
+  if(host.dataset.guide) copybook(canvas,host.dataset.guide);
   const buttons=host.querySelectorAll('button'), strokes=[];
   let erase=false, active=null;
   function paint() {

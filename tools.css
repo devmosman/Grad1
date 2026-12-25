@@ -82,3 +82,14 @@ button.primary:disabled{background:#e0eafe;color:#526784;border-color:var(--line
 .expand.enlarged{width:100%}
 .clue{margin:12px 0;background:#ecf8ed;border-inline-start:5px solid #168057;padding:12px;border-radius:8px}
 @media print{.task .passage{max-height:none;overflow:visible}}
+.letters button{font-size:30px;flex-basis:55px}
+#dropLetter{display:inline-block;border:3px dashed var(--blue);border-radius:14px;padding:0 12px;margin:5px;min-width:56px}
+.criterion{display:block;padding:12px 4px}
+.criterion input{width:24px;height:24px;vertical-align:middle}
+.skill{border-bottom:1px solid var(--line);padding:12px 0}
+.skill p{margin:4px 0}
+#pad[data-guide] .copybook{position:relative;margin:14px 0}
+#pad[data-guide] canvas{position:relative;background:transparent;margin:0}
+.copybook svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.copybook text{visibility:hidden}
+.trace .copybook text{visibility:visible}
