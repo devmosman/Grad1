@@ -58,7 +58,7 @@
       wordsAr: {
         hare: 'أرنب بري', change: 'يغيّر', capture: 'يمسك', warm: 'دافئ', ripe: 'ناضج', order: 'يطلب', flag: 'علم', 'traffic light': 'إشارة المرور',
         clip: 'مشبك', black: 'أسود', pull: 'يسحب', thing: 'شيء', want: 'يريد', call: 'يتصل', flip: 'ينقلب', slip: 'ينزلق', plan: 'خطة',
-        shop: 'متجر', ship: 'سفينة', sang: 'غنّى', big: 'كبير', fish: 'سمكة', with: 'مع'
+        shop: 'متجر', ship: 'سفينة', sing: 'يغنّي', sang: 'غنّى', big: 'كبير', fish: 'سمكة', with: 'مع'
       }
     },
     arabic: {
@@ -126,7 +126,13 @@
       note: id === 'math' ? (r.notice || r.note || '') : '', accepted: r.accepted || [], page: r.page, number: r.number, ...extra
     };
     if (id === 'math') q.s = q.s.replace(/\s*([+\-−=])\s*/g, ' $1 ').replace(/-/g, '−');        // 6+2=___ → 6 + 2 = ___
-    if (q.passage) q.asset = '';                                                               // the reading picture is decoration; keep the question near the text
+    q.altText = r.alt || '';
+    if (q.passage) q.evidence = r.evidence;
+    if (r.kind === 'multi') {
+      q.type = 'multi';
+      q.s = 'Choose both verbs.';
+      q.hint = 'Tap the two action words.';
+    }
     if (r.kind === 'choice') {
       if (q.opts.length === 2 && CFG.tf.every(t => q.opts.includes(t))) { q.opts = TF; q.fixed = true; }
       if (r.lesson === 'Common or proper') q.fixed = true;
@@ -159,7 +165,7 @@
 
   /* writing tasks and items the school has to confirm: shown in the Writing corner, never graded */
   const REVIEW = src.filter(isReview).map(r => ({
-    id: r.id, lesson: r.lesson, s: tidy(r.corrected || r.text), asset: r.asset || '', example: r.answer, e: r.explanation || '', note: r.note || '', open: r.kind === 'open'
+    id: r.id, lesson: r.lesson, s: tidy(r.corrected || r.text), asset: r.asset || '', altText: r.alt || '', example: r.answer, e: r.explanation || '', note: r.note || '', open: r.kind === 'open'
   }));
 
   /* ---------- Learn cards: [lesson, word, second line, meaning, emoji] ---------- */

@@ -336,7 +336,7 @@ VIEWS.quiz = () => {
     <div class="bar"><i style="width:${c.i / c.list.length * 100}%"></i></div>
     ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}
     ${q.passage ? `<div class="passage">${esc(q.passage)}</div>` : ''}
-    ${q.asset ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
+    ${q.asset ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
     <h2 class="q ${q.letter ? 'bigword' : ''}">${qHTML(q)}</h2>
     ${q.note ? `<p class="note">ℹ️ ${esc(q.note)}</p>` : ''}
     ${S.showAr && q.ar ? `<p class="ar">${q.ar}</p>` : ''}
@@ -477,7 +477,7 @@ VIEWS.result = () => {
   ${wrong.length ? `<h3>Let’s review <span class="ar">لنراجع معًا</span></h3>` : ''}
   ${wrong.map(({ q, a }) => `<section class="panel review">
       <b>${q.s.includes('___') && !Array.isArray(q.a) ? esc(q.s).replace('___', `<u>${esc(q.a)}</u>`) : qHTML(q)}</b>
-      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
+      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
       ${answerPics(q)}
       <p>✅ ${esc(answerText(q))}${a && !q.pics && q.type !== 'spot' ? ` &nbsp; <span class="x">✗ ${esc([].concat(a).map(strip).join(' '))}</span>` : ''}</p>
@@ -757,13 +757,13 @@ VIEWS.writing = () => {
   app.innerHTML = `
   <section class="panel">
     <div class="muted">✍️ ${T('Writing corner', 'ركن الكتابة والمراجعة')} · ${ctx.i + 1} / ${REVIEWS.length} · ${esc(r.lesson)} ${done ? '✅' : ''}</div>
-    ${r.asset ? `<div class="scene"><img class="sheet" src="${esc(r.asset)}" alt=""></div>` : ''}
+    ${r.asset ? `<div class="scene"><img class="sheet" src="${esc(r.asset)}" alt="${esc(r.altText)}"></div>` : ''}
     <h2 class="q">${esc(r.s)}</h2>
     <button class="small" data-act="saywriting">🔊 ${T('Read', 'استمع')}</button>
     <p class="hint">${r.open ? T('Write on paper or on the pad below, then show a grown-up.', 'اكتب في الورقة أو في المساحة بالأسفل ثم اعرضها على شخص كبير.') : T('Answer out loud, then check with a grown-up.', 'أجب بصوتك ثم راجع الإجابة مع شخص كبير.')}</p>
     ${SUBJECT.pad ? `<div id="pad" ${r.open ? 'data-open="1"' : ''}></div>` : ''}
     <details class="example"><summary>👀 ${T('Show an example answer', 'أظهر إجابة مقترحة')}</summary>
-      <p class="word">${esc(r.example)}</p><p class="muted">${esc(r.e)}</p>
+      ${r.open ? '<p>Answers will vary · Example answer</p>' : ''}<p class="word">${esc(r.example)}</p><p class="muted">${esc(r.e)}</p>
       ${r.note ? `<p class="note">ℹ️ ${esc(r.note)}</p>` : ''}
     </details>
     <div class="row">
@@ -804,11 +804,11 @@ VIEWS.print = () => {
     <p class="nameline">Name: ____________________ &nbsp; Date: ____________</p>
     ${list.map((q, n) => `<article class="task"><b>${n + 1}.</b> ${q.hint ? `<i>${esc(q.hint)}</i>` : ''}
       ${q.passage && (n === 0 || list[n - 1].passage !== q.passage) ? `<div class="passage">${esc(q.passage)}</div>` : ''}
-      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt=""></div>` : ''}
+      ${q.asset && (!q.passage || !n || list[n - 1].passage !== q.passage) ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x, '', true)).join('')}</div>` : ''}
       <p class="ptext">${q.example ? esc(q.s) : qHTML(q)}</p>
       ${q.example ? '<div class="lines"></div>' : choices(q)}</article>`).join('')}
-    ${c.key ? `<section class="key"><h2>🔑 Answer key</h2>${list.map((q, n) => `<p>${n + 1}. <b>${esc(q.example || answerText(q))}</b></p>`).join('')}</section>` : ''}
+    ${c.key ? `<section class="key"><h2>🔑 Answer key</h2>${list.map((q, n) => `<p>${n + 1}. <b>${q.example ? 'Answers will vary · Example answer — ' + esc(q.example) : esc(answerText(q))}</b></p>`).join('')}</section>` : ''}
   </section>`;
 };
 ACTIONS.plesson = b => { ctx.lesson = +b.dataset.l; ctx.fresh = null; render(); };
@@ -818,7 +818,10 @@ ACTIONS.pprint = () => Promise.all([...document.images].map(i => i.decode().catc
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  // The JSON loader may start this script after the load event.
+  const register = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register, {once:true});
 }
 
 render();

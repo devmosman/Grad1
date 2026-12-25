@@ -61,6 +61,13 @@ for(const [sub,counts] of Object.entries({
      if(q.asset){assets.add(q.asset);assert(q.asset.startsWith('sheets/'+sub+'-'+q.page+'-'));}
      check(q);
    }
+   if (sub==='english') {
+     const key=JSON.parse(fs.readFileSync('tests/english-key.json'));
+     assert.deepEqual(bank.map(q=>q.kind==='open'?'Answers will vary':q.answer),key);
+     for (const q of bank.filter(q=>q.kind==='multi')) {
+       assert(q.answer.every(a=>q.options.includes(a)));
+     }
+   }
    assert.deepEqual([...groups.values()],counts);
  }
  const lessons=[...new Set(bank.map(q=>q.lesson))];

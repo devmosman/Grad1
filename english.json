@@ -854,19 +854,16 @@
       "lesson": "Phonics B",
       "number": 12,
       "text": "S_ng",
-      "answer": "a",
+      "answer": "i",
       "options": [],
-      "explanation": "Spell it: s · a · n · g",
+      "explanation": "Sing means make music with your voice. Spell it: s · i · n · g.",
       "asset": "sheets/english-7-9.webp",
       "ambiguity": true,
-      "note": "The picture also suggests sing. Both sing and sang fit.",
+      "note": "The school key says sing. Sang is the past tense in Phonics A.",
       "kind": "letter",
-      "focus": "sang",
+      "focus": "sing",
       "alt": "Making music",
-      "accepted": [
-        "i",
-        "u"
-      ]
+      "accepted": []
     },
     {
       "id": "english-44",
@@ -946,7 +943,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Nature is full of beautiful colors. When we look at the sky, we see the color blue. Grass and leaves are usually green. Flowers come in many colors, such as red, yellow, pink, and purple. Some birds have bright feathers, and butterflies have colorful wings. We can also see orange and red colors in the sunset. Each season brings different colors to nature. Colors make our world beautiful and interesting!",
-      "alt": "Colors in Nature"
+      "alt": "Colors in Nature",
+      "evidence": 0
     },
     {
       "id": "english-48",
@@ -967,7 +965,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Nature is full of beautiful colors. When we look at the sky, we see the color blue. Grass and leaves are usually green. Flowers come in many colors, such as red, yellow, pink, and purple. Some birds have bright feathers, and butterflies have colorful wings. We can also see orange and red colors in the sunset. Each season brings different colors to nature. Colors make our world beautiful and interesting!",
-      "alt": "Colors in Nature"
+      "alt": "Colors in Nature",
+      "evidence": 2
     },
     {
       "id": "english-49",
@@ -988,7 +987,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Nature is full of beautiful colors. When we look at the sky, we see the color blue. Grass and leaves are usually green. Flowers come in many colors, such as red, yellow, pink, and purple. Some birds have bright feathers, and butterflies have colorful wings. We can also see orange and red colors in the sunset. Each season brings different colors to nature. Colors make our world beautiful and interesting!",
-      "alt": "Colors in Nature"
+      "alt": "Colors in Nature",
+      "evidence": 3
     },
     {
       "id": "english-50",
@@ -1009,7 +1009,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Nature is full of beautiful colors. When we look at the sky, we see the color blue. Grass and leaves are usually green. Flowers come in many colors, such as red, yellow, pink, and purple. Some birds have bright feathers, and butterflies have colorful wings. We can also see orange and red colors in the sunset. Each season brings different colors to nature. Colors make our world beautiful and interesting!",
-      "alt": "Colors in Nature"
+      "alt": "Colors in Nature",
+      "evidence": 4
     },
     {
       "id": "english-51",
@@ -1030,7 +1031,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Nature is full of beautiful colors. When we look at the sky, we see the color blue. Grass and leaves are usually green. Flowers come in many colors, such as red, yellow, pink, and purple. Some birds have bright feathers, and butterflies have colorful wings. We can also see orange and red colors in the sunset. Each season brings different colors to nature. Colors make our world beautiful and interesting!",
-      "alt": "Colors in Nature"
+      "alt": "Colors in Nature",
+      "evidence": 5
     },
     {
       "id": "english-52",
@@ -1051,7 +1053,8 @@
       "note": "",
       "kind": "choice",
       "passage": "A farm is a place where many animals live. Cows give us milk, and chickens lay eggs. Sheep have soft wool that keeps them warm. Horses can run fast and carry people. Ducks like to swim in ponds. Farmers take care of the animals every day. Farm animals are helpful, and they make life on the farm fun!",
-      "alt": "Animals on the Farm"
+      "alt": "Animals on the Farm",
+      "evidence": 0
     },
     {
       "id": "english-53",
@@ -1072,7 +1075,8 @@
       "note": "",
       "kind": "choice",
       "passage": "A farm is a place where many animals live. Cows give us milk, and chickens lay eggs. Sheep have soft wool that keeps them warm. Horses can run fast and carry people. Ducks like to swim in ponds. Farmers take care of the animals every day. Farm animals are helpful, and they make life on the farm fun!",
-      "alt": "Animals on the Farm"
+      "alt": "Animals on the Farm",
+      "evidence": 1
     },
     {
       "id": "english-54",
@@ -1093,7 +1097,8 @@
       "note": "",
       "kind": "choice",
       "passage": "A farm is a place where many animals live. Cows give us milk, and chickens lay eggs. Sheep have soft wool that keeps them warm. Horses can run fast and carry people. Ducks like to swim in ponds. Farmers take care of the animals every day. Farm animals are helpful, and they make life on the farm fun!",
-      "alt": "Animals on the Farm"
+      "alt": "Animals on the Farm",
+      "evidence": 2
     },
     {
       "id": "english-55",
@@ -1114,7 +1119,8 @@
       "note": "",
       "kind": "choice",
       "passage": "A farm is a place where many animals live. Cows give us milk, and chickens lay eggs. Sheep have soft wool that keeps them warm. Horses can run fast and carry people. Ducks like to swim in ponds. Farmers take care of the animals every day. Farm animals are helpful, and they make life on the farm fun!",
-      "alt": "Animals on the Farm"
+      "alt": "Animals on the Farm",
+      "evidence": 4
     },
     {
       "id": "english-56",
@@ -1135,7 +1141,8 @@
       "note": "",
       "kind": "choice",
       "passage": "A farm is a place where many animals live. Cows give us milk, and chickens lay eggs. Sheep have soft wool that keeps them warm. Horses can run fast and carry people. Ducks like to swim in ponds. Farmers take care of the animals every day. Farm animals are helpful, and they make life on the farm fun!",
-      "alt": "Animals on the Farm"
+      "alt": "Animals on the Farm",
+      "evidence": 5
     },
     {
       "id": "english-57",
@@ -1156,7 +1163,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Our world is full of many sounds. When we wake up in the morning, we hear birds singing in the trees. Cars and buses make loud noises on the street. At school, we hear our teacher talking and children laughing in the playground. At night, it is quiet, and we can hear the wind blow through the trees. Some sounds are loud, and some sounds are soft. Sounds help us know what is happening around us!",
-      "alt": "Sounds Around Us"
+      "alt": "Sounds Around Us",
+      "evidence": 0
     },
     {
       "id": "english-58",
@@ -1177,7 +1185,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Our world is full of many sounds. When we wake up in the morning, we hear birds singing in the trees. Cars and buses make loud noises on the street. At school, we hear our teacher talking and children laughing in the playground. At night, it is quiet, and we can hear the wind blow through the trees. Some sounds are loud, and some sounds are soft. Sounds help us know what is happening around us!",
-      "alt": "Sounds Around Us"
+      "alt": "Sounds Around Us",
+      "evidence": 2
     },
     {
       "id": "english-59",
@@ -1198,7 +1207,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Our world is full of many sounds. When we wake up in the morning, we hear birds singing in the trees. Cars and buses make loud noises on the street. At school, we hear our teacher talking and children laughing in the playground. At night, it is quiet, and we can hear the wind blow through the trees. Some sounds are loud, and some sounds are soft. Sounds help us know what is happening around us!",
-      "alt": "Sounds Around Us"
+      "alt": "Sounds Around Us",
+      "evidence": 3
     },
     {
       "id": "english-60",
@@ -1219,7 +1229,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Our world is full of many sounds. When we wake up in the morning, we hear birds singing in the trees. Cars and buses make loud noises on the street. At school, we hear our teacher talking and children laughing in the playground. At night, it is quiet, and we can hear the wind blow through the trees. Some sounds are loud, and some sounds are soft. Sounds help us know what is happening around us!",
-      "alt": "Sounds Around Us"
+      "alt": "Sounds Around Us",
+      "evidence": 4
     },
     {
       "id": "english-61",
@@ -1240,7 +1251,8 @@
       "note": "",
       "kind": "choice",
       "passage": "Our world is full of many sounds. When we wake up in the morning, we hear birds singing in the trees. Cars and buses make loud noises on the street. At school, we hear our teacher talking and children laughing in the playground. At night, it is quiet, and we can hear the wind blow through the trees. Some sounds are loud, and some sounds are soft. Sounds help us know what is happening around us!",
-      "alt": "Sounds Around Us"
+      "alt": "Sounds Around Us",
+      "evidence": 4
     },
     {
       "id": "english-62",
@@ -2156,22 +2168,22 @@
       "lesson": "Verbs",
       "number": 11,
       "text": "read book run",
-      "answer": "read",
+      "answer": [
+        "read",
+        "run"
+      ],
       "options": [
         "read",
         "book",
         "run"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "I can read. I can run. Both words show actions.",
       "asset": "",
       "ambiguity": true,
-      "note": "More than one word can show an action. Try each in a sentence.",
-      "kind": "choice",
+      "note": "The school key marks two verbs here.",
+      "kind": "multi",
       "focus": "",
-      "accepted": [
-        "book",
-        "run"
-      ]
+      "accepted": []
     },
     {
       "id": "english-105",

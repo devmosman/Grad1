@@ -12,6 +12,7 @@ import asyncio, json, re, sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from shutil import which
 from threading import Thread
 from playwright.async_api import async_playwright
 
@@ -45,6 +46,8 @@ def calc(expr):
 
 def source_key(sub):
     """Expected answers of a JSON subject, taken from the source file; math is re-computed."""
+    if sub == 'english':
+        return json.loads((ROOT/'tests/english-key.json').read_text())[:104]
     out = []
     for r in json.loads((ROOT / f'{sub}.json').read_text('utf-8'))['questions']:
         if r['kind'] == 'open' or r.get('review'): continue
@@ -233,7 +236,7 @@ async def main():
     if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         try: browser = await p.chromium.launch()
-        except Exception: browser = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        except Exception: browser = await p.chromium.launch(executable_path=which('chromium') or which('google-chrome'), args=['--no-sandbox'])
         ctx = await browser.new_context(viewport={'width': 390, 'height': 800}, device_scale_factor=2, accept_downloads=True)
         for sub in ONLY or ['math', 'english', 'arabic', 'science', 'citizenship']:
             await subject(ctx, base, sub)
