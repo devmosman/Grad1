@@ -54,7 +54,7 @@ h3 .ar{font-size:15px;margin-inline-start:6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:14px}
 .opts.pics,.opts.tf{grid-template-columns:1fr 1fr}
 .opts.bank{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.opt{font-size:21px;overflow-wrap:anywhere;position:relative}
+.opt{font-size:21px;overflow-wrap:break-word;position:relative}
 .opts.bank .opt{font-size:17px;padding:10px 6px}
 .opts.tf .opt{font-size:24px;min-height:80px}
 .opts.pics .opt{padding:8px}
@@ -103,7 +103,10 @@ body.hub{padding-bottom:24px}
 .subject{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 14px;box-shadow:0 5px 18px #254b8814}
 .subject:active{transform:scale(.98)}
 .subject .big{font-size:64px}
-.subject b{font-size:24px}
+.subject b{font-size:clamp(18px,5vw,23px)}
+.subject{padding-inline:6px;min-width:0}
+.subject .muted{font-size:13px}
+@media(max-width:680px){.subject:last-child{grid-column:1/-1}.subject .big{font-size:48px}}
 .subject .bar{width:100%}
 
 /* pictures in questions */
@@ -190,3 +193,4 @@ details p{font-size:16px;line-height:1.6;margin:8px 0 0}
 .scene .duo img{flex:0 1 auto;width:auto;max-width:48%;height:auto;max-height:150px}
 .scene .duo .help{height:150px}
 @media (max-width:480px){.scene .duo .help{height:110px}}
+header .sub .ar{color:white}
