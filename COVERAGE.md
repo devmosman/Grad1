@@ -10,7 +10,14 @@ Science (55) and Citizenship (46) retain their original data and 69 files under 
 
 Each v1 manifest records subject, stable ID, physical PDF page, lesson, source number within the printed sequence or exercise group, text, options, answer, explanation, asset and ambiguity. Unnumbered writing items use appearance order. Punctuation, spacing, dotted blanks and equations are normalized for display. Each original math image is retained alongside its transcription. PDF text was extracted with PyMuPDF and all pages inspected visually. Embedded images were sorted by page position, using the visible overlay for covered answers in math. Logos, page counters, decorations and covers were excluded. Assets were deduplicated by pixel hash and saved as lossless WebP. No complete PDFs or student fields are included.
 
+## Science
+
+The 17 slides in `Grade 1 Science Revision for Quiz 2_261228_170258.pdf` were compared visually with the existing bank. Slides 2–6 cover 10 choices and 10 true/false statements. Slides 7–9 cover five environments, three plant stages, one plant sequence and two animal sequences. Slides 10–13 cover nine comparisons, three offspring targets and five animal matches. Slides 14–16 cover two multiple-selection tasks and five blanks. The cover and closing slide contain no questions. All 55 activities are represented. Slide 16 repeats the numeral VII. The app keeps that exercise as XI. No new copy of the bank or images is needed.
+
 ## Mathematics
+
+`G1 math answers.pdf` contains 144 machine-readable marked choices and six image answers. The two shapes (56, 101) and four completed fact-family houses (89–92) were transcribed visually. [The school key](tests/math-key.json) retains the actual mark of 15 for question 78. The sole discrepancy among 150 answers is intentional and tested.
+
 
 Each group through 4.1 has eight questions in order from 1 to 88 (2.1–2.7, 3.1, 3.4, 3.5, 4.1). Then 4.4 covers 89–94, 4.5 covers 95–102, 4.6 **Continue to Use Addition to Subtract** covers 103–110. Chapter 5 covers 111–118, 119–126, 127–132, 133–140, 141–146 and 147–150. Houses 89–92 require all four facts in any row order.
 
@@ -31,7 +38,11 @@ Phonics B12 now uses **sing**, while Phonics A6 keeps **sang**. Phonics B15 uses
 
 أكمل النشيد ١٠، اختر الإجابة الصحيحة ١٤، صواب أم خطأ ١٧، التحليل الصوتي ٥، ترتيب الكلمات ٦. لا توجد صور تعليمية في هذه الورقة.
 
-The vocalized syllable analysis follows short vowels, long vowels and a preceding sound joined with a silent consonant. The proposed splits are أَفْ / نَا / نُ، فُ / صُو / لُ، لَيْ / مُو / نُ، مَدْ / رَ / سَ / ةُ، عُصْ / فُو / رُ. The school worksheet has only three boxes for مَدْرَسَةُ. Its four-part example is review-only. The school key and accompanying textbook were not provided. Confirm the school's convention, poem completions 5–6 and true/false 2, 10 and 11 with the teacher. Those five responses are also review-only. The remaining 46 use the displayed diacritics and selectable chunks.
+The marked paper `G1 arabic answers.pdf` resolves all six former review items. The [key](tests/arabic-key.json) retains the app's vowel marks. [Source verification](tests/arabic_source.py) checks 24 red choices, 17 shaded cells and 11 rows of red text. It compares base letters, preserves syllable boundaries, handles visual-order lam-alef and uses the spelling المرمى from the word tiles for sentence 4.
+
+- Page 1, poem 5–6. المعطاء and نقاء. The unmarked paper printed صفاء. Its options remain in `printedOptions` and the scored choices use the marked revision.
+- Page 2, true/false 2, 10 and 11. True, false, false. The attribution to فواز in item 10 is marked false.
+- Page 3. The marked paper supplies four boxes for مَدْ / رَ / سَ / ةُ. Sentence answers 3 and 6 now start with the noun as in the key. Verb-first alternatives still score.
 
 ## Generated practice
 
@@ -39,13 +50,13 @@ Generated tasks use separate IDs with version, lesson index and seed in each sub
 
 ## How the app uses these records
 
-- 300 of the 312 new records are graded questions. The other 12 never count for mastery and sit in the **Writing corner**: six English writing tasks, and six Arabic items whose answer the school has to confirm (poem lines 5–6, true/false 2, 10, 11, and the four-part split of مَدْرَسَةُ).
+- 306 of the 312 imported activities are graded. Six English writing tasks remain for adult review. Including Science and Citizenship, 407 of 413 are graded.
 - Fact-family houses 89–92 use four true facts. Arabic syllables and word order use selectable tiles.
 - The school exam keeps answer order and saves graded answers locally. Writing stays temporary. The three reading illustrations can be enlarged and print once per passage.
 - Parents can review skill accuracy and record three writing criteria per task. These checks never add points to an exam.
 
 ## Verification
 
-See the [V13 Arabic implementation report](V13-IMPLEMENTATION-AR.md) and [test commands](README.md). Math arithmetic is checked independently. The English tests compare the engine with the separate marked key. Science and Citizenship use transcribed answer keys. Arabic tests check internal consistency and cannot resolve the six teacher-review items.
+See the [V13 Arabic implementation report](V13-IMPLEMENTATION-AR.md) and [test commands](README.md). Math arithmetic is checked independently. The English tests compare the engine with the separate marked key. Science and Citizenship use transcribed answer keys. The Arabic and math fixtures can be checked against the locally supplied school PDFs using the source scripts in the README.
 
 [Subjects](docs/subjects.png) · [Math lab](docs/house.png) · [Reading](docs/reading.png) · [Arabic syllables](docs/syllables.png)

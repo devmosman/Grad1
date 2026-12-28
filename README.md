@@ -1,7 +1,7 @@
 # Grade 1 Revision · first term
 
 Installable, offline web app for **Mathematics, English, Arabic (لغتي), Science and Citizenship**, built from the school revision sheets.
-[What each subject covers and what still needs the teacher](COVERAGE.md).
+[Subject coverage and school answer checks](COVERAGE.md).
 
 **Live:** https://devmosman.github.io/Grad1/ (GitHub Pages follows `main`)
 
@@ -9,9 +9,13 @@ Installable, offline web app for **Mathematics, English, Arabic (لغتي), Scie
 |---|---:|---|
 | Mathematics | 150 | `math.json` – final revision, chapters 2–5 |
 | English | 104 (+6 writing tasks) | `english.json` – final revision |
-| Arabic | 46 (+6 to review with an adult) | `arabic.json` – final revision |
+| Arabic | 52 | `arabic.json` – final revision |
 | Science | 55 | `data-science.js` – Quiz 2 sheet, parts I–XI |
 | Citizenship | 46 | `data-citizenship.js` – Quiz 2 sheet, parts A–D |
+
+## V13.4 · School keys
+
+All 52 Arabic activities now count toward mastery. The writing pad is available during Arabic practice. The marked math paper agrees with 149 answers. For question 78, use 9 + 5 = 14. The marked 15 belongs to a different sum shown on the sheet. See [the source audit](COVERAGE.md).
 
 ## V13 · English
 
@@ -60,9 +64,11 @@ python -B tests/browser.py    # every question right and wrong, every game, pare
 
 `tests/browser.py math` runs one subject; `--shots DIR` saves screenshots.
 Use `python -B tests/browser.py --hub-only` to check the hub, redirects and offline routes separately.
-To repeat the source comparison, install PyMuPDF and Pillow and supply local copies of the three PDFs.
+To repeat the source comparison, install PyMuPDF and Pillow and supply the corresponding local PDFs.
 
 ```sh
+python -B tests/arabic_source.py "G1 arabic answers.pdf"
+python -B tests/math_source.py "G1 math answers.pdf"
 python -B tests/english_source.py "G 1 Final English .pdf" "1g eng exam question .pdf" "1g eng exam.pdf"
 ```
 
