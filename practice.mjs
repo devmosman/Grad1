@@ -56,7 +56,8 @@ function language(q, rand, words) {
       const answer=pairs[rand(pairs.length)];
       const parts=answer.split(' ');
       const hint=sounds?parts.join(''):'ابدأ بـ '+parts[0];
-      return [q.lesson+' · '+hint,answer,q.explanation,parts,'order'];
+      const explanation=sounds?'نضمّ الساكن أو حرف المدّ إلى الحرف الذي قبله.':q.explanation;
+      return [q.lesson+' · '+hint,answer,explanation,parts,'order'];
     }
     if (q.lesson.includes('النشيد')) return ['ما الكلمة التي تكمل «'+q.text+'» في النشيد؟',q.answer,q.explanation,q.options];
     if (q.lesson.includes('صواب')) {

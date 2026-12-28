@@ -40,5 +40,21 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Pages,directory=str(ROOT))) as 
         assert not errors,errors
         print(sub, k,'saved, corrupt state recovery, scores & parent details OK')
         page.close()
+    # An existing learner may visit the hub before opening the updated Arabic bank.
+    page=b.new_page(service_workers='block')
+    page.goto(f'http://127.0.0.1:{server.server_port}/')
+    page.evaluate("""() => {
+        localStorage.setItem('grad1-arabic',JSON.stringify({
+            version:1, total:46, stars:8, mastered:['arabic-1'], completed:['arabic-1','arabic-6']
+        }));
+    }""")
+    page.reload()
+    assert '1 / 52 mastered' in page.inner_text('[data-key=grad1-arabic]')
+    assert '1 / 407' in page.inner_text('#totals')
+    page.click('[data-key=grad1-arabic]')
+    page.wait_for_selector('.tile')
+    assert page.evaluate("S.total===52 && S.stars===8 && S.completed.length===2 && !S.mastered.includes('arabic-6')")
+    print('Previous Arabic progress kept, hub counts 52/407 before the first visit')
+    page.close()
     b.close()
     server.shutdown()

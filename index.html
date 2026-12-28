@@ -67,7 +67,7 @@
 function paint() {
   var stars = 0, streak = 0, done = 0, all = 0;
   document.querySelectorAll('.subject').forEach(function (a) {
-    var s = Progress.load(a.dataset.key), total = s.total || +a.dataset.total, n = s.mastered.length;
+    var s = Progress.load(a.dataset.key), total = +a.dataset.total, n = s.mastered.length;
     a.querySelector('.bar i').style.width = Math.min(100, n / total * 100) + '%';
     a.querySelector('.muted').textContent = n + ' / ' + total + ' mastered · ⭐ ' + s.stars + (s.daily === Progress.day() ? ' · 🔥' : '');
     stars += s.stars; streak = Math.max(streak, s.daily === Progress.day() || !s.daily ? s.streak : 0); done += n; all += total;
