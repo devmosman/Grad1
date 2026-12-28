@@ -48,7 +48,7 @@ const pic = (n, cls = '', solo = false) => {
 };
 const picName = n => PIC_LABEL[n] || (n.includes('/') ? 'Picture' : n[0].toUpperCase() + n.slice(1).replace(/-/g, ' '));
 const arOf = w => AR[String(w).toLowerCase()] || '';
-const blank = s => s.replace('___', '<span class="blank">_____</span>');
+const blank = s => s.replaceAll('___', '<span class="blank">_____</span>');
 /* question text: blank, missing letter, underlined word */
 function qHTML(q) {
   let t = q.letter ? esc(q.s).replace('_', '<span class="blank">_</span>') : blank(esc(q.s));
@@ -78,7 +78,7 @@ function answerText(q) {
   if (Array.isArray(q.a)) return q.a.map(o => label(q, o)).join(q.type !== 'order' ? ', ' : q.pics ? ' → ' : q.check ? ' ' : RTL ? ' ' : q.opts.every(o => strip(o).length < 2) ? '' : ' ');
   return label(q, q.a);
 }
-const spoken = q => q.say ? q.say : q.s.includes('___') && !Array.isArray(q.a) ? q.s.replace('___', q.a) : q.e;
+const spoken = q => q.say ? q.say : q.s.includes('___') && !Array.isArray(q.a) ? q.s.replaceAll('___', q.a) : q.e;
 
 function addStars(n) { if (n > 0) { S.stars += n; save(); $('#stars').textContent = S.stars; } }
 function markResult(q, ok) {
@@ -274,7 +274,7 @@ VIEWS.parent = () => {
   </section>
   <section class="panel">
     <h3 dir="rtl">أكثر الأسئلة خطأً</h3>
-    ${missed.length ? missed.map(({ q, n }) => `<div class="review"><b>${esc(q.s).replace('___', '_____')}</b>
+    ${missed.length ? missed.map(({ q, n }) => `<div class="review"><b>${esc(q.s).replaceAll('___', '_____')}</b>
       <p>✅ ${esc(answerText(q))} <span class="pill x">✗ ${n}</span> ${S.mastered.includes(q.id) && !S.mistakes.includes(q.id) ? '<span class="pill">أتقنه الآن</span>' : ''}</p>
       <p class="ar">${q.ar || ''}</p></div>`).join('<hr>') : '<p class="ar">لا توجد أخطاء مسجلة بعد.</p>'}
     ${S.mistakes.length ? '<button class="primary wide" data-act="mistakes">🔁 Practice these mistakes</button>' : ''}
@@ -464,13 +464,13 @@ function grade(ans) {                             // practice: show right / wron
     const right = Array.isArray(q.a) ? q.a.includes(o) : o === q.a || (ok && chosen);        // an accepted second answer is right too
     z.disabled = true; z.classList.remove('sel');
     if (right) z.classList.add('good'); else if (chosen) z.classList.add('bad');
-    if (q.type === 'order' && !q.check) { const bd = $('.badge', z); bd.hidden = false; bd.textContent = q.a.indexOf(o) + 1; }
+    if (q.type === 'order' && !q.check) { const bd = $('.badge', z); bd.hidden = false; bd.textContent = (ok ? ans : q.a).indexOf(o) + 1; }
   });
   if ($('#check')) $('#check').hidden = true;
   $('#feedback').innerHTML = `<b>${ok ? T('🌟 Great job!', '🌟 أحسنت!') : T('💪 Good try!', '💪 محاولة جيدة!')}</b> ${ok || q.type === 'spot' ? '' : `${T('Answer', 'الإجابة')}: <b>${esc(answerText(q))}</b>. `}${esc(q.e)}`;
   if (q.reveal) $('#feedback').insertAdjacentHTML('afterbegin', `<div class="scene sm"><img class="sheet" src="${esc(q.reveal)}" alt="${esc(q.altText)}"></div>`);
   if (q.passage) $('#feedback').insertAdjacentHTML('beforeend', English.evidence(q));
-  if (!ok && (q.alt || []).includes(ans)) $('#feedback').innerHTML += `<br><span class="muted">🤔 “${esc(ans)}” can be an action too, but the sheet answer is “${esc(q.a)}”.</span>`;
+
   $('#next').hidden = false; $('#next').focus({ preventScroll: true });
   if (q.passage) English.stopReading();
   if (S.autoRead) speak(spoken(q));
@@ -523,7 +523,7 @@ VIEWS.result = () => {
   </section>
   ${wrong.length ? `<h3>Let’s review <span class="ar">لنراجع معًا</span></h3>` : ''}
   ${wrong.map(({ q, a }) => `<section class="panel review">
-      <b>${q.s.includes('___') && !Array.isArray(q.a) ? esc(q.s).replace('___', `<u>${esc(q.a)}</u>`) : qHTML(q)}</b>
+      <b>${q.s.includes('___') && !Array.isArray(q.a) ? esc(q.s).replaceAll('___', `<u>${esc(q.a)}</u>`) : qHTML(q)}</b>
       ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
       ${answerPics(q)}
@@ -780,6 +780,7 @@ function fromGenerated(g) {
   const home = QUESTIONS.find(q => LESSONS[q.lesson].en === g.lesson);
   if (!home || g.kind === 'open' || !g.options.length) return null;
   const q = { id: g.id, sec: home.sec, lesson: home.lesson, s: g.text.replace(/_{2,}/g, '___'), a: g.answer, opts: g.options, e: g.explanation || '', ar: '', asset: g.asset || '', altText:g.alt || '', passage: g.passage || '', nomark: true };
+  if (g.equation) q.work = g;
   if (g.kind === 'order') { q.type = 'order'; q.opts = marked(g.options); q.a = marked(g.answer.split(' ')); }
   else if (q.opts.length === 2 && TF.every(t => q.opts.includes(t))) { q.opts = TF; q.fixed = true; }
   return q;

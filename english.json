@@ -14,13 +14,14 @@
         "hare",
         "flag"
       ],
-      "explanation": "A hare has long ears and runs fast.",
+      "explanation": "A hare can run very fast. Hares and rabbits are different animals.",
       "asset": "sheets/english-2-1.webp",
       "ambiguity": true,
       "note": "The sheet expects hare. Rabbits and hares are related but different animals.",
       "kind": "choice",
       "alt": "Running animal",
-      "focus": "hare"
+      "focus": "hare",
+      "corrected": "A ___ has long ears and can run very fast."
     },
     {
       "id": "english-2",
@@ -251,7 +252,8 @@
       "note": "Missing article. Say “Please order a burger for lunch.”",
       "kind": "choice",
       "alt": "Lunch counter",
-      "focus": "order"
+      "focus": "order",
+      "corrected": "Please ___ a burger for lunch."
     },
     {
       "id": "english-13",
@@ -450,7 +452,7 @@
         "We made music with our voices.",
         "We played football."
       ],
-      "explanation": "sang means “We made music with our voices.”.",
+      "explanation": "sang means “We made music with our voices”.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1940,7 +1942,7 @@
         "jump",
         "red"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“jump” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -1948,7 +1950,8 @@
       "focus": "",
       "accepted": [
         "dog"
-      ]
+      ],
+      "corrected": "The red dog can jump."
     },
     {
       "id": "english-95",
@@ -1964,13 +1967,14 @@
         "big",
         "cat"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“run” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": false,
       "note": "",
       "kind": "choice",
       "focus": "",
-      "accepted": []
+      "accepted": [],
+      "corrected": "A big cat can run."
     },
     {
       "id": "english-96",
@@ -1986,7 +1990,7 @@
         "box",
         "sit"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“sit” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -1995,7 +1999,8 @@
       "accepted": [
         "pen",
         "box"
-      ]
+      ],
+      "corrected": "I sit on the box."
     },
     {
       "id": "english-97",
@@ -2011,13 +2016,14 @@
         "fun",
         "Sam"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“hop” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": false,
       "note": "",
       "kind": "choice",
       "focus": "",
-      "accepted": []
+      "accepted": [],
+      "corrected": "Sam can hop."
     },
     {
       "id": "english-98",
@@ -2033,7 +2039,7 @@
         "fish",
         "blue"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“swim” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -2041,7 +2047,8 @@
       "focus": "",
       "accepted": [
         "fish"
-      ]
+      ],
+      "corrected": "The fish can swim."
     },
     {
       "id": "english-99",
@@ -2057,7 +2064,7 @@
         "mom",
         "drink"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“drink” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -2065,7 +2072,8 @@
       "focus": "",
       "accepted": [
         "ball"
-      ]
+      ],
+      "corrected": "Mom will drink water."
     },
     {
       "id": "english-100",
@@ -2081,13 +2089,14 @@
         "sing",
         "boy"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“sing” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": false,
       "note": "",
       "kind": "choice",
       "focus": "",
-      "accepted": []
+      "accepted": [],
+      "corrected": "The boy can sing."
     },
     {
       "id": "english-101",
@@ -2103,7 +2112,7 @@
         "ten",
         "ball"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“kick” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -2111,7 +2120,8 @@
       "focus": "",
       "accepted": [
         "ball"
-      ]
+      ],
+      "corrected": "I kick the ball."
     },
     {
       "id": "english-102",
@@ -2127,13 +2137,14 @@
         "desk",
         "hot"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“play” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": false,
       "note": "",
       "kind": "choice",
       "focus": "",
-      "accepted": []
+      "accepted": [],
+      "corrected": "I play at my desk."
     },
     {
       "id": "english-103",
@@ -2149,7 +2160,7 @@
         "hit",
         "ball"
       ],
-      "explanation": "A verb tells what someone does.",
+      "explanation": "“hit” tells what someone or something does in this sentence.",
       "asset": "",
       "ambiguity": true,
       "note": "More than one word can show an action. Try each in a sentence.",
@@ -2158,7 +2169,8 @@
       "accepted": [
         "duck",
         "ball"
-      ]
+      ],
+      "corrected": "I hit the ball."
     },
     {
       "id": "english-104",
@@ -2177,13 +2189,14 @@
         "book",
         "run"
       ],
-      "explanation": "I can read. I can run. Both words show actions.",
+      "explanation": "Read and run tell what I do. Book names the thing I read.",
       "asset": "",
       "ambiguity": true,
       "note": "The school key marks two verbs here.",
       "kind": "multi",
       "focus": "",
-      "accepted": []
+      "accepted": [],
+      "corrected": "I read a book and run outside."
     },
     {
       "id": "english-105",

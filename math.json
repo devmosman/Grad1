@@ -334,7 +334,7 @@
         "6",
         "5"
       ],
-      "explanation": "Join 2 and 3 to make 5. 2+3=5",
+      "explanation": "Double 2 to get 4. Add 1 more to get 5.",
       "asset": "sheets/math-4-1.webp",
       "ambiguity": false,
       "note": "",
@@ -354,7 +354,7 @@
         "9",
         "1"
       ],
-      "explanation": "Join 4 and 5 to make 9. 4+5=9",
+      "explanation": "Double 4 to get 8. Add 1 more to get 9.",
       "asset": "sheets/math-4-2.webp",
       "ambiguity": false,
       "note": "",
@@ -374,7 +374,7 @@
         "3",
         "6"
       ],
-      "explanation": "Join 1 and 2 to make 3. 1+2=3",
+      "explanation": "Double 1 to get 2. Add 1 more to get 3.",
       "asset": "sheets/math-4-3.webp",
       "ambiguity": false,
       "note": "",
@@ -394,7 +394,7 @@
         "8",
         "7"
       ],
-      "explanation": "Join 3 and 4 to make 7. 3+4=7",
+      "explanation": "Double 3 to get 6. Add 1 more to get 7.",
       "asset": "sheets/math-4-4.webp",
       "ambiguity": false,
       "note": "",
@@ -414,7 +414,7 @@
         "8",
         "4"
       ],
-      "explanation": "Join 3 and 5 to make 8. 3+5=8",
+      "explanation": "Double 3 to get 6. Add 2 more to get 8.",
       "asset": "sheets/math-4-5.webp",
       "ambiguity": false,
       "note": "",
@@ -434,7 +434,7 @@
         "6",
         "2"
       ],
-      "explanation": "Join 2 and 4 to make 6. 2+4=6",
+      "explanation": "Double 2 to get 4. Add 2 more to get 6.",
       "asset": "sheets/math-4-6.webp",
       "ambiguity": false,
       "note": "",
@@ -454,7 +454,7 @@
         "10",
         "3"
       ],
-      "explanation": "Join 4 and 6 to make 10. 4+6=10",
+      "explanation": "Double 4 to get 8. Add 2 more to get 10.",
       "asset": "sheets/math-4-7.webp",
       "ambiguity": false,
       "note": "",
@@ -474,7 +474,7 @@
         "11",
         "5"
       ],
-      "explanation": "Join 3 and 2 to make 5. 3+2=5",
+      "explanation": "Double 2 to get 4. Add 1 more to get 5.",
       "asset": "sheets/math-4-8.webp",
       "ambiguity": false,
       "note": "",
@@ -1295,7 +1295,7 @@
         "10",
         "9"
       ],
-      "explanation": "Double 4 and add one: 8+1=9.",
+      "explanation": "Double 4 to get 8. Add 1 more to get 9.",
       "asset": "sheets/math-10-1.webp",
       "ambiguity": false,
       "note": "",
@@ -1315,7 +1315,7 @@
         "16",
         "13"
       ],
-      "explanation": "Double 6 and add one: 12+1=13.",
+      "explanation": "Double 6 to get 12. Add 1 more to get 13.",
       "asset": "sheets/math-10-2.webp",
       "ambiguity": false,
       "note": "",
@@ -1335,7 +1335,7 @@
         "11",
         "18"
       ],
-      "explanation": "Double 5 and add one: 10+1=11.",
+      "explanation": "Double 5 to get 10. Add 1 more to get 11.",
       "asset": "sheets/math-10-3.webp",
       "ambiguity": false,
       "note": "",
@@ -1355,7 +1355,7 @@
         "13",
         "17"
       ],
-      "explanation": "Double 8 and add one: 16+1=17.",
+      "explanation": "Double 8 to get 16. Add 1 more to get 17.",
       "asset": "sheets/math-10-4.webp",
       "ambiguity": false,
       "note": "",
@@ -1375,7 +1375,7 @@
         "15",
         "16"
       ],
-      "explanation": "Double 7 and add one: 14+1=15.",
+      "explanation": "Double 7 to get 14. Add 1 more to get 15.",
       "asset": "sheets/math-10-5.webp",
       "ambiguity": false,
       "note": "",
@@ -1395,7 +1395,7 @@
         "19",
         "12"
       ],
-      "explanation": "Double 9 and add one: 18+1=19.",
+      "explanation": "Double 9 to get 18. Add 1 more to get 19.",
       "asset": "sheets/math-10-6.webp",
       "ambiguity": false,
       "note": "",
@@ -1420,7 +1420,8 @@
       "ambiguity": false,
       "note": "",
       "kind": "choice",
-      "equation": "3+3+1"
+      "equation": "3+3+1",
+      "corrected": "Mira and Tom each have 3 marbles. Then Tom buys 1 more. How many marbles do they have in all? 3+3+1=___"
     },
     {
       "id": "math-72",
@@ -2971,7 +2972,7 @@
         "4",
         "7"
       ],
-      "explanation": "Make both sides the same: 8+7=15",
+      "explanation": "Ted has 8 extra books. Take those away from his 15 books. Alan has 15 − 8 = 7 books.",
       "asset": "sheets/math-20-5.webp",
       "ambiguity": false,
       "note": "",
@@ -2991,7 +2992,7 @@
         "6",
         "3"
       ],
-      "explanation": "Count back 5 from 11. 11-5=6",
+      "explanation": "Start with 11 cups. Jack makes 5 fewer, so take 5 away. He makes 6 cups.",
       "asset": "sheets/math-20-6.webp",
       "ambiguity": false,
       "note": "",

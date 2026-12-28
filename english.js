@@ -147,7 +147,8 @@ const English = (() => {
       $('#keyList').innerHTML=[...QUESTIONS,...REVIEWS].map((q,i)=>{
         const src=SOURCE[i];
         if(select.value && src.lesson!==select.value)return '';
-        return `<details class="example"><summary><small>${taskNumber(src)}</small><br>${esc(src.text)}</summary>
+        return `<details class="example"><summary><small>${taskNumber(src)}</small><br>${esc(src.corrected || src.text)}</summary>
+          ${src.corrected ? '<p class="muted">Original worksheet · '+esc(src.text)+'</p>' : ''}
           ${picture(q)}<p class="keyAnswer">${answer(q)}</p>
           <p>${esc(q.e)}</p>${evidence(q)}
           ${src.note && !src.accepted?.length ? `<p class="note">${esc(src.note)}</p>`:''}

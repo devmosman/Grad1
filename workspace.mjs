@@ -96,7 +96,7 @@ export function lab(host) {
   function update() {
     const m=mode.selectedIndex;
     sliders[0].max=m===0?20:10;
-    sliders[1].max=m===2?1:10;
+    sliders[1].max=m===2?Math.min(1,10-Number(sliders[0].value)):10;
     sliders.forEach((s,i)=>{
       s.parentElement.hidden=i===2?m!==6:i===1&&m===0;
       s.nextElementSibling.textContent=s.value;
@@ -108,7 +108,7 @@ export function lab(host) {
       '<div class="line">'+cells(21,i=>'<span class="'+(i===a?'primary':'')+'">'+i+'</span>')+'</div>',
       dots(a,b)+(z>10?dots(0,z-10):'')+a+' + '+b+' = '+z,
       dots(a)+dots(a,b)+(z>10?dots(0,1):'')+a+' + '+z+' = '+(a+z),
-      dots(a,b)+ (z>=10?'10 + '+(z-10)+' = '+z:'Add '+(10-z)+' more to make 10'),
+      dots(a,b)+(z>10?dots(0,z-10):'')+ (z>=10?'10 + '+(z-10)+' = '+z:'Add '+(10-z)+' more to make 10'),
       '<div class="house">'+z+'<br>'+a+' + '+b+' = '+z+'<br>'+b+' + '+a+' = '+z+'<br>'+z+' − '+a+' = '+b+'<br>'+z+' − '+b+' = '+a+'</div>',
       '<b class="pill">Whole '+z+'</b><br>↙　↘<br><b class="pill">'+a+'</b> <b class="pill">'+b+'</b>',
       '<div class="beam" style="transform:rotate('+Math.sign(t-z)*8+'deg)">'+a+' + '+b+'　'+(z===t?'=':z<t?'&lt;':'&gt;')+'　'+t+'</div>▲'

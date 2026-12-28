@@ -18,7 +18,7 @@
       lessons: {
         '2.1': ['➕', 'العدّ التصاعدي للجمع', 'Start with the bigger number and count on.'],
         '2.2': ['👯', 'الأعداد المتطابقة', 'A double adds a number to itself, like 4 + 4.'],
-        '2.3': ['👯', 'المتطابقات القريبة', 'Near double: double the smaller number, then add 1.'],
+        '2.3': ['👯', 'المتطابقات القريبة', 'Double the smaller number. Then add the extra ones.'],
         '2.4': ['🔟', 'حقائق العدد 5 على إطار العشرة', 'Fill the top row with 5, then count the rest.'],
         '2.5': ['🔄', 'الجمع بأي ترتيب', 'Swap the two numbers. The sum stays the same.'],
         '2.6': ['➖', 'العدّ التنازلي للطرح', 'Start at the big number and count back.'],
@@ -125,19 +125,21 @@
       e: r.explanation || '', ar: '', asset: r.asset || '', passage: r.passage || '', hint: meta[2] && id !== 'math' ? meta[2] : '',
       note: id === 'math' ? (r.notice || r.note || '') : '', accepted: r.accepted || [], page: r.page, number: r.number, ...extra
     };
+    if (id === 'math') q.work = r;
     if (id === 'math') q.s = q.s.replace(/\s*([+\-−=])\s*/g, ' $1 ').replace(/-/g, '−');        // 6+2=___ → 6 + 2 = ___
     q.altText = r.alt || '';
     if (q.passage) q.evidence = r.evidence;
     if (r.kind === 'multi') {
       q.type = 'multi';
-      q.s = 'Choose both verbs.';
+      q.s = r.corrected;
       q.hint = 'Tap the two action words.';
     }
     if (r.kind === 'choice') {
       if (q.opts.length === 2 && CFG.tf.every(t => q.opts.includes(t))) { q.opts = TF; q.fixed = true; }
       if (r.lesson === 'Common or proper') q.fixed = true;
       if (/plurals$/.test(r.lesson)) q.s = q.s.replace(/\([^)]*\)/, '___');                       // The (birds, birdes) are… → The ___ are…
-      if (r.lesson === 'Verbs') { q.s = 'Which word is the verb?  ' + q.opts.join(' · '); q.hint = ''; q.alt = q.accepted; q.accepted = []; }   // the sheet wants one answer; other possible verbs get a kind note
+      // Each verb now has a sentence to distinguish the action from a noun.
+      if (r.lesson === 'Verbs') { q.hint = 'Find the action word in this sentence.'; q.accepted = []; }
       if (['Common or proper', 'Phonics A'].includes(r.lesson)) q.u = r.focus;                   // underline this word
     }
     if (r.kind === 'letter') {                                                                  // missing letter → four letter buttons

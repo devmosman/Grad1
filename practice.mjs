@@ -81,8 +81,8 @@ function language(q, rand, words) {
   if(q.passage) {
     const line=q.passage.split(/[.!]/).filter(s=>s.trim().length>8);
     const sentence=line[rand(line.length)].trim(), tokens=sentence.split(' ');
-    const i=rand(tokens.length), word=tokens[i];
-    tokens[i]='___';
+    const i=rand(tokens.length), word=tokens[i].replace(/,$/,'');
+    tokens[i]=tokens[i].replace(word,'___');
     return ['Find the exact missing word: '+tokens.join(' '),word,sentence,[word,'spaceship','pencil']];
   }
   if(q.lesson==='Verbs') {
@@ -99,6 +99,15 @@ export function generate(bank,index,seed,words) {
   const subject=bank[0].subject;
   const [text,a,explanation,choices,kind='choice']=subject==='math'?math(lesson,rand):language(q,rand,words?.filter(w=>w[0]===q.lessonIndex));
   const answer=String(a);
+  // Keep the arithmetic separate from story text for the visual walkthrough.
+  let equation;
+  if (subject==='math') {
+    const unit=lesson.split(' ')[0];
+    const values=text.match(/\d+/g);
+    if (unit==='5.5') equation=values.join('+');
+    else if (unit==='5.6') equation=values.join('-');
+    else equation=text.split('. ').at(-1).replaceAll(' ','').replaceAll('−','-').replace(/=___$/,'').replace('___','_');
+  }
   const options=kind==='order'?mix(choices,rand):kind==='open'?[]:mix([answer,...mix([...new Set((choices||[a-1,a+1,a+2]).map(String))].filter(v=>v!==answer),rand).slice(0,2)],rand);
-  return {id:'g1-'+index+'-'+seed,lesson,subject,source:'generated',kind,text,answer,options,explanation,passage:q?.passage,asset:q?.kind==='letter'||q?.lesson==='Picture writing'?q.asset:'',alt:q?.alt};
+  return {id:'g1-'+index+'-'+seed,lesson,subject,source:'generated',equation,kind,text,answer,options,explanation,passage:q?.passage,asset:q?.kind==='letter'||q?.lesson==='Picture writing'?q.asset:'',alt:q?.alt};
 }
