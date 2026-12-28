@@ -112,3 +112,59 @@ button.primary:disabled{background:#e0eafe;color:#526784;border-color:var(--line
   .quiz:has(.reader) .opts{margin-top:8px}
   .quiz:has(.reader) .opt{padding:8px;font-size:19px}
 }
+
+/* Interactive math steps. Keep the counters in frames of ten on small screens. */
+.walk{margin:12px auto 6px;padding:0 10px;border:2px solid #9ac9df;background:#f3fbff;border-radius:18px;text-align:center}
+.walk summary{padding:12px 0;color:#125574;font-weight:700;cursor:pointer}
+.walk summary span{margin-left:10px}
+.walk strong,.pond .sum{display:block;font-size:clamp(22px,6.5vw,34px);letter-spacing:.01em}
+.walk [role=status] small{color:#305676;font-weight:700}
+.walk [lang=ar]{font-weight:700}
+.walk [lang=en]{color:#375570;font-size:16px}
+.walkbuttons{display:grid;grid-template-columns:1fr 52px 1fr;gap:6px;margin:12px 0}
+.walkbuttons button{padding:6px 3px;font-size:16px;min-height:46px}
+.walkbuttons button:disabled{opacity:.52}
+.countboard{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:208px;margin:10px auto}
+.countboard i{aspect-ratio:1;border:1px solid #bad4e4;background:white;border-radius:50%}
+.countboard i:nth-child(n+11):nth-child(-n+15){margin-top:7px}
+.countboard .set0{background:#2564cd;border-color:#154da8}
+.countboard .set1{background:#faac36;border-color:#c87004}
+.countboard .set2{background:#13ad89;border-color:#006e56}
+.countboard .cross{position:relative;background:#e1e7ee}
+.countboard .cross:after{content:'';position:absolute;inset:45% 0;background:#b43427;border-radius:6px;transform:rotate(-45deg)}
+@media(prefers-reduced-motion:no-preference){
+  .countboard i[class^=set],.countboard .cross:after{animation:counterIn .26s backwards;animation-delay:calc(var(--i)*48ms)}
+  @keyframes counterIn{from{opacity:0;translate:0 -12px}to{opacity:1;translate:0 0}}
+}
+
+/* Frog hops */
+.pond{max-width:600px;margin-inline:auto;text-align:center}
+.pondhead,.pondtrack{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pondhead h2{margin:0;color:#07564e}
+.pondhead button{font-size:16px;padding:6px;min-height:44px}
+.pondtrack{font-weight:700;color:#35615f;font-size:16px;margin:12px 0 3px}
+.pondtrack span{background:#fff2c3;color:#824200;border-radius:14px;padding:2px 10px}
+.pondintro svg{display:block;width:112px;margin:15px auto 0}
+.pondintro h3{font-size:23px;color:#07564e}
+.pondintro p,.pondmsg{margin:10px 0}
+.pond .sum{font-weight:800;color:#135a59;margin:5px 0}
+.water{position:relative;isolation:isolate;margin:12px auto;overflow:hidden;border-radius:22px;border:2px solid #91d8e6;padding:0 4px;
+  background:linear-gradient(#c7f4ff 0 42%,#8ce0e4 42% 48%,#54becf 49%,#2592b4)}
+.shore{position:absolute;top:0;left:0;width:100%;height:43%}
+.water:before,.water:after,.ripple{content:'';position:absolute;border-radius:50%;width:23%;height:6%;border-top:3px solid #dcffff99;top:58%;left:6%}
+.water:after{left:68%;top:51%}
+.ripple{left:39%;top:91%}
+.pads{position:relative;margin:clamp(115px,33vw,178px) auto 28px;display:grid;grid-template-columns:repeat(5,1fr);direction:ltr}
+.frog{position:absolute;bottom:94%;width:20%;left:calc(var(--pos)*20%);pointer-events:none;z-index:1}
+.frog svg{display:block;margin:auto;width:94%}
+.pads .leaf{margin:0 1px;border:2px solid #196e52;background:#c7f684;color:#103e36;border-radius:55% 45% 52% 48%;font-size:clamp(20px,5vw,27px);padding:4px 0;min-height:46px;box-shadow:0 5px #178463,0 8px #12698088}
+.pads .leaf:focus-visible{outline-color:#703dd4;z-index:2}
+.pads .retry{background:#fff0c0}
+.pads .landed{background:#ffda66;border-color:#985604}
+.pondmsg{min-height:54px;color:#164a55;font-size:18px;font-weight:650}
+@media(max-width:380px){.pond.panel{padding:10px}.pondhead h2{font-size:21px}}
+.tenfix,.linefix{display:block;margin:10px auto;width:100%;max-width:190px}
+.linefix{max-width:560px}
+.paper .tenfix{width:118px}
+.paper .linefix{width:360px;max-width:100%}
+.sourceIssue img.sheet{margin:10px 0;max-height:136px}

@@ -48,6 +48,23 @@ const pic = (n, cls = '', solo = false) => {
 };
 const picName = n => PIC_LABEL[n] || (n.includes('/') ? 'Picture' : n[0].toUpperCase() + n.slice(1).replace(/-/g, ' '));
 const arOf = w => AR[String(w).toLowerCase()] || '';
+// Four printed diagrams contradict their prompts. Keep the originals in the parent notes.
+function sheetPicture(q,small=false) {
+  if (!q.asset) return '';
+  if (q.id==='math-60') {
+    const ticks=Array.from({length:21},(_,i)=>
+      `<g transform="translate(${10+i*16} 0)"><path d="M0 6v10" stroke="currentColor"/><text y="29">${i}</text></g>`).join('');
+    return `<svg class="linefix" viewBox="0 0 340 33" role="img" aria-label="Number line from 0 to 20" font-size="12" text-anchor="middle"><path d="M5 11h330" stroke="currentColor"/>${ticks}</svg>`;
+  }
+  if (q.id==='math-78') {
+    const dots=Array.from({length:14},(_,i)=>
+      `<circle cx="${13+24*(i%5)}" cy="${13+24*Math.floor(i/5)+(i>=10?6:0)}" r="9" fill="${i<9?'#2156b1':'#b84c00'}"/>`).join('');
+    return `<svg class="tenfix" viewBox="0 0 122 80" role="img" aria-label="Nine blue counters and five orange counters. One orange counter completes the ten."><path d="M1 1h120v48H1zM1 25h120M25 1v48M49 1v48M73 1v48M97 1v48" stroke="currentColor" fill="none"/>${dots}</svg>`;
+  }
+  // The corrected text already includes the shape equation and the missing equals sign.
+  if (q.id==='math-101'||q.id==='math-114') return '';
+  return `<div class="scene${small?' sm':''}"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>`;
+}
 const blank = s => s.replaceAll('___', '<span class="blank">_____</span>');
 /* question text: blank, missing letter, underlined word */
 function qHTML(q) {
@@ -170,7 +187,7 @@ function render() {
   const v = (location.hash || '#home').slice(1);
   view = VIEWS[v] ? v : 'home';
   if (NEEDS_CTX.includes(view) && (!ctx || ctx.view !== view)) { view = 'home'; history.replaceState(null, '', '#home'); }
-  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (b.dataset.go === 'games' && ['memory', 'match', 'sort', 'cycle'].includes(view))));
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (b.dataset.go === 'games' && ['memory', 'match', 'sort', 'cycle', 'pond'].includes(view))));
   $('#stars').textContent = S.stars;
   $$('.confetti').forEach(x => x.remove());
   VIEWS[view]();
@@ -270,7 +287,10 @@ VIEWS.parent = () => {
     ${recent.length ? `<details><summary>أحدث الأخطاء</summary>${recent.map(q=>`<p>${date(S.stats[q.id].missed)} · <bdi>${esc(q.s)}</bdi> · ✅ <bdi>${esc(answerText(q))}</bdi></p>`).join('')}</details>` : ''}
     <p>${acc === null ? 'لا توجد محاولات مسجّلة بعد.' : `الدقة <b>${acc}%</b> في ${tries} محاولة`} · 🔥 تحدّي اليوم: ${S.streak || 0} يوم متتالٍ (الأفضل ${S.longest || 0})</p>
     <p>${Object.entries(S.days).slice(-7).reverse().map(([d, n]) => `<span class="pill">${esc(d.split('-').slice(1).reverse().join('/'))} · ${n}</span>`).join('') || ''}</p>
-    ${notes.length ? `<details><summary>⚠️ ${notes.length} ملاحظة تحتاج مراجعة مع المعلّم</summary>${notes.map(n => `<p><b>${esc(n.s)}</b><br><span class="muted">${esc(n.note)}</span></p>`).join('')}</details>` : ''}
+    ${notes.length ? `<details class="sourceIssue"><summary>ملاحظات على ورقة المدرسة (${notes.length})</summary>
+      ${notes.map(n => `<div dir="ltr"><b>${n.number}. ${esc(n.s)}</b>
+        ${n.asset?`<img class="sheet" src="${esc(n.asset)}" alt="Original worksheet question ${n.number}">`:''}
+        <p>${esc(n.work?.note || n.note)}</p></div>`).join('')}</details>` : ''}
   </section>
   <section class="panel">
     <h3 dir="rtl">أكثر الأسئلة خطأً</h3>
@@ -376,9 +396,8 @@ VIEWS.quiz = () => {
     <div class="bar"><i style="width:${c.i / c.list.length * 100}%"></i></div>
     ${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}
     ${q.passage ? English.passage(q) : ''}
-    ${q.asset && !q.passage ? `<div class="scene"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
+    ${!q.passage ? sheetPicture(q) : ''}
     <h2 class="q ${q.letter ? 'bigword' : ''}">${qHTML(q)}</h2>
-    ${q.note ? `<p class="note">ℹ️ ${esc(q.note)}</p>` : ''}
     ${S.showAr && q.ar ? `<p class="ar">${q.ar}</p>` : ''}
     <button class="small" data-act="readq">🔊 ${T('Read', 'استمع')}</button>
     ${q.scene ? `<div class="scene">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
@@ -388,6 +407,7 @@ VIEWS.quiz = () => {
       ${c.opts.map((o, j) => `<button class="opt" data-act="answer" data-j="${j}" ${q.pics ? `aria-label="Picture ${j + 1}"` : ''}>${
         q.pics ? pic(o) : `${tf ? (o === TF[0] ? '✅ ' : '❌ ') : ''}${esc(strip(o))}${S.showAr && arOf(o) ? `<small class="ar">${arOf(o)}</small>` : ''}`}<b class="badge" hidden></b></button>`).join('')}
     </div>`}
+    ${!c.exam && q.work ? '<div class="steps"></div>' : ''}
     <p id="feedback" aria-live="polite"></p>
     <div class="row">
       ${c.exam && c.i > 0 ? `<button data-act="prevq">${T('← Back', 'السابق →')}</button>` : ''}
@@ -397,6 +417,10 @@ VIEWS.quiz = () => {
     ${!c.exam && (SUBJECT.lab || SUBJECT.id === 'arabic') ? toolsHTML() : ''}
   </section>
   <button class="ghost wide" data-act="quit">✖ ${T('Stop', 'إيقاف')}</button>`;
+  const steps=$('.steps');
+  if (steps) import('./math-steps.mjs').then(m=>{
+    if (steps.isConnected) m.walkthrough(steps,q.work,{tap:sfx.tap,speak});
+  }).catch(()=>{steps.textContent='Reconnect to load the steps · أعد الاتصال لتحميل الشرح';});
   if (c.exam) {                                   // coming back to an answered exam question
     const a = c.answers[c.i];
     if (q.type === 'spot' && c.taps[c.i]) showDot(c.taps[c.i]);
@@ -524,7 +548,7 @@ VIEWS.result = () => {
   ${wrong.length ? `<h3>Let’s review <span class="ar">لنراجع معًا</span></h3>` : ''}
   ${wrong.map(({ q, a }) => `<section class="panel review">
       <b>${q.s.includes('___') && !Array.isArray(q.a) ? esc(q.s).replaceAll('___', `<u>${esc(q.a)}</u>`) : qHTML(q)}</b>
-      ${q.asset ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
+      ${sheetPicture(q,true)}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x)).join('')}</div>` : ''}
       ${answerPics(q)}
       <p>✅ ${esc(answerText(q))}${a && !q.pics && q.type !== 'spot' ? ` &nbsp; <span class="x">✗ ${esc([].concat(a).map(strip).join(' '))}</span>` : ''}</p>
@@ -574,6 +598,7 @@ VIEWS.games = () => {
   app.innerHTML = `
   <h3>${T('Games <span class="ar">الألعاب</span>', 'الألعاب')}</h3>
   <div class="grid">
+    ${SUBJECT.id==='math'?'<button class="tile" data-go="pond"><span class="big">🐸</span><b>Frog hops</b><small class="ar">قفزات الضفدع</small><small class="muted">Best '+(S.best.pond||0)+' / 5</small></button>':''}
     <button class="tile" data-act="quick"><span class="big">⚡</span><b>Quick 10</b><small class="ar">١٠ أسئلة سريعة</small><small class="muted">Best: ${S.best.quick || 0}/10</small></button>
     ${MEMORY.length >= 6 ? `<button class="tile" data-act="memory"><span class="big">🧠</span><b>Memory Match</b><small class="ar">لعبة الذاكرة</small><small class="muted">${S.best.memory ? 'Best: ' + S.best.memory + ' moves' : 'Find the pairs'}</small></button>` : ''}
     ${MATCH_SETS.map((m, j) => `<button class="tile" data-act="match" data-g="${j}"><span class="big">${m.icon}</span><b>${m.en}</b><small class="ar">${m.ar}</small><small class="muted">Best: ${S.best[m.id] || 0}/${Math.min(m.max || 99, m.pairs.length)}</small></button>`).join('')}
@@ -583,6 +608,22 @@ VIEWS.games = () => {
     ${CYCLES ? `<button class="tile" data-act="cycle"><span class="big">🔄</span><b>Life Cycle Puzzle</b><small class="ar">رتب مراحل النمو</small><small class="muted">Best: ${S.best.cycle || 0}/${CYCLE_TOTAL}</small></button>` : ''}
     ${SORTS.map((g, j) => `<button class="tile" data-act="sort" data-g="${j}"><span class="big">${g.icon}</span><b>${g.en}</b><small class="ar">${g.ar}</small><small class="muted">Best: ${S.best['sort-' + g.id] || 0}/${Math.min(g.max || 99, g.items.length)}</small></button>`).join('')}
   </div>`;
+};
+if (SUBJECT.id==='math') VIEWS.pond = () => {
+  app.innerHTML='<div id="pond">Loading…</div>';
+  const host=$('#pond');
+  import('./pond.mjs').then(({pond})=>{
+    if(!host.isConnected)return;
+    pond(host,{
+      sound:()=>S.sound,
+      toggle:()=>{S.sound=!S.sound;save();},
+      fx:sfx,
+      finish:score=>{
+        S.best.pond=Math.max(S.best.pond||0,score);
+        addStars(score);save();sfx.win();
+      }
+    });
+  }).catch(()=>{host.textContent='Reconnect to load the game · أعد الاتصال لتحميل اللعبة';});
 };
 ACTIONS.quick = () => startQuiz({ title: '⚡ Quick 10', list: pick(QUESTIONS, 10), bestKey: 'quick' });
 const face = k => k.img ? pic(k.img) : `<b>${esc(k.text)}</b>`;       // a game card is a picture or a word
@@ -867,7 +908,7 @@ VIEWS.print = () => {
     <p class="nameline">Name: ____________________ &nbsp; Date: ____________</p>
     ${list.map((q, n) => `<article class="task"><b>${n + 1}.</b> ${q.hint ? `<i>${esc(q.hint)}</i>` : ''}
       ${q.passage && (n === 0 || list[n - 1].passage !== q.passage) ? `<div class="passage">${esc(q.passage)}</div>` : ''}
-      ${q.asset && (!q.passage || !n || list[n - 1].passage !== q.passage) ? `<div class="scene sm"><img class="sheet" src="${esc(q.asset)}" alt="${esc(q.altText)}"></div>` : ''}
+      ${!q.passage || !n || list[n - 1].passage !== q.passage ? sheetPicture(q,true) : ''}
       ${q.scene ? `<div class="scene sm">${q.scene.map(x => pic(x, '', true)).join('')}</div>` : ''}
       ${q.spot ? `<div class="scene">${pic(q.spot.img,'',true)}</div>` : ''}
       <p class="ptext">${q.spot ? 'Circle the offspring (the young).' : q.example ? esc(q.s) : qHTML(q)}</p>
