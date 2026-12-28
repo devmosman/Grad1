@@ -13,6 +13,15 @@ Installable, offline web app for **Mathematics, English, Arabic (لغتي), Scie
 | Science | 55 | `data-science.js` – Quiz 2 sheet, parts I–XI |
 | Citizenship | 46 | `data-citizenship.js` – Quiz 2 sheet, parts A–D |
 
+## V14 · Guided math and Frog hops
+
+[Arabic audit, changes and test evidence](V14-REVIEW-AR.md)
+
+- In Math practice, open **Show me how**. Step through the counters, listen to the English explanation or read the Arabic instructions. Exams hide the walkthrough.
+- Under **Math → Games → Frog hops**, choose 0–10 or 0–20. Solve five jumps at your own pace. Each first-try success earns one star on completing the game. The sound button uses the subject setting. The game respects reduced motion.
+- Check the original diagrams for math 60, 78, 101 and 114 in the parent notes. Student screens and print use corrected content.
+- Version 14 keeps the same question IDs and totals. The five latest PDFs duplicate 63 pages already covered. No originals were uploaded.
+
 ## V13.4 · School keys
 
 All 52 Arabic activities now count toward mastery. The writing pad is available during Arabic practice. The marked math paper agrees with 149 answers. For question 78, use 9 + 5 = 14. The marked 15 belongs to a different sum shown on the sheet. See [the source audit](COVERAGE.md).
@@ -56,6 +65,8 @@ Every subject opens in the same child-friendly shell: **Home · Learn · Games �
 Needs Node 22+, Python 3 and Playwright (`python -m pip install playwright`, `python -m playwright install chromium`).
 
 ```sh
+node tests/math_steps.mjs     # walkthrough math and game bounds
+python -B tests/interactive.py # new features offline, optional screenshot directory as argument
 node tests/content.mjs        # sources: ids, pictures, arithmetic, 100 seeds per lesson for new questions
 python -B tests/reports.py    # saved progress, malformed storage and parent reports
 python -B tests/v13.py        # independent English key, labs, offline direct entry under /Grad1/
@@ -63,10 +74,12 @@ python -B tests/browser.py    # every question right and wrong, every game, pare
 ```
 
 `tests/browser.py math` runs one subject; `--shots DIR` saves screenshots.
+Use `python -B tests/browser.py --batch` for a faster run. It uses DOM button clicks for repeated answers, retaining pointer clicks on initial questions and image targets.
 Use `python -B tests/browser.py --hub-only` to check the hub, redirects and offline routes separately.
 To repeat the source comparison, install PyMuPDF and Pillow and supply the corresponding local PDFs.
 
 ```sh
+python -B tests/compare_pdfs.py "previous.pdf" "new.pdf"
 python -B tests/arabic_source.py "G1 arabic answers.pdf"
 python -B tests/math_source.py "G1 math answers.pdf"
 python -B tests/english_source.py "G 1 Final English .pdf" "1g eng exam question .pdf" "1g eng exam.pdf"

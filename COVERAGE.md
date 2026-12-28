@@ -14,7 +14,14 @@ Each v1 manifest records subject, stable ID, physical PDF page, lesson, source n
 
 The 17 slides in `Grade 1 Science Revision for Quiz 2_261228_170258.pdf` were compared visually with the existing bank. Slides 2–6 cover 10 choices and 10 true/false statements. Slides 7–9 cover five environments, three plant stages, one plant sequence and two animal sequences. Slides 10–13 cover nine comparisons, three offspring targets and five animal matches. Slides 14–16 cover two multiple-selection tasks and five blanks. The cover and closing slide contain no questions. All 55 activities are represented. Slide 16 repeats the numeral VII. The app keeps that exercise as XI. No new copy of the bank or images is needed.
 
+## Version 14 source audit
+
+The five PDFs in the latest bundle matched earlier copies on all 63 pages at 144 dpi and in extracted text. See the [file mapping and test results](V14-REVIEW-AR.md). The 413 activities, IDs and school answer fixtures are unchanged. Where a prompt has been clarified, the original stays in `text` and the learner sees `corrected`.
+
 ## Mathematics
+
+The original images for 60, 78, 101 and 114 are kept in the parent notes. Practice, exams and worksheets now use an extended number line for 60, a corrected ten-frame for 78 and corrected equations for 101 and 114. Bilingual walkthroughs cover all 150 questions and generated arithmetic in all 20 lessons.
+
 
 `G1 math answers.pdf` contains 144 machine-readable marked choices and six image answers. The two shapes (56, 101) and four completed fact-family houses (89–92) were transcribed visually. [The school key](tests/math-key.json) retains the actual mark of 15 for question 78. The sole discrepancy among 150 answers is intentional and tested.
 
@@ -28,6 +35,8 @@ Each group through 4.1 has eight questions in order from 1 to 88 (2.1–2.7, 3.1
 
 ## English
 
+Vocabulary A1 now describes a hare without equating it with a rabbit. Vocabulary B4 includes the article before burger. The eleven verb questions use sentence contexts while preserving the school choices and scoring. The parent key includes the original wording.
+
 Vocabulary A/B 8 each, Phonics A/B 15 each, Colors in Nature, Animals on the Farm and Sounds Around Us 5 each, regular plurals 12, common/proper nouns 10, irregular plurals 10, verbs 11, three picture prompts and three copy sentences. The 37 images cover 16 vocabulary items, 15 missing-letter items, three passages and three scenes.
 
 The 16 pages of `1g eng exam question .pdf` matched the earlier paper in text and rendered pixels. All 37 school pictures matched decoded pixels on their source pages. The marked copy `1g eng exam.pdf` supplies the independent test fixture in `tests/english-key.json`. Extra answer spans are grouped in school order. The last verb item has two marks, **read** and **run**, counted as one question. The six responses marked “Answers will vary” are for adult review.
@@ -35,6 +44,8 @@ The 16 pages of `1g eng exam question .pdf` matched the earlier paper in text an
 Phonics B12 now uses **sing**, while Phonics A6 keeps **sang**. Phonics B15 uses **with**. The first vocabulary prompt expects hare among the choices, although rabbits and hares are different animals. B4 omits the article before burger. The source records preserve those notes. The school exam uses original choice order and asks for a typed letter on the 15 missing-letter items.
 
 ## العربية
+
+يطلب البند 13 في الاختيار تحديد كلمة تنتهي بحرف الهاء. وعند قبول ترتيب بديل في الجملتين 3 و6، يطابق ترقيم الكلمات ترتيب الطفل الصحيح.
 
 أكمل النشيد ١٠، اختر الإجابة الصحيحة ١٤، صواب أم خطأ ١٧، التحليل الصوتي ٥، ترتيب الكلمات ٦. لا توجد صور تعليمية في هذه الورقة.
 
