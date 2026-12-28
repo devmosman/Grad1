@@ -73,7 +73,7 @@ export function explain(q) {
   return eq.includes('-')?subtract(a,b):add(a,b,c,unit);
 }
 
-function counters(groups) {
+export function counters(groups) {
   if (!groups.length) return '';
   const dots=groups.flatMap((n,i)=>Array(Math.max(0,n)).fill(i));
   const kept=groups.reduce((a,b)=>a+b,0);
@@ -81,15 +81,17 @@ function counters(groups) {
     '<i class="'+(i>=dots.length?'':i>=kept?'cross':'set'+dots[i])+'" style="--i:'+i+'"></i>').join('')+'</div>';
 }
 
-export function walkthrough(host,question,{tap,speak}) {
+export function walkthrough(host,question,{tap,speak,count=()=>{},sound=()=>false}) {
   const steps=explain(question);
-  let index=0;
+  let index=0, timer=0;
   host.innerHTML=`<details class="walk"><summary>Show me how <span lang="ar">اشرح لي</span></summary>
+    <button type="button" class="walkplay"></button>
     <div role="status" aria-live="polite"></div>
     <div class="walkbuttons"><button type="button">← <span lang="ar">السابق</span></button>
     <button type="button" aria-label="Listen to this step">🔊</button>
     <button type="button" class="primary"></button></div></details>`;
-  const [back,listen,next]=host.querySelectorAll('button');
+  const [play,back,listen,next]=host.querySelectorAll('button');
+  const dots=()=>{const n=steps[index].groups.reduce((sum,g)=>sum+Math.max(0,g),0);if(n)count(n);else tap();};
   function show() {
     const {line,en,ar,groups}=steps[index];
     const panel=host.querySelector('[role=status]');
@@ -101,8 +103,20 @@ export function walkthrough(host,question,{tap,speak}) {
     back.disabled=index===0;
     next.textContent=index===steps.length-1?'↻ من جديد':'التالي →';
   }
-  back.onclick=()=>{index--;tap();show();};
-  next.onclick=()=>{index=(index+1)%steps.length;tap();show();};
-  listen.onclick=()=>speak(steps[index].en+' '+steps[index].line.replaceAll('≠',' is not equal to '));
-  show();
+  const read=()=>speak(steps[index].en+' '+steps[index].line.replaceAll('≠',' is not equal to '));
+  // Autoplay shows each step long enough to be read aloud. Any other button stops it.
+  function stop(){clearTimeout(timer);timer=0;play.textContent='▶ شغّل الشرح خطوة خطوة';}
+  function run(){
+    dots();show();
+    if(sound())read();
+    timer=setTimeout(()=>{
+      if(!host.isConnected||!host.querySelector('.walk').open||index===steps.length-1)return stop();
+      index++;run();
+    },Math.max(3200,steps[index].en.length*95+2200));
+  }
+  play.onclick=()=>{if(timer){stop();tap();return;}index=0;play.textContent='⏸ إيقاف';run();};
+  back.onclick=()=>{stop();index--;dots();show();};
+  next.onclick=()=>{stop();index=(index+1)%steps.length;dots();show();};
+  listen.onclick=()=>{stop();read();};
+  stop();show();
 }

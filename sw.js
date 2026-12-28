@@ -1,8 +1,8 @@
 /* Bump VERSION on every release so installed apps pick up the new files. */
 const PREFIX = 'grad1:' + self.registration.scope + ':';
-const VERSION = PREFIX + 'v14.0';
+const VERSION = PREFIX + 'v15.0';
 const ASSETS = [
-  'math.html', 'english.html', 'english.js', 'arabic.html', 'study.html', 'loader.js', 'tools.css', 'practice.mjs', 'math-steps.mjs', 'pond.mjs', 'workspace.mjs', 'progress.js',
+  'math.html', 'english.html', 'english.js', 'arabic.html', 'study.html', 'loader.js', 'tools.css', 'practice.mjs', 'math-steps.mjs', 'pond.mjs', 'games.mjs', 'workspace.mjs', 'progress.js',
   './', 'index.html', 'citizenship.html', 'science.html', 'style.css',
   'app.js', 'data-citizenship.js', 'data-science.js', 'manifest.json', 'icon-192.png',
   'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',

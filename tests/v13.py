@@ -265,7 +265,7 @@ def direct(browser,sub):
     if sub=='english':
         assert page.evaluate('''async()=>{
             const names=await caches.keys(), prefix='grad1:'+location.origin;
-            return names.includes(prefix+'/Grad1/:v14.0') && names.includes(prefix+'/other/:v12')
+            return names.includes(prefix+'/Grad1/:v15.0') && names.includes(prefix+'/other/:v12')
                 && !names.includes(prefix+'/Grad1/:v12');
         }''')
     page.context.set_offline(True)

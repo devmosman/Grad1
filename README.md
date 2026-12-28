@@ -13,6 +13,16 @@ Installable, offline web app for **Mathematics, English, Arabic (لغتي), Scie
 | Science | 55 | `data-science.js` – Quiz 2 sheet, parts I–XI |
 | Citizenship | 46 | `data-citizenship.js` – Quiz 2 sheet, parts A–D |
 
+## V15 · Four new games with sound, motion and explanations
+
+- **Arabic → الألعاب → قطار المقاطع**: hear the word and couple its syllable cars in order. The first five words and their parts are the school's own.
+- **Math → Games → Tens market**: fill a crate with ten units, then add what is left outside.
+- **Math → Games → Story theater**: 16 word problems from the sheet. Choose add or subtract, choose the result, then watch the solution.
+- **Science → Games → Who lives here?**: match an animal to its environment, with a synthesized sound and a reason.
+- Pieces can be tapped, dragged or chosen with the keyboard. Every game has five rounds, uses the subject's sound setting, respects reduced motion and works offline. First-try answers earn stars. Mastery does not change.
+- **Show me how** now opens after a wrong practice answer, plays by itself with counting sounds, and stays hidden in exams.
+- Tests: `node tests/games.mjs` and `python3 tests/games.py [screenshot-folder]`.
+
 ## V14 · Guided math and Frog hops
 
 [Arabic audit, changes and test evidence](V14-REVIEW-AR.md)

@@ -1269,7 +1269,7 @@
         "birds",
         "birdes"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "Just add s: bird → birds.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1290,7 +1290,7 @@
         "foxes",
         "foxs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "fox ends with x. Add es: foxes.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1311,7 +1311,7 @@
         "brushes",
         "brushs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "brush ends with sh. Add es: brushes.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1332,7 +1332,7 @@
         "wishes",
         "wishs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "wish ends with sh. Add es: wishes.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1353,7 +1353,7 @@
         "babys",
         "babies"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "baby ends with a letter + y. Change y to ies: babies.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1374,7 +1374,7 @@
         "benches",
         "benchs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "bench ends with ch. Add es: benches.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1395,7 +1395,7 @@
         "pencils",
         "penciles"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "Just add s: pencil → pencils.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1416,7 +1416,7 @@
         "girls",
         "girles"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "Just add s: girl → girls.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1437,7 +1437,7 @@
         "classes",
         "classs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "class ends with s. Add es: classes.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1458,7 +1458,7 @@
         "watches",
         "watchs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "watch ends with ch. Add es: watches.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1479,7 +1479,7 @@
         "puppies",
         "puppys"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "puppy ends with a letter + y. Change y to ies: puppies.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1500,7 +1500,7 @@
         "dishes",
         "dishs"
       ],
-      "explanation": "Add s, use es after sh, ch, s or x, or change consonant + y to ies.",
+      "explanation": "dish ends with sh. Add es: dishes.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1521,7 +1521,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "Saudi Arabia is the name of one country. It starts with a capital letter, so it is proper.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1542,7 +1542,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "“teacher” can be any teacher. It has no special name here, so it is common.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1563,7 +1563,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "Sara is the name of one girl. It starts with a capital letter, so it is proper.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1584,7 +1584,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "“cat” can be any cat. It has no special name here, so it is common.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1605,7 +1605,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "Alexandria is the name of one city. It starts with a capital letter, so it is proper.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1626,7 +1626,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "“mother” can be any mother. It has no special name here, so it is common.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1647,7 +1647,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "Friday is the name of one day. It starts with a capital letter, so it is proper.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1668,7 +1668,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "“cap” can be any cap. It has no special name here, so it is common.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1689,7 +1689,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "Tom is the name of one boy. It starts with a capital letter, so it is proper.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1710,7 +1710,7 @@
         "common",
         "proper"
       ],
-      "explanation": "A proper noun names a particular person, place or day. A common noun names a kind of thing.",
+      "explanation": "“elephant” can be any elephant. It has no special name here, so it is common.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1731,7 +1731,7 @@
         "feet",
         "foots"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One foot, two feet. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1752,7 +1752,7 @@
         "men",
         "mans"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One man, two men. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1773,7 +1773,7 @@
         "mouses",
         "mice"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One mouse, two mice. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1794,7 +1794,7 @@
         "children",
         "childs"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One child, two children. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1815,7 +1815,7 @@
         "womans",
         "women"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One woman, two women. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1836,7 +1836,7 @@
         "mouses",
         "mice"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One mouse, two mice. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1857,7 +1857,7 @@
         "men",
         "mans"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One man, two men. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1878,7 +1878,7 @@
         "women",
         "womans"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One woman, two women. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1899,7 +1899,7 @@
         "foots",
         "feet"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One foot, two feet. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",
@@ -1920,7 +1920,7 @@
         "childs",
         "children"
       ],
-      "explanation": "These nouns change inside the word: foot → feet, man → men, mouse → mice, child → children, woman → women.",
+      "explanation": "This word changes. One child, two children. We do not add s.",
       "asset": "",
       "ambiguity": false,
       "note": "",

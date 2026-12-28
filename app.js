@@ -146,7 +146,25 @@ function tone(freqs, dur = 0.13, type = 'sine') {
     });
   } catch {}
 }
-const sfx = { ok: () => tone([660, 880]), no: () => tone([220, 180], 0.16, 'triangle'), win: () => tone([523, 659, 784, 1047], 0.15), tap: () => tone([440], 0.05) };
+const sfx = { ok: () => tone([660, 880]), no: () => tone([220, 180], 0.16, 'triangle'), win: () => tone([523, 659, 784, 1047], 0.15), tap: () => tone([440], 0.05),
+  click: () => tone([190, 125], 0.045, 'square'), pop: n => tone([340 + n * 42], 0.08), close: () => { tone([196, 131], 0.1, 'triangle'); tone([523, 784], 0.12); },
+  whistle: () => { tone([740, 740, 740], 0.17); tone([932, 932, 932], 0.17); },
+  count: (n, down) => tone(Array.from({ length: n }, (_, j) => 340 + (down ? n - j : j + 1) * 30), 0.07),
+  place: home => ({ ocean: () => noise(420, 0.6), desert: () => noise(900, 1.1, 'bandpass'), meadow: () => { noise(1500, 0.9, 'bandpass', 0.05); tone([2100, 2300, 2100, 2300], 0.07); },
+    wetland: () => { noise(600, 0.8, 'lowpass', 0.08); tone([150, 110, 150, 110], 0.11, 'sawtooth'); }, forest: () => tone([1500, 1900, 1700, 2200, 1900], 0.09) })[home]?.() };
+function noise(cut, swell, type = 'lowpass', volume = 0.22) {       // waves or wind made from filtered noise, so no sound files are needed
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, buffer = ac.createBuffer(1, ac.sampleRate * 1.8, ac.sampleRate), data = buffer.getChannelData(0);
+    for (let j = 0; j < data.length; j++) data[j] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = buffer; f.type = type; f.frequency.setValueAtTime(cut * 0.6, t); f.frequency.linearRampToValueAtTime(cut * 1.6, t + swell); f.frequency.linearRampToValueAtTime(cut * 0.5, t + 1.8);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(volume, t + swell); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+    src.connect(f).connect(g).connect(ac.destination); src.start(t);
+  } catch {}
+}
 
 function confetti() {
   $$('.confetti').forEach(x => x.remove());
@@ -187,7 +205,7 @@ function render() {
   const v = (location.hash || '#home').slice(1);
   view = VIEWS[v] ? v : 'home';
   if (NEEDS_CTX.includes(view) && (!ctx || ctx.view !== view)) { view = 'home'; history.replaceState(null, '', '#home'); }
-  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (b.dataset.go === 'games' && ['memory', 'match', 'sort', 'cycle', 'pond'].includes(view))));
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === view || (b.dataset.go === 'games' && ['memory', 'match', 'sort', 'cycle', 'pond', 'train', 'market', 'homes', 'stories'].includes(view))));
   $('#stars').textContent = S.stars;
   $$('.confetti').forEach(x => x.remove());
   VIEWS[view]();
@@ -419,7 +437,7 @@ VIEWS.quiz = () => {
   <button class="ghost wide" data-act="quit">✖ ${T('Stop', 'إيقاف')}</button>`;
   const steps=$('.steps');
   if (steps) import('./math-steps.mjs').then(m=>{
-    if (steps.isConnected) m.walkthrough(steps,q.work,{tap:sfx.tap,speak});
+    if (steps.isConnected) m.walkthrough(steps,q.work,{tap:sfx.tap,count:sfx.count,sound:()=>S.sound,speak});
   }).catch(()=>{steps.textContent='Reconnect to load the steps · أعد الاتصال لتحميل الشرح';});
   if (c.exam) {                                   // coming back to an answered exam question
     const a = c.answers[c.i];
@@ -491,6 +509,7 @@ function grade(ans) {                             // practice: show right / wron
     if (q.type === 'order' && !q.check) { const bd = $('.badge', z); bd.hidden = false; bd.textContent = (ok ? ans : q.a).indexOf(o) + 1; }
   });
   if ($('#check')) $('#check').hidden = true;
+  if (!ok && $('.walk')) $('.walk').open = true;                       // a wrong answer opens the worked solution
   $('#feedback').innerHTML = `<b>${ok ? T('🌟 Great job!', '🌟 أحسنت!') : T('💪 Good try!', '💪 محاولة جيدة!')}</b> ${ok || q.type === 'spot' ? '' : `${T('Answer', 'الإجابة')}: <b>${esc(answerText(q))}</b>. `}${esc(q.e)}`;
   if (q.reveal) $('#feedback').insertAdjacentHTML('afterbegin', `<div class="scene sm"><img class="sheet" src="${esc(q.reveal)}" alt="${esc(q.altText)}"></div>`);
   if (q.passage) $('#feedback').insertAdjacentHTML('beforeend', English.evidence(q));
@@ -594,11 +613,35 @@ ACTIONS.miniexam = () => startQuiz({ title: 'Mini exam', exam: true, list: Objec
 
 /* ---------- GAMES MENU ---------- */
 const CYCLE_TOTAL = CYCLES ? CYCLES.reduce((n, c) => n + c.steps.length, 0) : 0;
+const PLAYS = ({
+  math: [['stories','🎭','Story theater','مسرح المسائل'],['market','🍎','Tens market','سوق العشرات']],
+  arabic: [['train','🚂','Syllable train','قطار المقاطع']],
+  science: [['homes','🏞️','Who lives here?','من يعيش هنا؟']]
+})[SUBJECT.id] || [];
+for (const [id] of PLAYS) VIEWS[id] = () => {
+  app.innerHTML='<div id="play">Loading…</div>';
+  const host=$('#play');
+  import('./games.mjs').then(games=>{
+    if(!host.isConnected)return;
+    games[id](host,{
+      rtl:RTL, fx:sfx, speak, hush,
+      sound:()=>S.sound,
+      canSpeak:()=>!!voice,
+      toggle:()=>{S.sound=!S.sound;save();},
+      text:n=>{const t=QUESTIONS[n-1].work.text;return t.slice(0,t.lastIndexOf('?')+1);},
+      finish:score=>{
+        S.best[id]=Math.max(S.best[id]||0,score);
+        addStars(score);save();sfx.win();if(score>=4)confetti();
+      }
+    });
+  }).catch(()=>{host.textContent='Reconnect to load the game · أعد الاتصال لتحميل اللعبة';});
+};
 VIEWS.games = () => {
   app.innerHTML = `
   <h3>${T('Games <span class="ar">الألعاب</span>', 'الألعاب')}</h3>
   <div class="grid">
     ${SUBJECT.id==='math'?'<button class="tile" data-go="pond"><span class="big">🐸</span><b>Frog hops</b><small class="ar">قفزات الضفدع</small><small class="muted">Best '+(S.best.pond||0)+' / 5</small></button>':''}
+    ${PLAYS.map(([id,icon,en,ar])=>`<button class="tile" data-go="${id}"><span class="big">${icon}</span><b>${T(en,ar)}</b>${RTL?'':`<small class="ar">${ar}</small>`}<small class="muted">${T('Best','الأفضل')}: ${S.best[id]||0} / 5</small></button>`).join('')}
     <button class="tile" data-act="quick"><span class="big">⚡</span><b>Quick 10</b><small class="ar">١٠ أسئلة سريعة</small><small class="muted">Best: ${S.best.quick || 0}/10</small></button>
     ${MEMORY.length >= 6 ? `<button class="tile" data-act="memory"><span class="big">🧠</span><b>Memory Match</b><small class="ar">لعبة الذاكرة</small><small class="muted">${S.best.memory ? 'Best: ' + S.best.memory + ' moves' : 'Find the pairs'}</small></button>` : ''}
     ${MATCH_SETS.map((m, j) => `<button class="tile" data-act="match" data-g="${j}"><span class="big">${m.icon}</span><b>${m.en}</b><small class="ar">${m.ar}</small><small class="muted">Best: ${S.best[m.id] || 0}/${Math.min(m.max || 99, m.pairs.length)}</small></button>`).join('')}
