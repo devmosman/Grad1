@@ -1,6 +1,7 @@
 """End-to-end check of all five subjects in Chromium.
 
     python -B tests/browser.py            # everything
+    python -B tests/browser.py --batch    # dispatch repetitive answer buttons within Chromium
     python -B tests/browser.py math       # one subject (math, english, arabic, science, citizenship)
     python -B tests/browser.py --shots DIR  # also save screenshots
 
@@ -73,6 +74,26 @@ def norm(a):
 
 async def answer(pg, correct=True, nxt=True):
     q = await pg.evaluate("(()=>{const c=ctx,q=c.list[c.i];return {type:q.type||'single',a:q.a,opts:c.opts,zone:q.spot&&q.spot.zone,exam:c.exam}})()")
+    # Keep pointer tests on first questions and image targets. Batch only repeated
+    # answer buttons, still using the page's actual handlers and DOM feedback.
+    if '--batch' in sys.argv and q['type'] != 'spot' and await pg.evaluate("ctx.i>0"):
+        await pg.evaluate("""([correct,next])=>{
+            const q=ctx.list[ctx.i], options=ctx.opts, multi=Array.isArray(q.a);
+            let selected=multi?[...q.a]:[q.a];
+            if(!correct) selected=q.type==='order'?selected.reverse():[options.find(v=>!selected.includes(v))];
+            function press(selector){
+                const b=document.querySelector(selector);
+                if(!b || b.disabled || b.hidden) throw Error('Unavailable button '+selector);
+                b.click();
+            }
+            for(const value of selected) press('.opt[data-j="'+options.indexOf(value)+'"]');
+            if(multi && !ctx.exam)press('#check');
+            if(!ctx.exam && (!document.querySelector('.opt.good') || !document.querySelector('#feedback').textContent))
+                throw Error('Missing feedback on '+q.id);
+            if(ctx.exam && document.querySelector('#feedback').textContent)throw Error('Early feedback');
+            if(next)press('#next');
+        }""",[correct,nxt])
+        return q
     if q['type'] == 'spot':
         bb = await pg.locator('.spot img').bounding_box(); z = q['zone']
         fx, fy = ((z[0]+z[2])/2, (z[1]+z[3])/2) if correct else ((0.9, 0.1) if z[0] < 0.4 else (0.1, 0.1))
