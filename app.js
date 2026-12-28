@@ -394,7 +394,7 @@ VIEWS.quiz = () => {
       ${multi && !c.exam ? `<button id="check" class="primary" data-act="check" disabled>${T('Check ✓', 'تحقّق ✓')}</button>` : ''}
       <button id="next" class="primary" data-act="nextq" hidden>${last ? T('Finish 🏁', 'إنهاء 🏁') : T('Next →', 'التالي ←')}</button>
     </div>
-    ${c.exam || !SUBJECT.lab ? '' : toolsHTML()}
+    ${!c.exam && (SUBJECT.lab || SUBJECT.id === 'arabic') ? toolsHTML() : ''}
   </section>
   <button class="ghost wide" data-act="quit">✖ ${T('Stop', 'إيقاف')}</button>`;
   if (c.exam) {                                   // coming back to an answered exam question

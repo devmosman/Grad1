@@ -1558,7 +1558,7 @@
       "explanation": "Move 1 from 5 to 9. Now 10+4=14.",
       "asset": "sheets/math-11-6.webp",
       "ambiguity": true,
-      "note": "Sheet error. Use 9 + 5. The picture, second sum and printed choices do not match it.",
+      "note": "The school key circles 15 for the picture and second sum. The first sum is 9 + 5 = 14. Use 10 + 4 to solve it.",
       "kind": "choice",
       "equation": "9+5",
       "printedOptions": [

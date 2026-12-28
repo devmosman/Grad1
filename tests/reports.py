@@ -9,7 +9,7 @@ from v13 import ROOT, Pages
 with ThreadingHTTPServer(('127.0.0.1',0),partial(Pages,directory=str(ROOT))) as server,sync_playwright() as p:
     Thread(target=server.serve_forever,daemon=True).start()
     b=p.chromium.launch(executable_path=which('chromium'))
-    for sub,k in [('science',55),('citizenship',46),('math',150),('english',104),('arabic',46)]:
+    for sub,k in [('science',55),('citizenship',46),('math',150),('english',104),('arabic',52)]:
         page=b.new_page(viewport={'width':360,'height':840},has_touch=True,service_workers='block')
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))

@@ -46,6 +46,9 @@ def calc(expr):
 
 def source_key(sub):
     """Expected answers of a JSON subject, taken from the source file; math is re-computed."""
+    if sub == 'arabic':
+        key = json.loads((ROOT/'tests/arabic-key.json').read_text())
+        return key[:41] + [a.split() for a in key[41:]]
     if sub == 'english':
         return json.loads((ROOT/'tests/english-key.json').read_text())[:104]
     out = []
@@ -246,6 +249,7 @@ async def main():
             await pg.goto(base); await pg.wait_for_selector('.subject')
             cards = [(await x.inner_text()).replace('\n', ' | ') for x in await pg.locator('.subject').all()]
             assert len(cards) == 5 and all('mastered' in c for c in cards), cards
+            assert await pg.locator('[data-key=grad1-arabic]').get_attribute('data-total') == '52'
             if SHOTS: await pg.screenshot(path=str(SHOTS / 'hub.png'), full_page=True)
             await pg.goto(base + 'study.html?subject=math&view=parent'); await pg.wait_for_url('**/math.html#parent')
             await pg.goto(base); await pg.evaluate('navigator.serviceWorker.ready.then(()=>1)')

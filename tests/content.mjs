@@ -61,6 +61,20 @@ for(const [sub,counts] of Object.entries({
      if(q.asset){assets.add(q.asset);assert(q.asset.startsWith('sheets/'+sub+'-'+q.page+'-'));}
      check(q);
    }
+   if (sub==='arabic' || sub==='math') {
+     const key=JSON.parse(fs.readFileSync('tests/'+sub+'-key.json'));
+     if(sub==='math'){
+       assert.equal(key[77],'15');
+       assert.equal(bank[77].equation,'9+5');
+       assert.deepEqual(bank[77].printedOptions,['2','15']);
+       key[77]='14'; // the marked option matches the dots, not the first sum
+     } else {
+       assert(bank.every(q=>!q.review));
+       assert.equal(bank[5].printedOptions[1],'صَفَاءً');
+       assert.equal(bank[44].options.length,4);
+     }
+     assert.deepEqual(bank.map(q=>q.answer),key);
+   }
    if (sub==='english') {
      const key=JSON.parse(fs.readFileSync('tests/english-key.json'));
      assert.deepEqual(bank.map(q=>q.kind==='open'?'Answers will vary':q.answer),key);

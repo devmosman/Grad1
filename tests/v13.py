@@ -265,13 +265,19 @@ def direct(browser,sub):
     if sub=='english':
         assert page.evaluate('''async()=>{
             const names=await caches.keys(), prefix='grad1:'+location.origin;
-            return names.includes(prefix+'/Grad1/:v13.3') && names.includes(prefix+'/other/:v12')
+            return names.includes(prefix+'/Grad1/:v13.4') && names.includes(prefix+'/other/:v12')
                 && !names.includes(prefix+'/Grad1/:v12');
         }''')
     page.context.set_offline(True)
     page.reload()
     page.wait_for_selector('.tile')
     n=all_lessons(page)
+    if sub=='arabic':
+        page.click('[data-act=lessonquiz]')
+        page.click('#pad summary')
+        page.fill('#pad textarea','مَدْرَسَةُ')
+        assert page.locator('#pad canvas').is_visible()
+        assert page.input_value('#pad textarea')=='مَدْرَسَةُ'
     print(sub,'offline direct link OK, lessons',n)
     page.goto(BASE+sub+'.html#parent')
     page.wait_for_selector('.lessonStats',state='attached')
@@ -294,7 +300,15 @@ def direct(browser,sub):
         page.click('[data-act=pkey]')
         assert original==page.locator('.task').all_text_contents()
         if sub=='arabic':
-            assert page.inner_text('.key').count('للمراجعة مع المعلّم')==6
+            assert page.evaluate("QUESTIONS.length===52 && REVIEWS.length===0")
+            assert page.locator('.key b').count()==52
+            assert 'للمراجعة مع المعلّم' not in page.inner_text('.key')
+            assert 'نَقَاءً' in page.locator('.key b').nth(5).inner_text()
+            assert 'خطأ' in page.locator('.key b').nth(33).inner_text()
+            assert page.evaluate("""[48,51].every(i=>{
+                const q=QUESTIONS[i];
+                return q.accepted.length===1 && isRight(q,q.accepted[0].split(' '));
+            })""")
         if sub=='science':
             assert page.locator('.task:has-text("Circle the offspring") img').count()==3
         page.click('[data-act=pkey]')
